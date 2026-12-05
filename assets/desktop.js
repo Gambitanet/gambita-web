@@ -27,7 +27,12 @@
     savedDesk = localStorage.getItem('gambita-desk');
     savedSkin = localStorage.getItem('gambita-skin');
   } catch (e) { savedDesk = null; savedSkin = null; }
-  if (savedSkin && savedSkin !== 'haiku') document.body.classList.add('skin-' + savedSkin);
+  if (savedSkin) {
+    Array.prototype.slice.call(document.body.classList).forEach(function (c) {
+      if (c.indexOf('skin-') === 0) document.body.classList.remove(c);
+    });
+    document.body.classList.add('skin-' + savedSkin);
+  }
   if (savedDesk) document.body.style.setProperty('--desk', savedDesk);
 
   var APPS = {
@@ -209,8 +214,8 @@
     tab.className = 'tab';
     tab.innerHTML =
       '<button class="win-btn close" type="button" aria-label="Cerrar"></button>' +
-      '<button class="win-btn min" type="button" aria-label="Minimizar"></button>' +
       '<h2 class="tab-title"></h2>' +
+      '<button class="win-btn min" type="button" aria-label="Minimizar"></button>' +
       '<button class="win-btn zoom" type="button" aria-label="Maximizar"></button>';
     tab.querySelector('.tab-title').textContent = def.title;
 
@@ -256,6 +261,11 @@
   }
 
   function openApp(key, anchor) {
+    if (key === 'contacto') {
+      var c = document.getElementById('contacto');
+      if (c) showWin(c);
+      return;
+    }
     var def = APPS[key];
     if (!def) return;
     var w = registry[key];
@@ -270,6 +280,7 @@
   }
 
   wins.forEach(bindWindow);
+  if (wins.length) focusWin(wins[0]);
   if (reopen) reopen.addEventListener('click', reopenLast);
   refreshReopen();
 
@@ -309,8 +320,13 @@
       { sep: true },
       { label: 'Color de escritorio', swatches: COLORS },
       { sep: true },
+      { label: 'Apagar sistema…', run: function () {
+          if (document.getElementById('boot')) document.dispatchEvent(new Event('gambita:reboot-off'));
+          else location.href = '/?reboot=1';
+        } },
       { label: 'Reboot system', run: function () {
-          if (document.getElementById('grub')) document.dispatchEvent(new Event('gambita:grub'));
+          if (document.getElementById('boot')) document.dispatchEvent(new Event('gambita:reboot'));
+          else if (document.getElementById('grub')) document.dispatchEvent(new Event('gambita:grub'));
           else location.href = '/?reboot=1';
         } },
       { sep: true },

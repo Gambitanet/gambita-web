@@ -7,13 +7,17 @@ Web de `gambita.net`: portada tipo escritorio con selector de arranque GRUB, ski
 - [x] Portada con escritorio y ventanas (arrastrar, minimizar, maximizar, cerrar).
 - [x] Ventanas abiertas dentro del escritorio (sin cambiar de página).
 - [x] Menú contextual con clic derecho (estilo Haiku).
-- [x] Selector de arranque GRUB en la portada para elegir la skin.
+- [x] Selector de arranque GRUB con aspecto de GRUB 2 real (cabecera, recuadro, resaltado, instrucciones y cuenta atrás).
 - [x] Skins: Haiku, AmigaOS, ReactOS, KDE 1.x, NeXTSTEP, Commodore 64, Terminal (TUI).
-- [x] Página de servicios de desarrollo web y móvil.
+- [x] Escritorio Haiku fiel a las capturas: deskbar vertical arriba a la derecha (hoja, bandeja, reloj, lista de ventanas), iconos en columna a la izquierda, ventanas con pestaña amarilla y botones close/min/zoom.
+- [x] Menú propio de cada sistema en el botón del escritorio (Haiku, Workbench, Inicio, K, Workspace, C64, TUI).
+- [x] Apagar y reiniciar con secuencia de apagado e intro de arranque propia de cada sistema; la TUI simula una Debian 3.0 (woody) antigua.
+- [x] Página de servicios de desarrollo web y móvil, diseño gráfico y experto en IA.
 - [x] Página de política de privacidad.
 - [x] Página 404 con estilo kernel panic.
-- [ ] Iconos originales/open-source por sistema integrados en cada skin (pendiente: conversión HVIF de Haiku y selección final de packs por licencia).
-- [ ] Réplica visual exacta por sistema (no completada; ver notas de licencias).
+- [x] Iconos ReactOS (GPL) integrados en la skin ReactOS; iconos SVG propios en el resto.
+- [ ] Conversión de los iconos HVIF originales de Haiku (MIT) para la skin Haiku.
+- [ ] Réplica visual exacta del resto de sistemas (no completada; ver notas de licencias).
 
 ## Despliegue
 

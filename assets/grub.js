@@ -29,7 +29,7 @@
   }
 
   function tickMsg() {
-    msg.textContent = timer ? 'El elemento resaltado se ejecutará automáticamente en ' + left + 's.' : '';
+    msg.textContent = timer ? 'The highlighted entry will be executed automatically in ' + left + 's.' : '';
   }
 
   function stop() {
@@ -49,7 +49,7 @@
   function apply(id) {
     Array.prototype.filter.call(document.body.classList, function (c) { return c.indexOf('skin-') === 0; })
       .forEach(function (c) { document.body.classList.remove(c); });
-    if (id !== 'haiku') document.body.classList.add('skin-' + id);
+    document.body.classList.add('skin-' + id);
     document.body.style.removeProperty('--desk');
     try {
       localStorage.setItem('gambita-skin', id);
@@ -65,10 +65,10 @@
 
   function boot(i) {
     stop();
-    var s = SKINS[i];
-    msg.textContent = 'Cargando ' + s.name + '…';
-    apply(s.id);
-    setTimeout(hide, 600);
+    var skin = SKINS[i];
+    msg.textContent = '  Booting `' + skin.name + '\' ...';
+    apply(skin.id);
+    setTimeout(hide, 500);
   }
 
   function render() {
@@ -94,6 +94,12 @@
       e.preventDefault(); stop(); sel = (sel - 1 + SKINS.length) % SKINS.length; markSel();
     } else if (e.key === 'Enter') {
       e.preventDefault(); boot(sel);
+    } else if (e.key === 'e') {
+      e.preventDefault(); stop(); msg.textContent = '  [edit mode not available in this demo]';
+    } else if (e.key === 'c') {
+      e.preventDefault(); stop(); msg.textContent = '  grub> _';
+    } else if (e.key === 'Escape') {
+      e.preventDefault(); stop(); msg.textContent = '';
     } else if (e.key !== 'Shift') {
       stop();
     }

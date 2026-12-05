@@ -1,0 +1,409 @@
+(function () {
+  var btn = document.querySelector('.deskbar .menu-btn');
+  var bootEl = document.getElementById('boot');
+  if (!btn || !bootEl) return;
+
+  var menu = document.createElement('div');
+  menu.className = 'sysmenu';
+  menu.setAttribute('role', 'menu');
+  menu.hidden = true;
+  document.body.appendChild(menu);
+
+  function currentSkin() {
+    var m = document.body.className.match(/skin-([a-z0-9]+)/);
+    return m ? m[1] : 'haiku';
+  }
+
+  function openApp(key) {
+    if (key === 'contacto') {
+      var c = document.getElementById('contacto');
+      if (c) { c.classList.remove('closed', 'minimized'); c.classList.add('active'); }
+      return;
+    }
+    var a = document.createElement('a');
+    a.setAttribute('data-open', key);
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  var MENUS = {
+    haiku: {
+      title: 'Haiku',
+      items: [
+        { label: 'Acerca de Haiku', open: 'acerca' },
+        { label: 'Aplicaciones', open: 'vigia' },
+        { label: 'Preferencias', open: 'servicios' },
+        { label: 'Documentación', open: 'privacidad' },
+        { sep: true },
+        { label: 'Reiniciar sistema…', action: 'reboot' },
+        { label: 'Apagar sistema…', action: 'shutdown' }
+      ]
+    },
+    amiga: {
+      title: 'Workbench',
+      items: [
+        { label: 'About Workbench…', open: 'acerca' },
+        { label: 'Execute Command…', open: 'servicios' },
+        { label: 'Open VIGÍA', open: 'vigia' },
+        { label: 'Show Privacy', open: 'privacidad' },
+        { sep: true },
+        { label: 'Reboot', action: 'reboot' },
+        { label: 'Shutdown', action: 'shutdown' }
+      ]
+    },
+    reactos: {
+      title: 'Inicio',
+      items: [
+        { label: 'Programas · VIGÍA', open: 'vigia' },
+        { label: 'Documentos · Servicios', open: 'servicios' },
+        { label: 'Configuración · Privacidad', open: 'privacidad' },
+        { label: 'Acerca de ReactOS…', open: 'acerca' },
+        { sep: true },
+        { label: 'Reiniciar…', action: 'reboot' },
+        { label: 'Apagar el equipo…', action: 'shutdown' }
+      ]
+    },
+    kde: {
+      title: 'K',
+      items: [
+        { label: 'Aplicaciones · VIGÍA', open: 'vigia' },
+        { label: 'Servicios', open: 'servicios' },
+        { label: 'Configuración', open: 'acerca' },
+        { label: 'Privacidad', open: 'privacidad' },
+        { sep: true },
+        { label: 'Cerrar sesión y reiniciar…', action: 'reboot' },
+        { label: 'Apagar…', action: 'shutdown' }
+      ]
+    },
+    nextstep: {
+      title: 'Workspace',
+      items: [
+        { label: 'Info…', open: 'acerca' },
+        { label: 'Open VIGÍA', open: 'vigia' },
+        { label: 'Services', open: 'servicios' },
+        { label: 'Privacy', open: 'privacidad' },
+        { sep: true },
+        { label: 'Log Out', action: 'reboot' },
+        { label: 'Power Off…', action: 'shutdown' }
+      ]
+    },
+    commodore: {
+      title: 'C64',
+      items: [
+        { label: 'LOAD "VIGÍA"', open: 'vigia' },
+        { label: 'LOAD "SERVICIOS"', open: 'servicios' },
+        { label: 'LOAD "PRIVACIDAD"', open: 'privacidad' },
+        { label: 'ABOUT', open: 'acerca' },
+        { sep: true },
+        { label: 'RESET', action: 'reboot' },
+        { label: 'POWER OFF', action: 'shutdown' }
+      ]
+    },
+    tui: {
+      title: 'gambita',
+      items: [
+        { label: '[1] VIGÍA', open: 'vigia' },
+        { label: '[2] Servicios', open: 'servicios' },
+        { label: '[3] Privacidad', open: 'privacidad' },
+        { label: '[4] Acerca de gambita.net', open: 'acerca' },
+        { sep: true },
+        { label: '[R] Reiniciar', action: 'reboot' },
+        { label: '[P] Apagar', action: 'shutdown' }
+      ]
+    }
+  };
+
+  function hideMenu() { menu.hidden = true; }
+
+  function buildMenu() {
+    var s = currentSkin();
+    var data = MENUS[s] || MENUS.haiku;
+    menu.className = 'sysmenu sysmenu-' + s;
+    menu.innerHTML = '';
+
+    var head = document.createElement('div');
+    head.className = 'sysmenu-title';
+    head.textContent = data.title;
+    menu.appendChild(head);
+
+    data.items.forEach(function (item) {
+      if (item.sep) {
+        var hr = document.createElement('hr');
+        menu.appendChild(hr);
+        return;
+      }
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'menuitem');
+      b.textContent = item.label;
+      b.addEventListener('click', function () {
+        hideMenu();
+        if (item.open) openApp(item.open);
+        if (item.action === 'reboot') startBoot('reboot');
+        if (item.action === 'shutdown') startBoot('shutdown');
+      });
+      menu.appendChild(b);
+    });
+
+    menu.hidden = false;
+    var r = btn.getBoundingClientRect();
+    var mr = menu.getBoundingClientRect();
+    var left = Math.min(r.right - mr.width, window.innerWidth - mr.width - 8);
+    var top = r.bottom + 2;
+    if (top + mr.height > window.innerHeight - 8) top = Math.max(8, r.top - mr.height - 2);
+    menu.style.left = Math.max(8, left) + 'px';
+    menu.style.top = top + 'px';
+  }
+
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!menu.hidden) { hideMenu(); return; }
+    buildMenu();
+  });
+
+  document.addEventListener('pointerdown', function (e) {
+    if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) hideMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') hideMenu();
+  });
+  window.addEventListener('resize', hideMenu);
+
+  /* ================= Secuencias de arranque / apagado ================= */
+
+  var BOOT_HTML = {
+    haiku: function () {
+      return '<div class="boot-inner boot-center">' +
+        '<div class="boot-logo">H<span>a</span>iku</div>' +
+        '<div class="boot-sub">Welcome to Haiku</div>' +
+        '<div class="boot-icons">' +
+        '<span class="boot-icon lit"></span><span class="boot-icon"></span><span class="boot-icon"></span>' +
+        '<span class="boot-icon"></span><span class="boot-icon"></span></div>' +
+        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+        '</div>';
+    },
+    reactos: function () {
+      return '<div class="boot-inner boot-center">' +
+        '<div class="boot-logo"><span class="ro">React</span><span class="os">OS</span></div>' +
+        '<div class="boot-sub">Starting ReactOS…</div>' +
+        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+        '</div>';
+    },
+    amiga: function () {
+      return '<div class="boot-inner boot-center">' +
+        '<div class="boot-kick">' +
+        '<div class="boot-logo">Amiga</div>' +
+        '<div class="boot-sub">Kickstart 3.1</div>' +
+        '<div class="boot-sub">AmigaOS 3.9 · Workbench</div>' +
+        '<div class="boot-insert">Insert Workbench disk…</div>' +
+        '</div></div>';
+    },
+    kde: function () {
+      return '<div class="boot-inner boot-center">' +
+        '<div class="boot-logo">K<span>DE</span></div>' +
+        '<div class="boot-sub">K Desktop Environment 1.1</div>' +
+        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+        '</div>';
+    },
+    nextstep: function () {
+      return '<div class="boot-inner boot-center">' +
+        '<div class="boot-box">' +
+        '<div class="boot-logo">NeXT</div>' +
+        '<div class="boot-sub">NeXTSTEP 3.3</div>' +
+        '<div class="boot-sub">Loading Workspace Manager…</div>' +
+        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+        '</div></div>';
+    },
+    commodore: function () {
+      return '<div class="boot-inner">' +
+        '<p class="boot-line">    **** COMMODORE 64 BASIC V2 ****</p>' +
+        '<p class="boot-line"> 64K RAM SYSTEM  38911 BASIC BYTES FREE</p>' +
+        '<p class="boot-line">&nbsp;</p>' +
+        '<p class="boot-line">READY.</p>' +
+        '<p class="boot-line">LOAD "*",8,1</p>' +
+        '</div>';
+    },
+    tui: function () {
+      return '<div class="boot-inner" id="boot-lines"></div>';
+    }
+  };
+
+  var TUI_LINES = [
+    'Debian GNU/Linux 3.0 (woody)  gambita tty1',
+    '',
+    'BIOS-provided physical RAM map:',
+    '  BIOS-e820: 0000000000000000 - 000000000009fc00 (usable)',
+    '  BIOS-e820: 0000000000100000 - 0000000007ff0000 (usable)',
+    '',
+    'Memory: 128MB = 128MB total',
+    'Calibrating delay loop... 998.44 BogoMIPS',
+    'CPU: Intel Pentium II (Deschutes) stepping 02',
+    'Checking 386/387 coupling... OK',
+    'Checking HPET availability... OK',
+    '',
+    'Starting system logger: syslogd',
+    'Starting kernel log daemon: klogd',
+    'Starting internet superserver: inetd',
+    'Starting periodic command scheduler: cron',
+    'Starting OpenBSD Secure Shell server: sshd',
+    'Starting network interfaces: eth0',
+    'Starting NFS common utilities: statd',
+    '',
+    'gambita login: '
+  ];
+
+  var ICON_COUNT = 5;
+
+  function revealLines(container, lines, delay, done) {
+    var i = 0;
+    var timer = setInterval(function () {
+      if (i >= lines.length) {
+        clearInterval(timer);
+        if (done) done();
+        return;
+      }
+      var p = document.createElement('p');
+      p.className = 'boot-line';
+      p.textContent = lines[i] || '\u00a0';
+      container.appendChild(p);
+      i += 1;
+    }, delay);
+  }
+
+  function progress(skin, done, ms) {
+    var fill = bootEl.querySelector('.boot-bar-fill');
+    var icons = bootEl.querySelectorAll('.boot-icon');
+    var started = Date.now();
+    var total = ms || 2600;
+    var timer = setInterval(function () {
+      var t = Math.min(1, (Date.now() - started) / total);
+      if (fill) fill.style.width = Math.round(t * 100) + '%';
+      if (icons.length) {
+        var lit = Math.floor(t * icons.length) + 1;
+        icons.forEach(function (ic, idx) { ic.classList.toggle('lit', idx < lit); });
+      }
+      if (t >= 1) {
+        clearInterval(timer);
+        if (done) done();
+      }
+    }, 60);
+  }
+
+  function bootSequence(skin, done) {
+    bootEl.hidden = false;
+    bootEl.className = 'boot boot-' + skin;
+    bootEl.innerHTML = (BOOT_HTML[skin] || BOOT_HTML.haiku)();
+
+    if (skin === 'tui') {
+      var lines = bootEl.querySelector('#boot-lines');
+      revealLines(lines, TUI_LINES, 110, function () {
+        setTimeout(done, 700);
+      });
+    } else if (skin === 'commodore') {
+      setTimeout(done, 2600);
+    } else {
+      progress(skin, done, skin === 'haiku' ? 3000 : 2400);
+    }
+  }
+
+  var SHUTDOWN_LINES = {
+    haiku: [
+      'Saving settings…',
+      'Stopping application server…',
+      'Unmounting file systems…',
+      'Syncing disks…',
+      '',
+      'System halted.'
+    ],
+    amiga: [
+      'Workbench: closing windows…',
+      'Flushing disk cache…',
+      '',
+      'System halted. You may now power off.'
+    ],
+    reactos: [
+      'Saving your settings…',
+      'Closing network connections…',
+      'Flushing write cache…',
+      '',
+      'ReactOS is shutting down…'
+    ],
+    kde: [
+      'Saving session…',
+      'Stopping services…',
+      'Unmounting file systems…',
+      '',
+      'KDE shutdown complete.'
+    ],
+    nextstep: [
+      'Logging out…',
+      'Stopping Workspace Manager…',
+      'Syncing disks…',
+      '',
+      'System halted.'
+    ],
+    commodore: [
+      'POWER OFF',
+      '',
+      'THE SYSTEM IS NOW OFF.',
+      'PRESS ANY KEY TO POWER ON.'
+    ],
+    tui: [
+      'Broadcast message from root (tty1)',
+      '',
+      'The system is going down for power off NOW!',
+      '',
+      'Stopping periodic command scheduler: cron.',
+      'Stopping internet superserver: inetd.',
+      'Stopping OpenBSD Secure Shell server: sshd.',
+      'Saving random seed…',
+      'Unmounting local file systems…',
+      'Synchronizing SCSI cache',
+      'Power down.'
+    ]
+  };
+
+  function shutdownSequence(skin, done) {
+    bootEl.hidden = false;
+    bootEl.className = 'boot boot-tui';
+    bootEl.innerHTML = '<div class="boot-inner" id="boot-lines"></div>';
+    var lines = SHUTDOWN_LINES[skin] || SHUTDOWN_LINES.haiku;
+    var container = bootEl.querySelector('#boot-lines');
+    revealLines(container, lines, 150, function () {
+      setTimeout(done, 650);
+    });
+  }
+
+  function powerOffScreen(skin) {
+    bootEl.hidden = false;
+    bootEl.className = 'boot boot-tui boot-off';
+    bootEl.innerHTML = '<div class="boot-inner boot-center">' +
+      '<p class="boot-line" style="font-size:18px;margin-bottom:18px">It is now safe to turn off your computer.</p>' +
+      '<button type="button" class="boot-power" id="boot-power">Encender</button>' +
+      '</div>';
+    var b = document.getElementById('boot-power');
+    if (b) b.addEventListener('click', function () {
+      startBoot('reboot');
+    });
+  }
+
+  function startBoot(mode) {
+    var skin = currentSkin();
+    if (mode === 'shutdown') {
+      shutdownSequence(skin, function () { powerOffScreen(skin); });
+      return;
+    }
+    bootSequence(skin, function () {
+      bootEl.hidden = true;
+      bootEl.innerHTML = '';
+      document.dispatchEvent(new Event('gambita:grub'));
+    });
+  }
+
+  // Las opciones del menú contextual también pasan por la intro.
+  document.addEventListener('gambita:reboot', function () { startBoot('reboot'); });
+  document.addEventListener('gambita:reboot-off', function () { startBoot('shutdown'); });
+})();
