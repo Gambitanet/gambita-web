@@ -25,3 +25,13 @@ El sitio se sirve como estático con nginx. La configuración de referencia est�
 - Los iconos actuales son dibujos SVG propios, salvo la referencia a los recursos de Haiku (MIT) en el repositorio de Haiku.
 - No se incluyen iconos originales propietarios de Microsoft, Apple/NeXT, Hyperion/Commodore o AmigaOS.
 - Haiku es una marca de Haiku, Inc. Los demás nombres pertenecen a sus titulares.
+
+## Notas de iconos (pendiente de integrar)
+
+- **AmigaOS (opciones abiertas/convertidas a revisar):**
+  - OpenAmiga Emblem-icons (`emblem.iconmodule`, incluye conjunto Glenz).
+  - `tanshoku/amiga-MWB-icons` (GitHub): ~6000 iconos `.info` clásicos de MagicWB convertidos a PNG para uso en sistemas modernos. Revisar README/licencia y términos de autores originales antes de redistribuir.
+  - File Icons: incluye icono/logotipo de AmigaOS bajo licencia ISC (útil para UI moderna, no es un pack completo de Workbench).
+- **ReactOS:** iconos GPL en el repo de ReactOS (`dll/win32/.../res/icons`), convertibles.
+- **GNUstep:** iconos/imágenes GPL/LGPL en `libs-gui/Images`.
+- **Haiku:** iconos MIT en `haiku/haiku/data/artwork/icons` (HVIF), requieren conversión.
