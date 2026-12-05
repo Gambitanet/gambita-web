@@ -309,9 +309,9 @@
       { sep: true },
       { label: 'Color de escritorio', swatches: COLORS },
       { sep: true },
-      { label: 'Cambiar sistema…', run: function () {
+      { label: 'Reboot system', run: function () {
           if (document.getElementById('grub')) document.dispatchEvent(new Event('gambita:grub'));
-          else location.href = '/';
+          else location.href = '/?reboot=1';
         } },
       { sep: true },
       { label: 'Actualizar', run: function () { location.reload(); } }

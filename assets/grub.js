@@ -111,11 +111,15 @@
 
   document.addEventListener('gambita:grub', show);
 
-  var q = new URLSearchParams(location.search).get('skin');
+  var params = new URLSearchParams(location.search);
+  var q = params.get('skin');
   if (q && SKINS.some(function (s) { return s.id === q; })) {
     apply(q);
     hide();
     return;
+  }
+  if (params.get('reboot') === '1') {
+    try { history.replaceState(null, '', '/'); } catch (e) { /* ignore */ }
   }
   show();
 })();
