@@ -1,0 +1,267 @@
+/* Skins de escritorio. Base: Haiku (default, sin clase). Aproximaciones de estilo, no réplicas exactas. */
+
+/* ===== AmigaOS (Workbench) ===== */
+body.skin-amiga {
+  --desk: #0055AA;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  background-image: none;
+}
+body.skin-amiga .deskbar { background: #AAAAAA; border-bottom: 2px solid #000; box-shadow: none; }
+body.skin-amiga .menu-btn { background: #FFFFFF; color: #000; border-right: 2px solid #000; font-family: inherit; }
+body.skin-amiga .deskbar-nav a { color: #000; }
+body.skin-amiga .deskbar-nav a:hover { background: #FFFFFF; border-color: #000; }
+body.skin-amiga .clock { background: #AAAAAA; border-left: 2px solid #000; color: #000; font-family: inherit; }
+body.skin-amiga .icons a span { color: #FFFFFF; text-shadow: none; font-family: inherit; }
+body.skin-amiga .icons a:hover span { background: #FFFFFF; color: #000; }
+body.skin-amiga .window { background: #AAAAAA; border: 2px solid #000; border-radius: 0; box-shadow: none; }
+body.skin-amiga .window.active { box-shadow: none; }
+body.skin-amiga .tab { background: #AAAAAA; border-bottom: 2px solid #000; height: 24px; }
+body.skin-amiga .window.active .tab { background: repeating-linear-gradient(#FFFFFF 0 2px, #0055AA 2px 4px); }
+body.skin-amiga .window:not(.active) .tab { background: #AAAAAA; }
+body.skin-amiga .tab-title { font-family: inherit; font-weight: 700; color: #000; background: #AAAAAA; padding: 0 6px; }
+body.skin-amiga .win-btn { background: #AAAAAA; border: 2px solid #000; border-radius: 0; }
+body.skin-amiga .win-body { background: #DDDDDD; font-family: inherit; color: #000; }
+body.skin-amiga .win-body p, body.skin-amiga .win-body li { color: #000; }
+body.skin-amiga .statusbar { background: #AAAAAA; border-top: 2px solid #000; color: #000; }
+body.skin-amiga .statusbar a { color: #000; }
+body.skin-amiga .card { background: #CCCCCC; border: 2px solid #000; border-radius: 0; }
+body.skin-amiga .card:hover { background: #FFFFFF; border-color: #000; }
+body.skin-amiga .ctxmenu { background: #AAAAAA; border: 2px solid #000; border-radius: 0; box-shadow: none; }
+body.skin-amiga .ctxmenu button[role="menuitem"]:hover, body.skin-amiga .ctxmenu button[role="menuitem"]:focus-visible { background: #0055AA; color: #fff; }
+body.skin-amiga .taskbar button { background: #AAAAAA; border: 2px solid #000; border-radius: 0; box-shadow: none; }
+
+/* ===== ReactOS (clásico) ===== */
+body.skin-reactos {
+  --desk: #008080;
+  font-family: "MS Sans Serif", "Microsoft Sans Serif", Arial, "Liberation Sans", sans-serif;
+  font-size: 13px;
+  background-image: none;
+}
+body.skin-reactos .deskbar { background: #C0C0C0; border-top: 1px solid #FFFFFF; border-bottom: 2px solid #808080; box-shadow: none; color: #000; }
+body.skin-reactos .menu-btn { background: #C0C0C0; color: #000; border-right: 2px solid #808080; border-radius: 0; font-family: inherit; }
+body.skin-reactos .deskbar-nav a { color: #000; border-radius: 0; }
+body.skin-reactos .deskbar-nav a:hover { border: 1px dotted #000; background: #C0C0C0; }
+body.skin-reactos .clock { background: #C0C0C0; border-left: 2px solid #808080; color: #000; font-family: inherit; }
+body.skin-reactos .icons a span { color: #FFFFFF; text-shadow: none; }
+body.skin-reactos .icons a:hover span { background: #000080; }
+body.skin-reactos .window { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; border-radius: 0; box-shadow: 2px 2px 0 #000; }
+body.skin-reactos .window.active { box-shadow: 2px 2px 0 #000; }
+body.skin-reactos .tab { background: #808080; height: 22px; padding: 0 4px; border-bottom: 0; }
+body.skin-reactos .window.active .tab { background: #000080; }
+body.skin-reactos .tab-title { color: #C0C0C0; font-weight: 700; font-family: inherit; font-size: 13px; }
+body.skin-reactos .window.active .tab-title { color: #FFFFFF; }
+body.skin-reactos .win-btn { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; border-radius: 0; width: 16px; height: 14px; }
+body.skin-reactos .win-btn:hover { box-shadow: none; background: #C0C0C0; }
+body.skin-reactos .win-body { background: #FFFFFF; color: #000; font-family: inherit; }
+body.skin-reactos .win-body p, body.skin-reactos .win-body li { color: #000; }
+body.skin-reactos .statusbar { background: #C0C0C0; border-top: 1px solid #FFFFFF; color: #000; }
+body.skin-reactos .statusbar a { color: #000; }
+body.skin-reactos .card { background: #C0C0C0; border: 2px solid; border-color: #808080 #FFFFFF #FFFFFF #808080; border-radius: 0; }
+body.skin-reactos .card:hover { background: #C0C0C0; }
+body.skin-reactos .ctxmenu { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; border-radius: 0; box-shadow: 2px 2px 0 #000; }
+body.skin-reactos .ctxmenu button[role="menuitem"]:hover, body.skin-reactos .ctxmenu button[role="menuitem"]:focus-visible { background: #000080; color: #fff; }
+body.skin-reactos .taskbar button { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; border-radius: 0; box-shadow: none; }
+body.skin-reactos .btn { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; border-radius: 0; box-shadow: none; }
+
+/* ===== KDE 1.x / 2.0 (primeras versiones) ===== */
+body.skin-kde {
+  --desk: #3A6EA5;
+  font-family: "Helvetica", "Liberation Sans", Arial, sans-serif;
+  font-size: 13px;
+  background-image: none;
+}
+body.skin-kde .deskbar { background: #C0C0C0; border-top: 1px solid #FFFFFF; border-bottom: 1px solid #404040; box-shadow: none; color: #000; }
+body.skin-kde .menu-btn { background: #C0C0C0; color: #000; border: 0; border-right: 1px solid #808080; border-radius: 0; font-weight: 700; padding: 0 14px; }
+body.skin-kde .menu-btn:hover { background: #D4D0C8; }
+body.skin-kde .deskbar-nav a { color: #000; border-radius: 0; }
+body.skin-kde .deskbar-nav a:hover { background: #000080; border-color: #000080; color: #fff; }
+body.skin-kde .clock { background: #C0C0C0; color: #000; border-left: 1px solid #808080; }
+body.skin-kde .icons a span { color: #FFFFFF; text-shadow: 1px 1px 0 #000; }
+body.skin-kde .icons a:hover span { background: #000080; }
+body.skin-kde .window { background: #C0C0C0; border: 1px solid #404040; border-radius: 0; box-shadow: 2px 2px 0 rgba(0, 0, 0, .35); }
+body.skin-kde .window.active { box-shadow: 2px 2px 0 rgba(0, 0, 0, .35); }
+body.skin-kde .tab { background: #808080; height: 22px; padding: 0 4px; border-bottom: 0; }
+body.skin-kde .window.active .tab { background: linear-gradient(90deg, #000080, #1084D0); }
+body.skin-kde .tab-title { color: #D4D0C8; font-weight: 700; }
+body.skin-kde .window.active .tab-title { color: #FFFFFF; }
+body.skin-kde .win-btn { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; width: 16px; height: 14px; }
+body.skin-kde .win-btn:hover { box-shadow: none; background: #D4D0C8; }
+body.skin-kde .win-body { background: #FFFFFF; color: #000; }
+body.skin-kde .win-body p, body.skin-kde .win-body li { color: #000; }
+body.skin-kde .statusbar { background: #C0C0C0; border-top: 1px solid #FFFFFF; color: #000; }
+body.skin-kde .statusbar a { color: #000; }
+body.skin-kde .card { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; }
+body.skin-kde .card:hover { background: #D4D0C8; }
+body.skin-kde .ctxmenu { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; box-shadow: 2px 2px 0 rgba(0, 0, 0, .35); }
+body.skin-kde .ctxmenu button[role="menuitem"]:hover, body.skin-kde .ctxmenu button[role="menuitem"]:focus-visible { background: #000080; color: #fff; }
+body.skin-kde .taskbar button { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; box-shadow: none; }
+body.skin-kde .reopen { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; color: #000; }
+body.skin-kde .btn { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; color: #000; box-shadow: none; }
+
+/* ===== NeXTSTEP ===== */
+body.skin-nextstep {
+  --desk: #6F6F6F;
+  font-family: "Helvetica", "Liberation Sans", Arial, sans-serif;
+  background-image: radial-gradient(rgba(0, 0, 0, .18) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+body.skin-nextstep .deskbar { background: #AAAAAA; border-bottom: 2px solid #3A3A3A; box-shadow: none; }
+body.skin-nextstep .menu-btn { background: #AAAAAA; color: #000; border-right: 1px solid #3A3A3A; font-weight: 700; }
+body.skin-nextstep .deskbar-nav a { color: #000; border-radius: 0; }
+body.skin-nextstep .deskbar-nav a:hover { background: #555; color: #fff; border-color: #555; }
+body.skin-nextstep .clock { background: #AAAAAA; color: #000; border-left: 1px solid #3A3A3A; }
+body.skin-nextstep .icons a span { color: #FFFFFF; text-shadow: 1px 1px 0 #000; }
+body.skin-nextstep .icons a:hover span { background: #555; }
+body.skin-nextstep .window { background: #AAAAAA; border: 1px solid #000; border-radius: 0; box-shadow: 3px 3px 0 rgba(0, 0, 0, .4); }
+body.skin-nextstep .tab { background: linear-gradient(#BBBBBB, #8A8A8A); height: 26px; border-bottom: 1px solid #000; }
+body.skin-nextstep .window:not(.active) .tab { background: #AAAAAA; }
+body.skin-nextstep .tab-title { color: #000; font-weight: 700; }
+body.skin-nextstep .window:not(.active) .tab-title { color: #444; }
+body.skin-nextstep .win-btn { background: #AAAAAA; border: 1px solid #000; border-radius: 0; }
+body.skin-nextstep .win-body { background: #E8E8E8; color: #000; }
+body.skin-nextstep .win-body p, body.skin-nextstep .win-body li { color: #000; }
+body.skin-nextstep .statusbar { background: #AAAAAA; border-top: 2px solid #3A3A3A; color: #000; }
+body.skin-nextstep .statusbar a { color: #000; }
+body.skin-nextstep .card { background: #BBBBBB; border: 1px solid #000; border-radius: 0; }
+body.skin-nextstep .card:hover { background: #E8E8E8; }
+body.skin-nextstep .ctxmenu { background: #AAAAAA; border: 1px solid #000; border-radius: 0; box-shadow: 3px 3px 0 rgba(0, 0, 0, .4); }
+body.skin-nextstep .ctxmenu button[role="menuitem"]:hover, body.skin-nextstep .ctxmenu button[role="menuitem"]:focus-visible { background: #555; color: #fff; }
+body.skin-nextstep .taskbar button { background: #AAAAAA; border: 1px solid #000; border-radius: 0; box-shadow: none; }
+body.skin-nextstep .btn { background: #AAAAAA; border: 1px solid #000; border-radius: 0; color: #000; box-shadow: none; }
+
+/* ===== Menú de arranque GRUB ===== */
+.grub {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000;
+  color: #AAAAAA;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+}
+.grub[hidden] { display: none; }
+.grub-top {
+  background: #AAAAAA;
+  color: #000;
+  padding: 2px 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.grub-title { margin: 0; font: inherit; color: #000; font-weight: 700; }
+.grub-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.grub-box {
+  border: 1px solid #AAAAAA;
+  width: min(560px, 100%);
+  padding: 20px 24px 20px;
+}
+.grub-box h2 { margin: 0 0 12px; font: 700 15px inherit; color: #FFFFFF; letter-spacing: .02em; }
+.grub-menu { list-style: none; margin: 0; padding: 0; }
+.grub-menu li { margin: 0; }
+.grub-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: #AAAAAA;
+  background: transparent;
+  border: 0;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.grub-menu button[aria-selected="true"], .grub-menu button:hover, .grub-menu button:focus-visible {
+  background: #AAAAAA;
+  color: #000;
+  outline: none;
+}
+.grub-foot { margin-top: 18px; font-size: 14px; color: #AAAAAA; }
+.grub-foot p { margin: 0 0 6px; }
+.grub-msg { color: #FFFFFF; min-height: 1.5em; }
+
+/* ===== Commodore 64 (aproximación de estilo, sin charset ROM) ===== */
+body.skin-commodore {
+  --desk: #352879;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 14px;
+  background-image: none;
+  color: #A6A0FF;
+}
+body.skin-commodore .deskbar { background: #6C5EB5; color: #352879; border-bottom: 2px solid #A6A0FF; box-shadow: none; }
+body.skin-commodore .menu-btn { background: #A6A0FF; color: #352879; border: 0; border-right: 2px solid #352879; border-radius: 0; text-transform: uppercase; }
+body.skin-commodore .deskbar-nav a { color: #352879; text-transform: uppercase; border-radius: 0; }
+body.skin-commodore .deskbar-nav a:hover { background: #352879; color: #A6A0FF; border-color: #352879; }
+body.skin-commodore .clock { background: #6C5EB5; color: #352879; border-left: 2px solid #352879; }
+body.skin-commodore .icons a span { color: #A6A0FF; text-shadow: none; text-transform: uppercase; }
+body.skin-commodore .icons a:hover span { background: #A6A0FF; color: #352879; }
+body.skin-commodore .icon { filter: grayscale(1) brightness(1.6) sepia(1) hue-rotate(200deg) saturate(2); }
+body.skin-commodore .window { background: #352879; border: 2px solid #A6A0FF; border-radius: 0; box-shadow: none; color: #A6A0FF; }
+body.skin-commodore .window.active { box-shadow: none; }
+body.skin-commodore .tab { background: #352879; border-bottom: 2px solid #A6A0FF; height: 26px; }
+body.skin-commodore .window.active .tab { background: #A6A0FF; }
+body.skin-commodore .tab-title { color: #A6A0FF; text-transform: uppercase; font-weight: 700; }
+body.skin-commodore .window.active .tab-title { color: #352879; }
+body.skin-commodore .win-btn { background: #352879; border: 2px solid #A6A0FF; border-radius: 0; }
+body.skin-commodore .win-btn:hover { background: #A6A0FF; box-shadow: none; }
+body.skin-commodore .win-body { background: #352879; color: #A6A0FF; }
+body.skin-commodore .win-body p, body.skin-commodore .win-body li, body.skin-commodore .win-body h2, body.skin-commodore .win-body h3 { color: #A6A0FF; }
+body.skin-commodore .win-body a { color: #FFFFFF; }
+body.skin-commodore .box, body.skin-commodore .card, body.skin-commodore .cta { background: #352879; border: 2px solid #A6A0FF; border-radius: 0; color: #A6A0FF; }
+body.skin-commodore .statusbar { background: #6C5EB5; color: #352879; border-top: 2px solid #A6A0FF; }
+body.skin-commodore .statusbar a { color: #352879; }
+body.skin-commodore .ctxmenu { background: #352879; border: 2px solid #A6A0FF; border-radius: 0; box-shadow: none; color: #A6A0FF; }
+body.skin-commodore .ctxmenu button[role="menuitem"] { color: #A6A0FF; }
+body.skin-commodore .ctxmenu button[role="menuitem"]:hover, body.skin-commodore .ctxmenu button[role="menuitem"]:focus-visible { background: #A6A0FF; color: #352879; }
+body.skin-commodore .taskbar button, body.skin-commodore .reopen { background: #352879; color: #A6A0FF; border: 2px solid #A6A0FF; border-radius: 0; }
+body.skin-commodore .btn { background: #352879; color: #A6A0FF; border: 2px solid #A6A0FF; border-radius: 0; text-transform: uppercase; box-shadow: none; }
+body.skin-commodore .btn:hover { background: #A6A0FF; color: #352879; }
+
+/* ===== TUI (terminal de texto) ===== */
+body.skin-tui {
+  --desk: #000000;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  background-image: none;
+  color: #33FF66;
+}
+body.skin-tui .deskbar { background: #000; color: #33FF66; border-bottom: 1px solid #33FF66; box-shadow: none; }
+body.skin-tui .menu-btn { background: #33FF66; color: #000; border: 0; border-radius: 0; font-weight: 700; }
+body.skin-tui .deskbar-nav a { color: #33FF66; border: 1px solid transparent; border-radius: 0; }
+body.skin-tui .deskbar-nav a:hover { background: #33FF66; color: #000; border-color: #33FF66; }
+body.skin-tui .clock { background: #000; color: #33FF66; border-left: 1px solid #33FF66; }
+body.skin-tui .icons a { color: #33FF66; }
+body.skin-tui .icons a span { color: #33FF66; text-shadow: none; }
+body.skin-tui .icons a:hover span { background: #33FF66; color: #000; }
+body.skin-tui .icon { display: none; }
+body.skin-tui .icons a::before { content: "[ ]"; }
+body.skin-tui .window { background: #000; border: 1px solid #33FF66; border-radius: 0; box-shadow: none; color: #33FF66; }
+body.skin-tui .window.active { box-shadow: none; }
+body.skin-tui .tab { background: #000; height: 24px; border-bottom: 1px solid #33FF66; }
+body.skin-tui .window.active .tab { background: #33FF66; }
+body.skin-tui .tab-title { color: #33FF66; font-weight: 700; }
+body.skin-tui .window.active .tab-title { color: #000; }
+body.skin-tui .win-btn { background: transparent; border: 0; border-radius: 0; width: auto; height: auto; color: inherit; font: inherit; padding: 0 4px; }
+body.skin-tui .win-btn:hover { background: transparent; box-shadow: none; }
+body.skin-tui .win-btn.close::before { content: "[x]"; }
+body.skin-tui .win-btn.min::before { content: "[_]"; }
+body.skin-tui .win-btn.zoom::before { content: "[+]"; }
+body.skin-tui .win-btn.close, body.skin-tui .win-btn.min, body.skin-tui .win-btn.zoom { color: inherit; }
+body.skin-tui .window.active .win-btn { color: #000; }
+body.skin-tui .win-body { background: #000; color: #33FF66; }
+body.skin-tui .win-body p, body.skin-tui .win-body li, body.skin-tui .win-body h2, body.skin-tui .win-body h3, body.skin-tui .win-body td, body.skin-tui .win-body th { color: #33FF66; }
+body.skin-tui .win-body a { color: #9CFFB8; }
+body.skin-tui .box, body.skin-tui .card, body.skin-tui .cta { background: #000; border: 1px dashed #33FF66; border-radius: 0; color: #33FF66; }
+body.skin-tui .statusbar { background: #000; color: #33FF66; border-top: 1px solid #33FF66; }
+body.skin-tui .statusbar a { color: #33FF66; }
+body.skin-tui .ctxmenu { background: #000; border: 1px solid #33FF66; border-radius: 0; box-shadow: none; color: #33FF66; }
+body.skin-tui .ctxmenu button[role="menuitem"] { color: #33FF66; }
+body.skin-tui .ctxmenu button[role="menuitem"]:hover, body.skin-tui .ctxmenu button[role="menuitem"]:focus-visible { background: #33FF66; color: #000; }
+body.skin-tui .ctxmenu hr { border-top-color: #33FF66; }
+body.skin-tui .taskbar button, body.skin-tui .reopen { background: #000; color: #33FF66; border: 1px solid #33FF66; border-radius: 0; }
+body.skin-tui .btn { background: #000; color: #33FF66; border: 1px solid #33FF66; border-radius: 0; box-shadow: none; }
+body.skin-tui .btn:hover { background: #33FF66; color: #000; }
+body.skin-tui .desktop { padding-top: 24px; }

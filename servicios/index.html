@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicios de desarrollo web y móvil · gambita.net</title>
+  <meta name="description" content="Desarrollo web y de aplicaciones móviles a medida. Presupuesto sin compromiso.">
+  <meta name="theme-color" content="#336699">
+  <link rel="canonical" href="https://gambita.net/servicios/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/desktop.css">
+  <link rel="stylesheet" href="/assets/skins.css">
+  <style>
+    .desktop { grid-template-columns: 1fr; max-width: 920px; }
+    .win-body h2 { font: 700 18px var(--sans); margin: 24px 0 8px; }
+    .win-body h2:first-child { margin-top: 0; }
+    .win-body ul { padding-left: 20px; margin: 8px 0 0; }
+    .win-body li { margin-bottom: 6px; color: var(--ink); }
+    .grid-2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 12px; }
+    .box { border: 1px solid #999; background: #F7F7F7; padding: 16px; box-shadow: inset 1px 1px 0 #fff; }
+    .box h3 { font: 700 15px var(--sans); margin: 0 0 6px; }
+    .box p { color: var(--ink); font-size: 14px; }
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+    .steps li { counter-increment: s; border: 1px solid #999; background: #fff; padding: 10px 12px 10px 48px; position: relative; color: var(--ink); }
+    .steps li::before { content: counter(s); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; background: var(--focus); border: 1px solid #222; text-align: center; font: 700 13px/22px var(--mono); }
+    .cta { margin-top: 28px; padding: 16px; border: 1px solid #222; background: #FFF6CC; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .btn { display: inline-block; background: #EEE; color: var(--ink); border: 1px solid #222; padding: 8px 16px; text-decoration: none; font-weight: 700; box-shadow: inset -1px -1px 0 #888, inset 1px 1px 0 #fff; }
+    .btn:hover, .btn:focus-visible { background: var(--focus); outline: 2px solid var(--focus); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-globe" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#7FB0D9" stroke="#222" stroke-width="2"/><ellipse cx="24" cy="24" rx="8" ry="18" fill="none" stroke="#222" stroke-width="2"/><path d="M6 24h36M9 15h30M9 33h30" stroke="#222" stroke-width="1.5" fill="none"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="4" fill="#fff" stroke="#222" stroke-width="2"/><rect x="17" y="11" width="14" height="22" fill="#336699"/><circle cx="24" cy="38" r="2" fill="#222"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#ddd" stroke="#222" stroke-width="2" stroke-dasharray="4 3"/><circle cx="24" cy="24" r="6" fill="#fff" stroke="#222" stroke-width="2"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" fill="#fff" stroke="#222" stroke-width="2"/><path d="M5 11l19 16 19-16" fill="none" stroke="#222" stroke-width="2"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="deskbar" role="banner">
+    <a class="menu-btn" href="/" style="display:flex;align-items:center;text-decoration:none">gambita</a>
+    <nav class="deskbar-nav" aria-label="Principal">
+      <a href="#web">Web</a>
+      <a href="#movil">Apps móviles</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <time class="clock" id="clock" aria-live="off"></time>
+  </header>
+
+  <main class="desktop">
+    <section class="window" aria-labelledby="t-serv">
+      <div class="tab">
+        <button class="win-btn close" type="button" aria-label="Cerrar"></button>
+        <button class="win-btn min" type="button" aria-label="Minimizar"></button>
+        <h1 class="tab-title" id="t-serv">Servicios de desarrollo</h1>
+        <button class="win-btn zoom" type="button" aria-label="Maximizar"></button>
+      </div>
+      <div class="win-body">
+        <p class="lead">Desarrollo freelance de páginas web y aplicaciones móviles a medida. Trabajo directamente contigo, sin intermediarios, y te explico cada decisión técnica en un lenguaje claro.</p>
+
+        <h2 id="web">Desarrollo web</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>Webs corporativas y landing pages</h3>
+            <p>Diseño y desarrollo de sitios rápidos, accesibles y fáciles de mantener, con la marca de tu negocio y optimizados para móvil.</p>
+          </div>
+          <div class="box">
+            <h3>Aplicaciones web</h3>
+            <p>Paneles, herramientas internas y servicios con usuarios, autenticación y base de datos, construidos con tecnologías modernas.</p>
+          </div>
+          <div class="box">
+            <h3>Rendimiento y SEO técnico</h3>
+            <p>Mejora de velocidad, Core Web Vitals, metadatos y estructura para que te encuentren mejor en buscadores.</p>
+          </div>
+          <div class="box">
+            <h3>Mantenimiento</h3>
+            <p>Actualizaciones, copias de seguridad, despliegues y soporte para que tu web siga funcionando sin preocupaciones.</p>
+          </div>
+        </div>
+
+        <h2 id="movil">Aplicaciones móviles</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>Apps Android e iOS</h3>
+            <p>Desarrollo multiplataforma con React Native y Expo, o nativo cuando el proyecto lo requiere. Publicación en Google Play y App Store.</p>
+          </div>
+          <div class="box">
+            <h3>Funciones de cámara, sensores y notificaciones</h3>
+            <p>Integración de cámara, micrófono, geolocalización, notificaciones push y servicios externos como Telegram o pasarelas de pago.</p>
+          </div>
+          <div class="box">
+            <h3>Pruebas y calidad</h3>
+            <p>Pruebas en dispositivos reales, control de errores y revisión de permisos y privacidad antes de cada publicación.</p>
+          </div>
+          <div class="box">
+            <h3>Prototipos y MVP</h3>
+            <p>Una primera versión funcional en poco tiempo para validar tu idea con usuarios antes de invertir más.</p>
+          </div>
+        </div>
+
+        <h2 id="proceso">Cómo trabajamos</h2>
+        <ol class="steps">
+          <li>Me cuentas el proyecto, el objetivo y el plazo aproximado.</li>
+          <li>Te envío un presupuesto cerrado y una propuesta de alcance por escrito, sin compromiso.</li>
+          <li>Desarrollo por fases con entregas revisables para que veas el avance.</li>
+          <li>Publico la web o la app y te dejo documentación y, si lo necesitas, un plan de mantenimiento.</li>
+        </ol>
+
+        <div class="cta" id="contacto">
+          <div>
+            <strong>¿Tienes un proyecto en mente?</strong><br>
+            <span>Cuéntame qué necesitas y te respondo con un presupuesto.</span>
+          </div>
+          <a class="btn" href="mailto:info@gambita.net?subject=Presupuesto%20de%20proyecto">Pedir presupuesto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <div class="taskbar" id="taskbar"></div>
+    <button class="reopen" id="reopen" type="button" hidden>Reabrir ventana</button>
+    <span>© 2026 gambita.net</span>
+    <a href="/privacidad/">Política de privacidad</a>
+  </footer>
+
+  <script src="/assets/desktop.js" defer></script>
+</body>
+</html>

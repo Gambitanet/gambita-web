@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kernel panic - not syncing: 404</title>
+  <style>
+    html, body { margin: 0; min-height: 100%; background: #000; color: #cfcfcf; }
+    body { font: 15px/1.5 "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace; padding: 18px; }
+    .panic { white-space: pre-wrap; max-width: 1100px; }
+    .w { color: #fff; }
+    .r { color: #ff6b6b; }
+    .y { color: #ffd966; }
+    a { color: #9cdcfe; }
+    .cursor { display: inline-block; width: 0.6em; height: 1.1em; background: #cfcfcf; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+<pre class="panic"><span class="r">[    0.000000] Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(404,0)</span>
+[    0.000000] CPU: 0 PID: 1 Comm: init Not tainted 6.12.118-gambita #1
+[    0.000000] Hardware name: gambita.net web/VM, BIOS 2026.12
+[    0.000000] Call Trace:
+[    0.000000]  &lt;TASK&gt;
+[    0.000000]  dump_stack_lvl+0x47/0x60
+[    0.000000]  panic+0x192/0x360
+[    0.000000]  mount_root_generic+0x1f0/0x240
+[    0.000000]  prepare_namespace+0x1e4/0x230
+[    0.000000]  kernel_init_freeable+0x2f5/0x340
+[    0.000000]  ret_from_fork+0x34/0x50
+[    0.000000]  &lt;/TASK&gt;
+
+<span class="y">[    0.000001] ---[ end Kernel panic - not syncing: requested page not found ]---</span>
+
+<span class="w">gambita.net :: recurso no encontrado</span>
+La ruta que has pedido no existe en este sistema.
+
+  ruta solicitada: <span id="path">/desconocida</span>
+  código:          404
+  acción:          pulsa R para reiniciar o vuelve a / 
+
+<span class="w">root@gambita:/#</span> <a href="/">cd /home</a><span class="cursor"></span>
+</pre>
+<script>
+  (function () {
+    var p = location.pathname || '/';
+    var el = document.getElementById('path');
+    if (el) el.textContent = p;
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'r' || e.key === 'R' || e.key === 'Enter') location.href = '/';
+    });
+  })();
+</script>
+</body>
+</html>

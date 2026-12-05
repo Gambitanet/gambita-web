@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gambita.net · Escritorio</title>
+  <meta name="description" content="gambita.net: proyectos y servicios de desarrollo web y móvil.">
+  <meta name="theme-color" content="#336699">
+  <link rel="canonical" href="https://gambita.net/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/desktop.css">
+  <link rel="stylesheet" href="/assets/skins.css">
+</head>
+<body>
+  <div class="grub" id="grub" hidden>
+    <div class="grub-top"><span>GNU GRUB</span><span>Gestor de arranque</span></div>
+    <div class="grub-body">
+      <div class="grub-box">
+        <h2>Seleccione el sistema para arrancar</h2>
+        <ul class="grub-menu" id="grub-menu" role="listbox" aria-label="Sistemas"></ul>
+        <div class="grub-foot">
+          <p class="grub-msg" id="grub-msg" aria-live="polite"></p>
+          <p>Use las teclas &#9650; y &#9660; para elegir el sistema. Pulse Intro para arrancarlo.</p>
+          <p>También puede hacer clic en un sistema para cargarlo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-app" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="6" fill="#FFCB00" stroke="#222" stroke-width="2"/><circle cx="24" cy="22" r="8" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="24" cy="22" r="3" fill="#222"/><rect x="14" y="34" width="20" height="4" rx="2" fill="#222"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 48 48"><path d="M5 12h14l4 4h20v22H5z" fill="#FFCB00" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M5 20h38" stroke="#222" stroke-width="2"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 48 48"><path d="M12 5h16l10 10v28H12z" fill="#fff" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M28 5v10h10" fill="none" stroke="#222" stroke-width="2"/><path d="M18 24h12M18 30h12M18 36h8" stroke="#336699" stroke-width="2.5"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" fill="#fff" stroke="#222" stroke-width="2"/><path d="M5 11l19 16 19-16" fill="none" stroke="#222" stroke-width="2"/></symbol>
+      <symbol id="i-term" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="3" fill="#222" stroke="#222" stroke-width="2"/><path d="M12 18l6 5-6 5" fill="none" stroke="#FFCB00" stroke-width="2.5"/><path d="M22 31h12" stroke="#fff" stroke-width="2.5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="4" fill="#fff" stroke="#222" stroke-width="2"/><rect x="17" y="11" width="14" height="22" fill="#336699"/><circle cx="24" cy="38" r="2" fill="#222"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#7FB0D9" stroke="#222" stroke-width="2"/><ellipse cx="24" cy="24" rx="8" ry="18" fill="none" stroke="#222" stroke-width="2"/><path d="M6 24h36M9 15h30M9 33h30" stroke="#222" stroke-width="1.5" fill="none"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#ddd" stroke="#222" stroke-width="2" stroke-dasharray="4 3"/><circle cx="24" cy="24" r="6" fill="#fff" stroke="#222" stroke-width="2"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="deskbar" role="banner">
+    <button class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false">gambita</button>
+    <nav class="deskbar-nav" aria-label="Principal">
+      <a href="/servicios/" data-open="servicios">Servicios</a>
+      <a href="/vigia/" data-open="vigia">VIGÍA</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <time class="clock" id="clock" aria-live="off"></time>
+  </header>
+
+  <main class="desktop">
+    <ul class="icons" aria-label="Escritorio">
+      <li><a href="/vigia/" data-open="vigia"><svg class="icon"><use href="#i-app"/></svg><span>VIGÍA</span></a></li>
+      <li><a href="/servicios/" data-open="servicios"><svg class="icon"><use href="#i-term"/></svg><span>Servicios</span></a></li>
+      <li><a href="/servicios/#movil" data-open="servicios" data-anchor="movil"><svg class="icon"><use href="#i-phone"/></svg><span>Apps móviles</span></a></li>
+      <li><a href="/servicios/#web" data-open="servicios" data-anchor="web"><svg class="icon"><use href="#i-globe"/></svg><span>Web</span></a></li>
+      <li><a href="/privacidad/" data-open="privacidad"><svg class="icon"><use href="#i-doc"/></svg><span>Privacidad</span></a></li>
+      <li><a href="#contacto"><svg class="icon"><use href="#i-mail"/></svg><span>Contacto</span></a></li>
+    </ul>
+
+    <section class="window win-main" aria-labelledby="t-bienvenida">
+      <div class="tab">
+        <button class="win-btn close" type="button" aria-label="Cerrar"></button>
+        <button class="win-btn min" type="button" aria-label="Minimizar"></button>
+        <h1 class="tab-title" id="t-bienvenida">Bienvenido a gambita.net</h1>
+        <button class="win-btn zoom" type="button" aria-label="Maximizar"></button>
+      </div>
+      <div class="win-body">
+        <p class="lead">Este es mi escritorio en la web: proyectos propios y servicios de desarrollo para quien necesite una web o una app. Elige un icono o usa el menú superior.</p>
+        <div class="cards">
+          <a class="card" href="/vigia/" data-open="vigia">
+            <svg class="icon sm"><use href="#i-app"/></svg>
+            <div>
+              <h2>VIGÍA</h2>
+              <p>Videovigilancia con el móvil y alertas a Telegram.</p>
+            </div>
+          </a>
+          <a class="card" href="/servicios/" data-open="servicios">
+            <svg class="icon sm"><use href="#i-gear"/></svg>
+            <div>
+              <h2>Servicios</h2>
+              <p>Desarrollo web y de aplicaciones móviles a medida.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="window win-small" id="contacto" aria-labelledby="t-contacto">
+      <div class="tab">
+        <button class="win-btn close" type="button" aria-label="Cerrar"></button>
+        <button class="win-btn min" type="button" aria-label="Minimizar"></button>
+        <h2 class="tab-title" id="t-contacto">Contacto</h2>
+        <button class="win-btn zoom" type="button" aria-label="Maximizar"></button>
+      </div>
+      <div class="win-body">
+        <p>Escribe a <a href="mailto:info@gambita.net">info@gambita.net</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <div class="taskbar" id="taskbar"></div>
+    <button class="reopen" id="reopen" type="button" hidden>Reabrir ventana</button>
+    <span>© 2026 gambita.net</span>
+    <a href="/privacidad/" data-open="privacidad">Política de privacidad</a>
+  </footer>
+
+  <script src="/assets/desktop.js" defer></script>
+  <script src="/assets/grub.js" defer></script>
+</body>
+</html>
