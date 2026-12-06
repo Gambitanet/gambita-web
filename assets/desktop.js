@@ -144,7 +144,160 @@
     closedStack.slice().forEach(function (w) { showWin(w); });
   }
 
+  var winMenu = null;
+
+  function ensureWinMenu() {
+    if (winMenu) return winMenu;
+    winMenu = document.createElement('div');
+    winMenu.className = 'winmenu';
+    winMenu.setAttribute('role', 'menu');
+    winMenu.hidden = true;
+    document.body.appendChild(winMenu);
+    document.addEventListener('pointerdown', function (e) {
+      if (!winMenu.hidden && !winMenu.contains(e.target) &&
+          !e.target.closest('.menubar button')) {
+        closeWinMenu();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeWinMenu();
+    });
+    window.addEventListener('resize', closeWinMenu);
+    return winMenu;
+  }
+
+  function closeWinMenu() {
+    if (!winMenu) return;
+    winMenu.hidden = true;
+    Array.prototype.forEach.call(document.querySelectorAll('.menubar button[aria-expanded="true"]'),
+      function (b) { b.setAttribute('aria-expanded', 'false'); });
+  }
+
+  function openWinMenu(button, items, w) {
+    var menu = ensureWinMenu();
+    menu.innerHTML = '';
+    items.forEach(function (item) {
+      if (item.sep) {
+        var hr = document.createElement('hr');
+        menu.appendChild(hr);
+        return;
+      }
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'menuitem');
+      b.textContent = item.label;
+      if (item.disabled) b.disabled = true;
+      b.addEventListener('click', function () {
+        closeWinMenu();
+        if (item.run) item.run(w);
+      });
+      menu.appendChild(b);
+    });
+    menu.hidden = false;
+    var r = button.getBoundingClientRect();
+    var mr = menu.getBoundingClientRect();
+    var left = Math.min(r.left, window.innerWidth - mr.width - 8);
+    var top = r.bottom + 1;
+    if (top + mr.height > window.innerHeight - 8) top = Math.max(8, r.top - mr.height - 1);
+    menu.style.left = Math.max(8, left) + 'px';
+    menu.style.top = top + 'px';
+    button.setAttribute('aria-expanded', 'true');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text);
+    } else {
+      var t = document.createElement('textarea');
+      t.value = text;
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      t.remove();
+    }
+  }
+
+  function selectWindowText(w) {
+    var body = w.querySelector('.win-body');
+    if (!body) return;
+    var range = document.createRange();
+    range.selectNodeContents(body);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  function menusForWindow(w) {
+    return [
+      {
+        label: 'Archivo',
+        items: [
+          { label: 'Abrir VIGÍA', run: function () { openApp('vigia'); } },
+          { label: 'Abrir Servicios', run: function () { openApp('servicios'); } },
+          { label: 'Abrir Privacidad', run: function () { openApp('privacidad'); } },
+          { sep: true },
+          { label: 'Cerrar ventana', run: function (win) { close(win); } }
+        ]
+      },
+      {
+        label: 'Editar',
+        items: [
+          { label: 'Copiar correo', run: function () { copyText('info@gambita.net'); } },
+          { label: 'Seleccionar todo', run: function (win) { selectWindowText(win); } }
+        ]
+      },
+      {
+        label: 'Ver',
+        items: [
+          { label: w.classList.contains('maximized') ? 'Restaurar' : 'Maximizar', run: function (win) { toggleMax(win); } },
+          { label: 'Minimizar', run: function (win) { minimize(win); } },
+          { sep: true },
+          { label: 'Recargar escritorio', run: function () { location.reload(); } }
+        ]
+      },
+      {
+        label: 'Ayuda',
+        items: [
+          { label: 'Acerca de gambita.net', run: function () { openApp('acerca'); } },
+          { label: 'Política de privacidad', run: function () { openApp('privacidad'); } }
+        ]
+      }
+    ];
+  }
+
+  function buildMenuBar(w) {
+    if (w.querySelector('.menubar')) return;
+    var bar = document.createElement('div');
+    bar.className = 'menubar';
+    bar.setAttribute('role', 'menubar');
+    menusForWindow(w).forEach(function (menu) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'menuitem');
+      b.setAttribute('aria-haspopup', 'true');
+      b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = '<u>' + menu.label.charAt(0) + '</u>' + menu.label.slice(1);
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!winMenu || winMenu.hidden) {
+          openWinMenu(b, menu.items, w);
+        } else if (b.getAttribute('aria-expanded') === 'true') {
+          closeWinMenu();
+        } else {
+          openWinMenu(b, menu.items, w);
+        }
+      });
+      b.addEventListener('pointerenter', function () {
+        if (winMenu && !winMenu.hidden) openWinMenu(b, menu.items, w);
+      });
+      bar.appendChild(b);
+    });
+    var body = w.querySelector('.win-body');
+    w.insertBefore(bar, body);
+  }
+
   function bindWindow(w) {
+    buildMenuBar(w);
     if (w._bound) return;
     w._bound = true;
     if (!w.dataset.x) setOffset(w, 0, 0);

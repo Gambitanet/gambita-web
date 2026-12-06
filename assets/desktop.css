@@ -538,3 +538,135 @@ body.skin-haiku .reopen:hover { background: #ffe04a; }
 body.skin-haiku .icons .icon { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .45)); }
 body.skin-haiku .icons .icon { width: 44px; height: 44px; }
 body.skin-haiku .icons a { font-size: 12px; }
+
+/* Iconos originales de Haiku (MIT), solo en la skin Haiku */
+.icon-haiku,
+.nav-ico-haiku { display: none; }
+body.skin-haiku .icons .icon { display: none; }
+body.skin-haiku .icons .icon-haiku {
+  display: block;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .5));
+}
+body.skin-haiku .deskbar-nav a .nav-ico { display: none; }
+body.skin-haiku .deskbar-nav a .nav-ico-haiku {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  body.skin-haiku .nav-ico-haiku { display: none !important; }
+}
+
+/* ===== Barra de menus de las ventanas (Haiku) ===== */
+.menubar { display: none; }
+body.skin-haiku .menubar {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  height: 22px;
+  padding: 0 3px;
+  background: linear-gradient(#ececec, #d4d4d4);
+  border-bottom: 1px solid #8f8f8f;
+  font: 12px var(--sans);
+  color: #111;
+}
+body.skin-haiku .menubar button {
+  background: none;
+  border: 0;
+  padding: 0 9px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+body.skin-haiku .menubar button:hover,
+body.skin-haiku .menubar button[aria-expanded="true"] {
+  background: #336699;
+  color: #fff;
+}
+body.skin-haiku .menubar button u { text-decoration: underline; text-underline-offset: 2px; }
+
+.winmenu {
+  position: fixed;
+  z-index: 320;
+  min-width: 220px;
+  padding: 3px;
+  background: #e6e6e6;
+  border: 1px solid #333;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .3);
+  font: 13px var(--sans);
+  color: #111;
+}
+.winmenu[hidden] { display: none; }
+.winmenu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 4px 16px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.winmenu button:hover,
+.winmenu button:focus-visible { background: #336699; color: #fff; outline: none; }
+.winmenu button:disabled { color: #888; }
+.winmenu hr { border: 0; border-top: 1px solid #aaa; margin: 3px 1px; }
+
+/* Pestana pequena que sobresale por encima de la ventana, como en Haiku */
+body.skin-haiku .window {
+  border-radius: 0;
+  overflow: visible;
+  margin-top: 24px;
+}
+body.skin-haiku .window .tab {
+  position: absolute;
+  top: -24px;
+  left: -1px;
+  width: max-content;
+  max-width: 100%;
+  height: 24px;
+  margin: 0;
+  border: 1px solid #404040;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: #d8d8d8;
+  z-index: 2;
+}
+body.skin-haiku .window .tab-title { max-width: min(420px, calc(100vw - 320px)); }
+body.skin-haiku .window .tab::before { background: #d8d8d8; }
+@media (min-width: 761px) {
+  body.skin-haiku .window.maximized { margin-top: 0; padding-top: 24px; }
+  body.skin-haiku .window.maximized .tab { top: 0; left: 0; }
+}
+
+/* Escritorio Haiku: fila de iconos arriba, ventanas desplazadas a la derecha */
+body.skin-haiku .desktop { align-content: start; }
+body.skin-haiku .icons {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0 0 4px;
+}
+body.skin-haiku .icons li { flex: none; }
+body.skin-haiku .win-main,
+body.skin-haiku .win-small { grid-column: 2; }
+
+@media (max-width: 760px) {
+  body.skin-haiku .icons {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+  body.skin-haiku .win-main,
+  body.skin-haiku .win-small { grid-column: 1; }
+}
