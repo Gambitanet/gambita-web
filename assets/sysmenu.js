@@ -56,25 +56,38 @@
     reactos: {
       title: 'Inicio',
       items: [
-        { label: 'Programas · VIGÍA', open: 'vigia' },
-        { label: 'Documentos · Servicios', open: 'servicios' },
-        { label: 'Configuración · Privacidad', open: 'privacidad' },
+        { label: 'Programas ▸ VIGÍA', open: 'vigia' },
+        { label: 'Documentos ▸ Servicios', open: 'servicios' },
+        { label: 'Configuración ▸ Privacidad', open: 'privacidad' },
         { label: 'Acerca de ReactOS…', open: 'acerca' },
         { sep: true },
         { label: 'Reiniciar…', action: 'reboot' },
         { label: 'Apagar el equipo…', action: 'shutdown' }
       ]
     },
-    kde: {
+    debian: {
+      title: 'Menú principal',
+      items: [
+        { label: 'Programas ▸ VIGÍA', open: 'vigia' },
+        { label: 'Programas ▸ Servicios', open: 'servicios' },
+        { label: 'Configuración ▸ Preferencias', open: 'acerca' },
+        { label: 'Ayuda ▸ Privacidad', open: 'privacidad' },
+        { sep: true },
+        { label: 'Cerrar sesión…', action: 'reboot' },
+        { label: 'Apagar el equipo…', action: 'shutdown' }
+      ]
+    },
+    redhat: {
       title: 'K',
       items: [
-        { label: 'Aplicaciones · VIGÍA', open: 'vigia' },
-        { label: 'Servicios', open: 'servicios' },
-        { label: 'Configuración', open: 'acerca' },
+        { label: 'Aplicaciones ▸ VIGÍA', open: 'vigia' },
+        { label: 'Aplicaciones ▸ Servicios', open: 'servicios' },
+        { label: 'Centro de control', open: 'acerca' },
         { label: 'Privacidad', open: 'privacidad' },
         { sep: true },
-        { label: 'Cerrar sesión y reiniciar…', action: 'reboot' },
-        { label: 'Apagar…', action: 'shutdown' }
+        { label: 'Cerrar la sesión', action: 'reboot' },
+        { label: 'Reiniciar el equipo', action: 'reboot' },
+        { label: 'Apagar el equipo', action: 'shutdown' }
       ]
     },
     nextstep: {
@@ -102,7 +115,7 @@
       ]
     },
     tui: {
-      title: 'gambita',
+      title: 'Debian (recuperación)',
       items: [
         { label: '[1] VIGÍA', open: 'vigia' },
         { label: '[2] Servicios', open: 'servicios' },
@@ -201,13 +214,6 @@
         '<div class="boot-insert">Insert Workbench disk…</div>' +
         '</div></div>';
     },
-    kde: function () {
-      return '<div class="boot-inner boot-center">' +
-        '<div class="boot-logo">K<span>DE</span></div>' +
-        '<div class="boot-sub">K Desktop Environment 1.1</div>' +
-        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
-        '</div>';
-    },
     nextstep: function () {
       return '<div class="boot-inner boot-center">' +
         '<div class="boot-box">' +
@@ -226,10 +232,55 @@
         '<p class="boot-line">LOAD "*",8,1</p>' +
         '</div>';
     },
-    tui: function () {
-      return '<div class="boot-inner" id="boot-lines"></div>';
-    }
+    debian: function () { return '<div class="boot-inner" id="boot-lines"></div>'; },
+    redhat: function () { return '<div class="boot-inner" id="boot-lines"></div>'; },
+    tui: function () { return '<div class="boot-inner" id="boot-lines"></div>'; }
   };
+
+  var DEBIAN_BOOT = [
+    'Debian GNU/Linux 3.0 (woody)  localhost tty1',
+    '',
+    'BIOS-provided physical RAM map:',
+    '  BIOS-e820: 0000000000000000 - 000000000009fc00 (usable)',
+    '  BIOS-e820: 0000000000100000 - 0000000007ff0000 (usable)',
+    '',
+    'Memory: 128MB = 128MB total',
+    'Calibrating delay loop... 998.44 BogoMIPS',
+    'CPU: Intel Pentium II (Deschutes) stepping 02',
+    'Checking 386/387 coupling... OK',
+    '',
+    'Starting system logger: syslogd',
+    'Starting kernel log daemon: klogd',
+    'Starting internet superserver: inetd',
+    'Starting X font server: xfs',
+    'Starting GNOME display manager: gdm',
+    '',
+    'Debian GNU/Linux 3.0 localhost tty1',
+    'localhost login: '
+  ];
+
+  var REDHAT_BOOT = [
+    'Red Hat Linux release 7.3 (Valhalla)',
+    'Kernel 2.4.18-3 on an i686',
+    '',
+    'Memory: 128MB',
+    'Calibrating delay loop... 1196.03 BogoMIPS',
+    'CPU: Intel Pentium III (Coppermine) stepping 06',
+    'Checking 386/387 coupling... OK',
+    '',
+    'Mounting proc filesystem:  [  OK  ]',
+    'Setting hostname localhost.localdomain:  [  OK  ]',
+    'Checking root filesystem:  [  OK  ]',
+    'Remounting root filesystem in read-write mode:  [  OK  ]',
+    'Enabling swap space:  [  OK  ]',
+    'Starting keytable:  [  OK  ]',
+    'Starting xfs:  [  OK  ]',
+    'Starting gdm:  [  OK  ]',
+    '',
+    'Red Hat Linux release 7.3 (Valhalla)',
+    'Kernel 2.4.18-3 on an i686',
+    'localhost login: '
+  ];
 
   var TUI_LINES = [
     'Debian GNU/Linux 3.0 (woody)  gambita tty1',
@@ -240,9 +291,6 @@
     '',
     'Memory: 128MB = 128MB total',
     'Calibrating delay loop... 998.44 BogoMIPS',
-    'CPU: Intel Pentium II (Deschutes) stepping 02',
-    'Checking 386/387 coupling... OK',
-    'Checking HPET availability... OK',
     '',
     'Starting system logger: syslogd',
     'Starting kernel log daemon: klogd',
@@ -250,12 +298,11 @@
     'Starting periodic command scheduler: cron',
     'Starting OpenBSD Secure Shell server: sshd',
     'Starting network interfaces: eth0',
-    'Starting NFS common utilities: statd',
     '',
     'gambita login: '
   ];
 
-  var ICON_COUNT = 5;
+  var TEXT_BOOT = { debian: DEBIAN_BOOT, redhat: REDHAT_BOOT, tui: TUI_LINES };
 
   function revealLines(container, lines, delay, done) {
     var i = 0;
@@ -273,39 +320,40 @@
     }, delay);
   }
 
-  function progress(skin, done, ms) {
+  function progress(done, ms) {
     var fill = bootEl.querySelector('.boot-bar-fill');
     var icons = bootEl.querySelectorAll('.boot-icon');
     var started = Date.now();
-    var total = ms || 2600;
+    var total = ms || 2400;
     var timer = setInterval(function () {
       var t = Math.min(1, (Date.now() - started) / total);
       if (fill) fill.style.width = Math.round(t * 100) + '%';
       if (icons.length) {
         var lit = Math.floor(t * icons.length) + 1;
-        icons.forEach(function (ic, idx) { ic.classList.toggle('lit', idx < lit); });
+        Array.prototype.forEach.call(icons, function (ic, idx) { ic.classList.toggle('lit', idx < lit); });
       }
-      if (t >= 1) {
-        clearInterval(timer);
-        if (done) done();
-      }
+      if (t >= 1) { clearInterval(timer); if (done) done(); }
     }, 60);
   }
 
   function bootSequence(skin, done) {
+    document.body.classList.add('booting');
     bootEl.hidden = false;
+    bootEl.classList.remove('leaving');
     bootEl.className = 'boot boot-' + skin;
     bootEl.innerHTML = (BOOT_HTML[skin] || BOOT_HTML.haiku)();
 
-    if (skin === 'tui') {
-      var lines = bootEl.querySelector('#boot-lines');
-      revealLines(lines, TUI_LINES, 110, function () {
-        setTimeout(done, 700);
+    if (TEXT_BOOT[skin]) {
+      bootEl.className = 'boot boot-tui boot-' + skin;
+      var container = bootEl.querySelector('#boot-lines');
+      revealLines(container, TEXT_BOOT[skin], 70, function () {
+        setTimeout(done, 550);
       });
     } else if (skin === 'commodore') {
-      setTimeout(done, 2600);
+      bootEl.className = 'boot boot-commodore';
+      setTimeout(done, 2400);
     } else {
-      progress(skin, done, skin === 'haiku' ? 3000 : 2400);
+      progress(done, skin === 'haiku' ? 2600 : 2200);
     }
   }
 
@@ -331,12 +379,30 @@
       '',
       'ReactOS is shutting down…'
     ],
-    kde: [
-      'Saving session…',
-      'Stopping services…',
-      'Unmounting file systems…',
+    debian: [
+      'Broadcast message from root (tty1)',
       '',
-      'KDE shutdown complete.'
+      'The system is going down for power off NOW!',
+      '',
+      'Stopping GNOME display manager: gdm.',
+      'Stopping X font server: xfs.',
+      'Stopping internet superserver: inetd.',
+      'Saving random seed…',
+      'Unmounting local file systems…',
+      'Power down.'
+    ],
+    redhat: [
+      'Broadcast message from root (tty1)',
+      '',
+      'The system is going down for power off NOW!',
+      '',
+      'Shutting down gdm:  [  OK  ]',
+      'Shutting down xfs:  [  OK  ]',
+      'Shutting down kernel logger:  [  OK  ]',
+      'Shutting down system logger:  [  OK  ]',
+      'Sending all processes the TERM signal…',
+      'Unmounting file systems:  [  OK  ]',
+      'Power down.'
     ],
     nextstep: [
       'Logging out…',
@@ -361,23 +427,23 @@
       'Stopping OpenBSD Secure Shell server: sshd.',
       'Saving random seed…',
       'Unmounting local file systems…',
-      'Synchronizing SCSI cache',
       'Power down.'
     ]
   };
 
   function shutdownSequence(skin, done) {
+    document.body.classList.add('booting');
     bootEl.hidden = false;
     bootEl.className = 'boot boot-tui';
     bootEl.innerHTML = '<div class="boot-inner" id="boot-lines"></div>';
     var lines = SHUTDOWN_LINES[skin] || SHUTDOWN_LINES.haiku;
     var container = bootEl.querySelector('#boot-lines');
-    revealLines(container, lines, 150, function () {
-      setTimeout(done, 650);
+    revealLines(container, lines, 140, function () {
+      setTimeout(done, 600);
     });
   }
 
-  function powerOffScreen(skin) {
+  function powerOffScreen() {
     bootEl.hidden = false;
     bootEl.className = 'boot boot-tui boot-off';
     bootEl.innerHTML = '<div class="boot-inner boot-center">' +
@@ -385,25 +451,62 @@
       '<button type="button" class="boot-power" id="boot-power">Encender</button>' +
       '</div>';
     var b = document.getElementById('boot-power');
-    if (b) b.addEventListener('click', function () {
-      startBoot('reboot');
-    });
+    if (b) b.addEventListener('click', function () { startBoot('reboot'); });
+  }
+
+  function hideBoot(after) {
+    bootEl.classList.add('leaving');
+    setTimeout(function () {
+      bootEl.hidden = true;
+      bootEl.classList.remove('leaving');
+      bootEl.innerHTML = '';
+      document.body.classList.remove('booting');
+      bootEl.className = 'boot';
+      if (after) after();
+    }, 280);
   }
 
   function startBoot(mode) {
     var skin = currentSkin();
     if (mode === 'shutdown') {
-      shutdownSequence(skin, function () { powerOffScreen(skin); });
+      shutdownSequence(skin, function () {
+        bootEl.classList.add('crt-off');
+        setTimeout(function () {
+          bootEl.classList.remove('crt-off');
+          powerOffScreen();
+        }, 560);
+      });
+      return;
+    }
+    /* Encender o reiniciar: POST de la BIOS y, después, GRUB. */
+    if (document.getElementById('post')) {
+      bootEl.hidden = true;
+      bootEl.className = 'boot';
+      bootEl.innerHTML = '';
+      document.body.classList.remove('booting');
+      document.dispatchEvent(new Event('gambita:post'));
       return;
     }
     bootSequence(skin, function () {
-      bootEl.hidden = true;
-      bootEl.innerHTML = '';
-      document.dispatchEvent(new Event('gambita:grub'));
+      hideBoot(function () { document.dispatchEvent(new Event('gambita:grub')); });
     });
   }
 
-  // Las opciones del menú contextual también pasan por la intro.
+  /* Animación de entrada desde GRUB. */
+  var entryBooting = false;
+  function entryBoot(skin) {
+    if (entryBooting) return;
+    entryBooting = true;
+    bootSequence(skin, function () {
+      hideBoot(function () { entryBooting = false; });
+    });
+  }
+
+  document.addEventListener('gambita:system-boot', function (e) {
+    var skin = (e.detail && e.detail.skin) || currentSkin();
+    entryBoot(skin);
+  });
+
   document.addEventListener('gambita:reboot', function () { startBoot('reboot'); });
   document.addEventListener('gambita:reboot-off', function () { startBoot('shutdown'); });
 })();

@@ -8,17 +8,23 @@
   <meta name="theme-color" content="#336699">
   <link rel="canonical" href="https://gambita.net/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/desktop.css?v=20261206a">
-  <link rel="stylesheet" href="/assets/skins.css?v=20261206a">
+  <link rel="stylesheet" href="/assets/desktop.css?v=20261206c">
+  <link rel="stylesheet" href="/assets/skins.css?v=20261206c">
 </head>
 <body class="skin-haiku">
+  <div class="post" id="post" hidden aria-live="polite"></div>
   <div class="grub" id="grub" hidden>
     <div class="grub-inner">
+      <pre class="grub-logo" aria-hidden="true"> ████  ███  ██ █  █       █    █     ███ 
+█   █ █   █ █ █ █ ████   ██   ████  █   █
+ ████  ████ █ █ █ █   █   █    █     ████
+    █ █   █ █   █ █   █   █    █    █   █
+ ███   ████ █   █ ████   ███    ██   ████</pre>
       <div class="grub-header">GNU GRUB  version 2.12</div>
-      <div class="grub-box">
+      <div class="grub-box" id="grub-box">
         <ul class="grub-menu" id="grub-menu" role="listbox" aria-label="Sistemas"></ul>
       </div>
-      <div class="grub-foot">
+      <div class="grub-foot" id="grub-foot">
         <p>Use the &#8593; and &#8595; keys to select which entry is highlighted.</p>
         <p>Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for a command-line.</p>
         <p class="grub-msg" id="grub-msg" aria-live="polite"></p>
@@ -96,7 +102,34 @@
         <button class="win-btn zoom" type="button" aria-label="Maximizar"></button>
       </div>
       <div class="win-body">
-        <p>Escribe a <a href="mailto:info@gambita.net">info@gambita.net</a>.</p>
+        <p class="contact-lead">Cuéntame qué necesitas y te respondo lo antes posible. También puedes escribir directamente a <a href="mailto:info@gambita.net">info@gambita.net</a>.</p>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="cf-nombre">Nombre</label>
+            <input id="cf-nombre" name="nombre" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cf-correo">Correo electrónico</label>
+            <input id="cf-correo" name="correo" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cf-asunto">Asunto</label>
+            <input id="cf-asunto" name="asunto" type="text">
+          </div>
+          <div class="field">
+            <label for="cf-mensaje">Mensaje</label>
+            <textarea id="cf-mensaje" name="mensaje" rows="5" required></textarea>
+          </div>
+          <label class="check" for="cf-privacidad">
+            <input id="cf-privacidad" name="privacidad" type="checkbox" required>
+            <span>He leído y acepto la <a href="/privacidad/" data-open="privacidad">política de privacidad</a>.</span>
+          </label>
+          <div class="actions">
+            <button class="btn" type="submit">Enviar mensaje</button>
+            <span class="form-hint">Se abrirá tu cliente de correo; no se guarda nada en este sitio.</span>
+          </div>
+          <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -108,8 +141,9 @@
     <a href="/privacidad/" data-open="privacidad">Política de privacidad</a>
   </footer>
 
-  <script src="/assets/desktop.js?v=20261206a" defer></script>
-  <script src="/assets/grub.js?v=20261206a" defer></script>
-  <script src="/assets/sysmenu.js?v=20261206a" defer></script>
+  <script src="/assets/desktop.js?v=20261206c" defer></script>
+  <script src="/assets/grub.js?v=20261206c" defer></script>
+  <script src="/assets/post.js?v=20261206c" defer></script>
+  <script src="/assets/sysmenu.js?v=20261206c" defer></script>
 </body>
 </html>

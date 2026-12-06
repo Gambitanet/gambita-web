@@ -47,6 +47,19 @@
     }
   };
 
+  /* Etiqueta del botón de menú según el sistema, como en el original. */
+  var SKIN_MENU = {
+    haiku: 'Haiku',
+    amiga: 'Workbench',
+    reactos: 'Inicio',
+    debian: 'Debian',
+    redhat: 'K',
+    nextstep: 'Workspace',
+    commodore: 'C64',
+    tui: 'gambita'
+  };
+  var PANEL_SKINS = ['haiku', 'reactos', 'debian', 'redhat'];
+
   var COLORS = [
     { name: 'Azul', value: '#336699' },
     { name: 'Verde', value: '#2E5E4E' },
@@ -436,6 +449,63 @@
   if (wins.length) focusWin(wins[0]);
   if (reopen) reopen.addEventListener('click', reopenLast);
   refreshReopen();
+
+  /* El panel inferior de cada sistema aloja la barra de tareas y el reloj. */
+  var menuBtn = document.querySelector('.deskbar .menu-btn');
+  var statusbar = document.querySelector('.statusbar');
+  var deskbar = document.querySelector('.deskbar');
+  var skinNow = '';
+
+  function applySkinChrome() {
+    var m = document.body.className.match(/skin-([a-z0-9]+)/);
+    var skin = m ? m[1] : 'haiku';
+    if (skin === skinNow) return;
+    skinNow = skin;
+    if (menuBtn) menuBtn.textContent = SKIN_MENU[skin] || 'gambita';
+    if (!taskbar) return;
+    var inPanel = PANEL_SKINS.indexOf(skin) >= 0;
+    if (inPanel && deskbar) {
+      if (taskbar.parentNode !== deskbar) deskbar.appendChild(taskbar);
+    } else if (statusbar) {
+      if (taskbar.parentNode !== statusbar) statusbar.insertBefore(taskbar, statusbar.firstChild);
+    }
+  }
+
+  if (window.MutationObserver) {
+    new MutationObserver(applySkinChrome).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  applySkinChrome();
+
+  /* Formulario de contacto: no sale de tu equipo, abre el cliente de correo. */
+  var contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    var cfStatus = document.getElementById('cf-status');
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
+      var nombre = contactForm.elements.nombre.value.trim();
+      var correo = contactForm.elements.correo.value.trim();
+      var asunto = contactForm.elements.asunto.value.trim();
+      var mensaje = contactForm.elements.mensaje.value.trim();
+      var subject = asunto || 'Contacto desde gambita.net';
+      var body = 'Nombre: ' + nombre + '\n' +
+        'Correo: ' + correo + '\n\n' +
+        mensaje + '\n';
+      var url = 'mailto:info@gambita.net?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+      if (cfStatus) {
+        cfStatus.textContent = 'Se ha abierto tu cliente de correo con el mensaje preparado. Si no se abre, escribe a info@gambita.net.';
+      }
+      window.location.href = url;
+    });
+  }
+
+  var openParam = null;
+  try { openParam = new URLSearchParams(location.search).get('open'); } catch (e) { openParam = null; }
+  if (openParam) {
+    openApp(openParam);
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+  }
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-open]');

@@ -357,10 +357,12 @@ body.skin-haiku .deskbar {
   width: 234px;
   height: auto;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto;
   grid-template-areas:
-    "menu tray clock"
-    "nav nav nav";
+    "menu menu"
+    "nav nav"
+    "tasks tasks"
+    "tray clock";
   align-items: stretch;
   gap: 0;
   padding: 0;
@@ -396,11 +398,11 @@ body.skin-haiku .tray {
   grid-area: tray;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 2px;
   padding: 0 6px;
   background: #e2e2e2;
-  border-bottom: 1px solid #9a9a9a;
+  border-top: 1px solid #b6b6b6;
 }
 body.skin-haiku .tray-btn {
   width: 16px;
@@ -424,8 +426,33 @@ body.skin-haiku .clock {
   padding: 3px 8px;
   background: #e2e2e2;
   border-left: 1px solid #9a9a9a;
-  border-bottom: 1px solid #9a9a9a;
+  border-top: 1px solid #b6b6b6;
 }
+body.skin-haiku .deskbar .taskbar {
+  grid-area: tasks;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 2px 0;
+  background: #dcdcdc;
+  border-top: 1px solid #b6b6b6;
+  max-height: 34vh;
+  overflow-y: auto;
+}
+body.skin-haiku .deskbar .taskbar button {
+  width: 100%;
+  max-width: none;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid #c4c4c4;
+  background: transparent;
+  box-shadow: none;
+  padding: 3px 8px;
+  font: 12px var(--sans);
+  color: #111;
+}
+body.skin-haiku .deskbar .taskbar button:hover,
+body.skin-haiku .deskbar .taskbar button:focus-visible { background: #336699; color: #fff; }
 body.skin-haiku .deskbar-nav {
   grid-area: nav;
   display: flex;
@@ -670,3 +697,38 @@ body.skin-haiku .win-small { grid-column: 2; }
   body.skin-haiku .win-main,
   body.skin-haiku .win-small { grid-column: 1; }
 }
+
+/* ===== Formulario de contacto ===== */
+.contact-lead { margin-bottom: 16px; }
+.contact-form { display: grid; gap: 12px; margin: 0; }
+.contact-form .field { display: grid; gap: 4px; }
+.contact-form label { font: 700 12px var(--sans); color: #222; }
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  width: 100%;
+  font: 14px var(--sans);
+  color: #111;
+  background: #fff;
+  border: 1px solid #7a7a7a;
+  border-top-color: #4a4a4a;
+  border-left-color: #4a4a4a;
+  padding: 6px 8px;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .08);
+}
+.contact-form textarea { resize: vertical; min-height: 90px; }
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.contact-form .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font: 13px/1.4 var(--sans);
+  font-weight: 400;
+  color: #222;
+}
+.contact-form .check input { margin: 2px 0 0; }
+.contact-form .actions { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.contact-form .form-hint { font-size: 12px; color: var(--muted); }
+.contact-form .form-status { font-size: 12px; color: #1a5c1a; min-height: 1.2em; margin: 0; }

@@ -1,155 +1,1027 @@
-/* Skins de escritorio. Base: Haiku (default, sin clase). Aproximaciones de estilo, no réplicas exactas. */
+/* Skins de escritorio: estructura y cromo de cada sistema.
+   Referencias: AmigaOS 3.9, ReactOS 0.4.x, Debian 3.0 + GNOME 1.4,
+   Red Hat Linux 7.3 + KDE 2.2, NeXTSTEP 3.3, Commodore 64, Haiku R1. */
 
-/* ===== AmigaOS (Workbench) ===== */
+/* ============ Utilidades ============ */
+body.skin-amiga,
+body.skin-reactos,
+body.skin-debian,
+body.skin-redhat,
+body.skin-nextstep,
+body.skin-commodore,
+body.skin-tui { background-image: none; }
+
+/* ============================================================
+   AmigaOS 3.9 (Workbench)
+   ============================================================ */
 body.skin-amiga {
   --desk: #0055AA;
   font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
-  background-image: none;
+  color: #000;
 }
-body.skin-amiga .deskbar { background: #AAAAAA; border-bottom: 2px solid #000; box-shadow: none; }
-body.skin-amiga .menu-btn { background: #FFFFFF; color: #000; border-right: 2px solid #000; font-family: inherit; }
-body.skin-amiga .deskbar-nav a { color: #000; }
-body.skin-amiga .deskbar-nav a:hover { background: #FFFFFF; border-color: #000; }
-body.skin-amiga .clock { background: #AAAAAA; border-left: 2px solid #000; color: #000; font-family: inherit; }
-body.skin-amiga .icons a span { color: #FFFFFF; text-shadow: none; font-family: inherit; }
-body.skin-amiga .icons a:hover span { background: #FFFFFF; color: #000; }
-body.skin-amiga .window { background: #AAAAAA; border: 2px solid #000; border-radius: 0; box-shadow: none; }
-body.skin-amiga .window.active { box-shadow: none; }
-body.skin-amiga .tab { background: #AAAAAA; border-bottom: 2px solid #000; height: 24px; padding: 0 4px; gap: 6px; }
-body.skin-amiga .tab::before { display: none; }
-body.skin-amiga .window.active .tab { background: repeating-linear-gradient(#FFFFFF 0 2px, #0055AA 2px 4px); }
-body.skin-amiga .window:not(.active) .tab { background: #AAAAAA; }
-body.skin-amiga .tab-title { font-family: inherit; font-weight: 700; color: #000; background: transparent; padding: 0 6px; border: 0; height: auto; display: block; max-width: none; flex: 1; text-align: center; }
-body.skin-amiga .win-btn { background: #AAAAAA; border: 2px solid #000; border-radius: 0; width: 16px; height: 14px; margin: 0; }
-body.skin-amiga .win-btn.zoom { margin-left: 0; background: #AAAAAA; border: 2px solid #000; }
-body.skin-amiga .win-btn::before, body.skin-amiga .win-btn.min::before, body.skin-amiga .win-btn.zoom::before, body.skin-amiga .win-btn.close::before { display: none; }
-body.skin-amiga .window:not(.active) .tab-title { background: transparent; color: #000; border: 0; }
-body.skin-amiga .window:not(.active) .win-btn { background: #AAAAAA; border-color: #000; }
-body.skin-amiga .win-body { background: #DDDDDD; font-family: inherit; color: #000; }
-body.skin-amiga .win-body p, body.skin-amiga .win-body li { color: #000; }
-body.skin-amiga .statusbar { background: #AAAAAA; border-top: 2px solid #000; color: #000; }
-body.skin-amiga .statusbar a { color: #000; }
-body.skin-amiga .card { background: #CCCCCC; border: 2px solid #000; border-radius: 0; }
-body.skin-amiga .card:hover { background: #FFFFFF; border-color: #000; }
-body.skin-amiga .ctxmenu { background: #AAAAAA; border: 2px solid #000; border-radius: 0; box-shadow: none; }
-body.skin-amiga .ctxmenu button[role="menuitem"]:hover, body.skin-amiga .ctxmenu button[role="menuitem"]:focus-visible { background: #0055AA; color: #fff; }
-body.skin-amiga .taskbar button { background: #AAAAAA; border: 2px solid #000; border-radius: 0; box-shadow: none; }
+body.skin-amiga .deskbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 22px;
+  display: flex;
+  align-items: stretch;
+  background: #AAAAAA;
+  border-bottom: 1px solid #000;
+  box-shadow: 0 1px 0 #DDD;
+  z-index: 40;
+}
+body.skin-amiga .desktop { padding-top: 34px; }
+body.skin-amiga .menu-btn {
+  background: #AAAAAA;
+  color: #000;
+  border: 0;
+  border-right: 1px solid #000;
+  padding: 0 10px;
+  font: 700 12px "DejaVu Sans Mono", monospace;
+}
+body.skin-amiga .menu-btn:hover { background: #0055AA; color: #fff; }
+body.skin-amiga .deskbar-nav { display: flex; align-items: stretch; gap: 0; padding: 0; flex: 0 0 auto; }
+body.skin-amiga .deskbar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font: 12px "DejaVu Sans Mono", monospace;
+  color: #000;
+  border: 0;
+  border-right: 1px solid #000;
+  background: #AAAAAA;
+}
+body.skin-amiga .deskbar-nav a:hover { background: #0055AA; color: #fff; }
+body.skin-amiga .deskbar-nav .nav-ico { display: none; }
+body.skin-amiga .clock {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  background: #AAAAAA;
+  color: #000;
+  border: 0;
+  border-left: 1px solid #000;
+  padding: 0 12px;
+  font: 12px "DejaVu Sans Mono", monospace;
+}
+body.skin-amiga .tray { display: none; }
 
-/* ===== ReactOS (clásico) ===== */
+body.skin-amiga .icons a span { color: #fff; font: 12px "DejaVu Sans Mono", monospace; text-shadow: none; }
+body.skin-amiga .icons a:hover span { background: #fff; color: #000; outline: 1px solid #000; }
+body.skin-amiga .icon { filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, .6)); }
+
+body.skin-amiga .window {
+  background: #AAAAAA;
+  border: 2px solid;
+  border-color: #FFFFFF #000000 #000000 #FFFFFF;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #000;
+  overflow: hidden;
+}
+body.skin-amiga .window.active { box-shadow: 3px 3px 0 #000; }
+body.skin-amiga .tab {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 2px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #000;
+  gap: 0;
+}
+body.skin-amiga .tab::before { display: none; }
+body.skin-amiga .tab-title {
+  order: 1;
+  flex: 1;
+  display: block;
+  height: auto;
+  padding: 0 4px;
+  max-width: none;
+  background: transparent;
+  border: 0;
+  color: #000;
+  font: 700 12px "DejaVu Sans Mono", monospace;
+  text-align: left;
+}
+body.skin-amiga .window:not(.active) .tab { background: #BBBBBB; }
+body.skin-amiga .window:not(.active) .tab-title { color: #444; }
+body.skin-amiga .win-btn,
+body.skin-amiga .win-btn.zoom {
+  order: 2;
+  width: 18px;
+  height: 14px;
+  margin: 0 0 0 1px;
+  background: #AAAAAA;
+  border: 1px solid;
+  border-color: #FFFFFF #000000 #000000 #FFFFFF;
+  border-radius: 0;
+}
+body.skin-amiga .win-btn.close { order: 4; }
+body.skin-amiga .win-btn.min { order: 2; }
+body.skin-amiga .win-btn.zoom { order: 3; }
+body.skin-amiga .win-btn::before,
+body.skin-amiga .win-btn.min::before,
+body.skin-amiga .win-btn.zoom::before,
+body.skin-amiga .win-btn.close::before { display: none; }
+body.skin-amiga .win-btn.close::after,
+body.skin-amiga .win-btn.min::after,
+body.skin-amiga .win-btn.zoom::after {
+  content: "";
+  display: block;
+  margin: 0 auto;
+  background: #222;
+}
+body.skin-amiga .win-btn.close::after {
+  width: 8px; height: 8px;
+  background:
+    linear-gradient(45deg, transparent 44%, #222 44%, #222 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #222 44%, #222 56%, transparent 56%);
+}
+body.skin-amiga .win-btn.min::after { width: 8px; height: 2px; margin-top: 5px; }
+body.skin-amiga .win-btn.zoom::after { width: 8px; height: 7px; border: 1px solid #222; margin-top: 2px; background: #DDD; }
+body.skin-amiga .win-btn:hover { background: #DDD; }
+body.skin-amiga .win-body { background: #DDDDDD; color: #000; }
+body.skin-amiga .win-body p, body.skin-amiga .win-body li,
+body.skin-amiga .win-body h2, body.skin-amiga .win-body h3 { color: #000; }
+body.skin-amiga .statusbar { background: #AAAAAA; border-top: 1px solid #000; color: #000; }
+body.skin-amiga .statusbar a { color: #000; }
+body.skin-amiga .card { background: #CCCCCC; border: 2px solid; border-color: #FFF #000 #000 #FFF; border-radius: 0; }
+body.skin-amiga .card:hover { background: #FFFFFF; border-color: #FFF #000 #000 #FFF; }
+body.skin-amiga .box, body.skin-amiga .cta { background: #CCCCCC; border: 2px solid; border-color: #FFF #000 #000 #FFF; box-shadow: none; }
+body.skin-amiga .btn { background: #AAAAAA; border: 2px solid; border-color: #FFF #000 #000 #FFF; border-radius: 0; color: #000; box-shadow: none; }
+body.skin-amiga .taskbar button, body.skin-amiga .reopen { background: #AAAAAA; border: 2px solid; border-color: #FFF #000 #000 #FFF; border-radius: 0; color: #000; box-shadow: none; }
+
+/* ============================================================
+   ReactOS 0.4.x (shell clásico)
+   ============================================================ */
 body.skin-reactos {
   --desk: #008080;
   font-family: "MS Sans Serif", "Microsoft Sans Serif", Arial, "Liberation Sans", sans-serif;
   font-size: 13px;
-  background-image: none;
+  color: #000;
 }
-body.skin-reactos .deskbar { background: #C0C0C0; border-top: 1px solid #FFFFFF; border-bottom: 2px solid #808080; box-shadow: none; color: #000; }
-body.skin-reactos .menu-btn { background: #C0C0C0; color: #000; border-right: 2px solid #808080; border-radius: 0; font-family: inherit; }
-body.skin-reactos .deskbar-nav a { color: #000; border-radius: 0; }
-body.skin-reactos .deskbar-nav a:hover { border: 1px dotted #000; background: #C0C0C0; }
-body.skin-reactos .clock { background: #C0C0C0; border-left: 2px solid #808080; color: #000; font-family: inherit; }
-body.skin-reactos .icons a span { color: #FFFFFF; text-shadow: none; }
-body.skin-reactos .icons a:hover span { background: #000080; }
-body.skin-reactos .window { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; border-radius: 0; box-shadow: 2px 2px 0 #000; }
+body.skin-reactos .deskbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  top: auto;
+  height: 30px;
+  display: flex;
+  align-items: stretch;
+  background: #C0C0C0;
+  border-top: 1px solid #FFFFFF;
+  border-bottom: 0;
+  box-shadow: 0 -1px 0 #808080;
+  z-index: 40;
+}
+body.skin-reactos .desktop { padding-bottom: 48px; }
+body.skin-reactos .menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #C0C0C0;
+  color: #000;
+  border: 2px solid;
+  border-color: #FFFFFF #000000 #000000 #FFFFFF;
+  border-radius: 0;
+  padding: 0 8px;
+  margin: 2px;
+  font: 700 13px "MS Sans Serif", Arial, sans-serif;
+}
+body.skin-reactos .menu-btn::before {
+  content: "";
+  width: 16px; height: 16px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='3' fill='none' stroke='%232460b0' stroke-width='1.1'/%3E%3Cellipse cx='8' cy='8' rx='7' ry='3' transform='rotate(60 8 8)' fill='none' stroke='%23c03020' stroke-width='1.1'/%3E%3Cellipse cx='8' cy='8' rx='7' ry='3' transform='rotate(120 8 8)' fill='none' stroke='%232460b0' stroke-width='1.1'/%3E%3Ccircle cx='8' cy='8' r='1.7' fill='%23c03020'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+body.skin-reactos .menu-btn:hover { background: #D4D0C8; }
+body.skin-reactos .deskbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 3px;
+  border-right: 1px solid #808080;
+}
+body.skin-reactos .deskbar-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  color: #000;
+  border-radius: 0;
+}
+body.skin-reactos .deskbar-nav a:hover { background: #D4D0C8; border-color: #FFF #808080 #808080 #FFF; }
+body.skin-reactos .deskbar-nav a span { display: none; }
+body.skin-reactos .deskbar-nav .nav-ico { display: block; width: 16px; height: 16px; }
+body.skin-reactos .deskbar-nav .nav-ico-haiku { display: none; }
+body.skin-reactos .taskbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 3px;
+  overflow: hidden;
+}
+body.skin-reactos .taskbar button {
+  background: #C0C0C0;
+  border: 2px solid;
+  border-color: #FFFFFF #000000 #000000 #FFFFFF;
+  border-radius: 0;
+  color: #000;
+  padding: 1px 8px;
+  max-width: 170px;
+  box-shadow: none;
+  font: 12px "MS Sans Serif", Arial, sans-serif;
+}
+body.skin-reactos .taskbar button:hover { background: #D4D0C8; }
+body.skin-reactos .clock {
+  display: flex;
+  align-items: center;
+  margin: 2px 3px 2px 0;
+  padding: 0 10px;
+  background: #C0C0C0;
+  border: 1px solid;
+  border-color: #808080 #FFFFFF #FFFFFF #808080;
+  color: #000;
+  font: 12px "MS Sans Serif", Arial, sans-serif;
+}
+body.skin-reactos .tray { display: none; }
+body.skin-reactos .icons a span { color: #FFFFFF; text-shadow: none; font: 12px "MS Sans Serif", Arial, sans-serif; }
+body.skin-reactos .icons a:hover span { background: #000080; outline: none; }
+
+body.skin-reactos .window {
+  background: #C0C0C0;
+  border: 2px solid;
+  border-color: #FFFFFF #000000 #000000 #FFFFFF;
+  border-radius: 0;
+  box-shadow: 2px 2px 0 #000;
+  overflow: hidden;
+}
 body.skin-reactos .window.active { box-shadow: 2px 2px 0 #000; }
-body.skin-reactos .tab { background: #808080; height: 22px; padding: 0 4px; border-bottom: 0; gap: 4px; }
+body.skin-reactos .tab {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 2px 0 2px;
+  background: #808080;
+  border-bottom: 0;
+  gap: 0;
+}
 body.skin-reactos .tab::before { display: none; }
-body.skin-reactos .window.active .tab { background: #000080; }
-body.skin-reactos .tab-title { color: #C0C0C0; font-weight: 700; font-family: inherit; font-size: 13px; background: transparent; border: 0; height: auto; display: block; padding: 0 4px; max-width: none; flex: 1; }
+body.skin-reactos .window.active .tab { background: linear-gradient(90deg, #000080, #1084D0); }
+body.skin-reactos .tab-title {
+  order: 1;
+  flex: 1;
+  display: block;
+  height: auto;
+  padding: 0 4px;
+  max-width: none;
+  background: transparent;
+  border: 0;
+  color: #C0C0C0;
+  font: 700 13px "MS Sans Serif", Arial, sans-serif;
+}
 body.skin-reactos .window.active .tab-title { color: #FFFFFF; }
-body.skin-reactos .win-btn { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; border-radius: 0; width: 16px; height: 14px; margin: 0; }
-body.skin-reactos .win-btn.zoom { margin-left: 0; background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; }
-body.skin-reactos .win-btn::before, body.skin-reactos .win-btn.min::before, body.skin-reactos .win-btn.zoom::before, body.skin-reactos .win-btn.close::before { display: none; }
-body.skin-reactos .window:not(.active) .tab-title { background: transparent; color: #C0C0C0; border: 0; }
-body.skin-reactos .window:not(.active) .win-btn { background: #C0C0C0; border-color: #FFFFFF #000 #000 #FFFFFF; }
-body.skin-reactos .win-btn:hover { box-shadow: none; background: #C0C0C0; }
+body.skin-reactos .win-btn,
+body.skin-reactos .win-btn.zoom {
+  order: 2;
+  width: 16px;
+  height: 14px;
+  margin: 0 0 0 1px;
+  background: #C0C0C0;
+  border: 2px solid;
+  border-color: #FFFFFF #000000 #000000 #FFFFFF;
+  border-radius: 0;
+}
+body.skin-reactos .win-btn.close { order: 4; }
+body.skin-reactos .win-btn.min { order: 2; }
+body.skin-reactos .win-btn.zoom { order: 3; }
+body.skin-reactos .win-btn::before,
+body.skin-reactos .win-btn.zoom::before,
+body.skin-reactos .win-btn.close::before,
+body.skin-reactos .win-btn.min::before { display: none; }
+body.skin-reactos .win-btn.close::after,
+body.skin-reactos .win-btn.min::after,
+body.skin-reactos .win-btn.zoom::after {
+  content: "";
+  display: block;
+  margin: 0 auto;
+  background: #000;
+}
+body.skin-reactos .win-btn.close::after {
+  width: 8px; height: 8px;
+  background:
+    linear-gradient(45deg, transparent 44%, #000 44%, #000 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #000 44%, #000 56%, transparent 56%);
+}
+body.skin-reactos .win-btn.min::after { width: 6px; height: 2px; margin-top: 4px; }
+body.skin-reactos .win-btn.zoom::after { width: 7px; height: 7px; border: 1px solid #000; border-top-width: 2px; background: transparent; margin-top: 1px; }
+body.skin-reactos .win-btn:hover { background: #D4D0C8; }
 body.skin-reactos .win-body { background: #FFFFFF; color: #000; font-family: inherit; }
 body.skin-reactos .win-body p, body.skin-reactos .win-body li { color: #000; }
 body.skin-reactos .statusbar { background: #C0C0C0; border-top: 1px solid #FFFFFF; color: #000; }
 body.skin-reactos .statusbar a { color: #000; }
 body.skin-reactos .card { background: #C0C0C0; border: 2px solid; border-color: #808080 #FFFFFF #FFFFFF #808080; border-radius: 0; }
 body.skin-reactos .card:hover { background: #C0C0C0; }
-body.skin-reactos .ctxmenu { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; border-radius: 0; box-shadow: 2px 2px 0 #000; }
-body.skin-reactos .ctxmenu button[role="menuitem"]:hover, body.skin-reactos .ctxmenu button[role="menuitem"]:focus-visible { background: #000080; color: #fff; }
-body.skin-reactos .taskbar button { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; border-radius: 0; box-shadow: none; }
-body.skin-reactos .btn { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000 #000 #FFFFFF; border-radius: 0; box-shadow: none; }
+body.skin-reactos .box, body.skin-reactos .cta { background: #C0C0C0; border: 2px solid; border-color: #808080 #FFFFFF #FFFFFF #808080; box-shadow: none; }
+body.skin-reactos .btn { background: #C0C0C0; border: 2px solid; border-color: #FFFFFF #000000 #000000 #FFFFFF; border-radius: 0; box-shadow: none; color: #000; }
 
-/* ===== KDE 1.x / 2.0 (primeras versiones) ===== */
-body.skin-kde {
-  --desk: #3A6EA5;
-  font-family: "Helvetica", "Liberation Sans", Arial, sans-serif;
+/* ============================================================
+   Debian GNU/Linux 3.0 + GNOME 1.4
+   ============================================================ */
+body.skin-debian {
+  --desk: #35586C;
+  font-family: Helvetica, "Liberation Sans", Arial, sans-serif;
   font-size: 13px;
-  background-image: none;
+  color: #000;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 3px 3px;
 }
-body.skin-kde .deskbar { background: #C0C0C0; border-top: 1px solid #FFFFFF; border-bottom: 1px solid #404040; box-shadow: none; color: #000; }
-body.skin-kde .menu-btn { background: #C0C0C0; color: #000; border: 0; border-right: 1px solid #808080; border-radius: 0; font-weight: 700; padding: 0 14px; }
-body.skin-kde .menu-btn:hover { background: #D4D0C8; }
-body.skin-kde .deskbar-nav a { color: #000; border-radius: 0; }
-body.skin-kde .deskbar-nav a:hover { background: #000080; border-color: #000080; color: #fff; }
-body.skin-kde .clock { background: #C0C0C0; color: #000; border-left: 1px solid #808080; }
-body.skin-kde .icons a span { color: #FFFFFF; text-shadow: 1px 1px 0 #000; }
-body.skin-kde .icons a:hover span { background: #000080; }
-body.skin-kde .window { background: #C0C0C0; border: 1px solid #404040; border-radius: 0; box-shadow: 2px 2px 0 rgba(0, 0, 0, .35); }
-body.skin-kde .window.active { box-shadow: 2px 2px 0 rgba(0, 0, 0, .35); }
-body.skin-kde .tab { background: #808080; height: 22px; padding: 0 4px; border-bottom: 0; gap: 4px; }
-body.skin-kde .tab::before { display: none; }
-body.skin-kde .window.active .tab { background: linear-gradient(90deg, #000080, #1084D0); }
-body.skin-kde .tab-title { color: #D4D0C8; font-weight: 700; background: transparent; border: 0; height: auto; display: block; padding: 0 4px; max-width: none; flex: 1; }
-body.skin-kde .window.active .tab-title { color: #FFFFFF; }
-body.skin-kde .win-btn { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; width: 16px; height: 14px; margin: 0; }
-body.skin-kde .win-btn.zoom { margin-left: 0; background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; }
-body.skin-kde .win-btn::before, body.skin-kde .win-btn.min::before, body.skin-kde .win-btn.zoom::before, body.skin-kde .win-btn.close::before { display: none; }
-body.skin-kde .window:not(.active) .tab-title { background: transparent; color: #D4D0C8; border: 0; }
-body.skin-kde .window:not(.active) .win-btn { background: #C0C0C0; border-color: #FFFFFF #404040 #404040 #FFFFFF; }
-body.skin-kde .win-btn:hover { box-shadow: none; background: #D4D0C8; }
-body.skin-kde .win-body { background: #FFFFFF; color: #000; }
-body.skin-kde .win-body p, body.skin-kde .win-body li { color: #000; }
-body.skin-kde .statusbar { background: #C0C0C0; border-top: 1px solid #FFFFFF; color: #000; }
-body.skin-kde .statusbar a { color: #000; }
-body.skin-kde .card { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; }
-body.skin-kde .card:hover { background: #D4D0C8; }
-body.skin-kde .ctxmenu { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; box-shadow: 2px 2px 0 rgba(0, 0, 0, .35); }
-body.skin-kde .ctxmenu button[role="menuitem"]:hover, body.skin-kde .ctxmenu button[role="menuitem"]:focus-visible { background: #000080; color: #fff; }
-body.skin-kde .taskbar button { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; box-shadow: none; }
-body.skin-kde .reopen { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; color: #000; }
-body.skin-kde .btn { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #404040 #404040 #FFFFFF; border-radius: 0; color: #000; box-shadow: none; }
+body.skin-debian .deskbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  top: auto;
+  height: 44px;
+  display: flex;
+  align-items: stretch;
+  background: #D6D3CE;
+  border-top: 1px solid #FFFFFF;
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 #8E8A83, 0 -1px 0 #8E8A83;
+  z-index: 40;
+  font-family: Helvetica, "Liberation Sans", Arial, sans-serif;
+}
+body.skin-debian .desktop { padding-bottom: 64px; }
+body.skin-debian .menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  margin: 3px;
+  background: #D6D3CE;
+  border: 1px solid;
+  border-color: #FFFFFF #8E8A83 #8E8A83 #FFFFFF;
+  border-radius: 0;
+  color: #000;
+  font: 700 12px Helvetica, Arial, sans-serif;
+}
+body.skin-debian .menu-btn::before {
+  content: "";
+  width: 20px; height: 20px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='11.5' cy='15' rx='4.6' ry='6' fill='%2370716C'/%3E%3Ccircle cx='15.4' cy='7.4' r='2.1' fill='%2370716C'/%3E%3Ccircle cx='11.8' cy='6.2' r='1.9' fill='%2370716C'/%3E%3Ccircle cx='8.3' cy='7.6' r='1.7' fill='%2370716C'/%3E%3Ccircle cx='5.9' cy='10.4' r='1.4' fill='%2370716C'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+body.skin-debian .menu-btn:hover { background: #E8E6E1; }
+body.skin-debian .deskbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 4px;
+  border-right: 1px solid #8E8A83;
+}
+body.skin-debian .deskbar-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px; height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+body.skin-debian .deskbar-nav a:hover { background: #EFEDE9; border-color: #FFFFFF #8E8A83 #8E8A83 #FFFFFF; }
+body.skin-debian .deskbar-nav a span { display: none; }
+body.skin-debian .deskbar-nav .nav-ico { display: block; width: 20px; height: 20px; }
+body.skin-debian .deskbar-nav .nav-ico-haiku { display: none; }
+body.skin-debian .taskbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+  overflow: hidden;
+}
+body.skin-debian .taskbar button {
+  background: #D6D3CE;
+  border: 1px solid;
+  border-color: #FFFFFF #8E8A83 #8E8A83 #FFFFFF;
+  border-radius: 0;
+  box-shadow: none;
+  color: #000;
+  padding: 3px 8px;
+  max-width: 170px;
+  font: 12px Helvetica, Arial, sans-serif;
+}
+body.skin-debian .taskbar button:hover { background: #EFEDE9; }
+body.skin-debian .clock {
+  display: flex;
+  align-items: center;
+  margin: 3px;
+  padding: 0 10px;
+  background: #D6D3CE;
+  border: 1px solid;
+  border-color: #8E8A83 #FFFFFF #FFFFFF #8E8A83;
+  color: #000;
+  font: 12px Helvetica, Arial, sans-serif;
+}
+body.skin-debian .tray { display: none; }
+body.skin-debian .icons a span { color: #FFFFFF; text-shadow: 1px 1px 1px rgba(0, 0, 0, .7); font: 12px Helvetica, Arial, sans-serif; }
+body.skin-debian .icons a:hover span { background: #D6D3CE; color: #000; text-shadow: none; outline: 1px solid #8E8A83; }
 
-/* ===== NeXTSTEP ===== */
-body.skin-nextstep {
-  --desk: #6F6F6F;
-  font-family: "Helvetica", "Liberation Sans", Arial, sans-serif;
-  background-image: radial-gradient(rgba(0, 0, 0, .18) 1px, transparent 1px);
-  background-size: 4px 4px;
+body.skin-debian .window {
+  background: #D6D3CE;
+  border: 1px solid #8E8A83;
+  border-radius: 0;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, .45);
+  overflow: hidden;
 }
-body.skin-nextstep .deskbar { background: #AAAAAA; border-bottom: 2px solid #3A3A3A; box-shadow: none; }
-body.skin-nextstep .menu-btn { background: #AAAAAA; color: #000; border-right: 1px solid #3A3A3A; font-weight: 700; }
-body.skin-nextstep .deskbar-nav a { color: #000; border-radius: 0; }
-body.skin-nextstep .deskbar-nav a:hover { background: #555; color: #fff; border-color: #555; }
-body.skin-nextstep .clock { background: #AAAAAA; color: #000; border-left: 1px solid #3A3A3A; }
-body.skin-nextstep .icons a span { color: #FFFFFF; text-shadow: 1px 1px 0 #000; }
-body.skin-nextstep .icons a:hover span { background: #555; }
-body.skin-nextstep .window { background: #AAAAAA; border: 1px solid #000; border-radius: 0; box-shadow: 3px 3px 0 rgba(0, 0, 0, .4); }
-body.skin-nextstep .tab { background: linear-gradient(#BBBBBB, #8A8A8A); height: 26px; border-bottom: 1px solid #000; padding: 0 6px; gap: 6px; }
+body.skin-debian .window.active { box-shadow: 3px 3px 8px rgba(0, 0, 0, .55); }
+body.skin-debian .tab {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 2px;
+  background: linear-gradient(#DCDAD6, #B8B4AE);
+  border-bottom: 1px solid #6E6A65;
+  gap: 0;
+}
+body.skin-debian .tab::before { display: none; }
+body.skin-debian .tab-title {
+  order: 1;
+  flex: 1;
+  display: block;
+  height: auto;
+  padding: 0 6px;
+  max-width: none;
+  background: transparent;
+  border: 0;
+  color: #000;
+  font: 700 12px Helvetica, Arial, sans-serif;
+}
+body.skin-debian .window:not(.active) .tab { background: #C8C4BE; }
+body.skin-debian .window:not(.active) .tab-title { color: #6B6B6B; }
+body.skin-debian .win-btn,
+body.skin-debian .win-btn.zoom {
+  order: 2;
+  width: 18px;
+  height: 17px;
+  margin: 0 0 0 2px;
+  background: #D6D3CE;
+  border: 1px solid;
+  border-color: #FFFFFF #6E6A65 #6E6A65 #FFFFFF;
+  border-radius: 0;
+}
+body.skin-debian .win-btn.close { order: 4; }
+body.skin-debian .win-btn.min { order: 2; }
+body.skin-debian .win-btn.zoom { order: 3; }
+body.skin-debian .win-btn::before,
+body.skin-debian .win-btn.zoom::before,
+body.skin-debian .win-btn.close::before,
+body.skin-debian .win-btn.min::before { display: none; }
+body.skin-debian .win-btn.close::after,
+body.skin-debian .win-btn.min::after,
+body.skin-debian .win-btn.zoom::after {
+  content: "";
+  display: block;
+  margin: 0 auto;
+  background: #222;
+}
+body.skin-debian .win-btn.close::after {
+  width: 8px; height: 8px;
+  background:
+    linear-gradient(45deg, transparent 44%, #222 44%, #222 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #222 44%, #222 56%, transparent 56%);
+}
+body.skin-debian .win-btn.min::after { width: 7px; height: 2px; margin-top: 5px; }
+body.skin-debian .win-btn.zoom::after { width: 7px; height: 7px; border: 1px solid #222; background: transparent; margin-top: 2px; }
+body.skin-debian .win-btn:hover { background: #EFEDE9; }
+body.skin-debian .win-body { background: #EFEDE9; color: #000; }
+body.skin-debian .win-body p, body.skin-debian .win-body li { color: #000; }
+body.skin-debian .statusbar { background: #D6D3CE; border-top: 1px solid #FFFFFF; color: #000; }
+body.skin-debian .statusbar a { color: #000; }
+body.skin-debian .card { background: #EFEDE9; border: 1px solid #8E8A83; border-radius: 0; box-shadow: inset 1px 1px 0 #fff; }
+body.skin-debian .card:hover { background: #FFFFFF; }
+body.skin-debian .box, body.skin-debian .cta { background: #EFEDE9; border: 1px solid #8E8A83; box-shadow: none; }
+body.skin-debian .btn { background: #D6D3CE; border: 1px solid; border-color: #FFFFFF #6E6A65 #6E6A65 #FFFFFF; border-radius: 0; box-shadow: none; color: #000; }
+body.skin-debian .btn:hover { background: #EFEDE9; }
+
+/* ============================================================
+   Red Hat Linux 7.3 + KDE 2.2
+   ============================================================ */
+body.skin-redhat {
+  --desk: #12283F;
+  font-family: Helvetica, "Liberation Sans", Arial, sans-serif;
+  font-size: 13px;
+  color: #000;
+  background-image: radial-gradient(circle at 50% 118%, rgba(170, 32, 32, .55), transparent 58%),
+    linear-gradient(#1B3A5C, #0A1B2C 70%);
+  background-attachment: fixed;
+}
+body.skin-redhat .deskbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  top: auto;
+  height: 44px;
+  display: flex;
+  align-items: stretch;
+  background: #C0C0C0;
+  border-top: 1px solid #FFFFFF;
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 #6E6E6E, 0 -1px 0 #6E6E6E;
+  z-index: 40;
+  font-family: Helvetica, "Liberation Sans", Arial, sans-serif;
+}
+body.skin-redhat .desktop { padding-bottom: 64px; }
+body.skin-redhat .menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  margin: 3px;
+  background: #C0C0C0;
+  border: 1px solid;
+  border-color: #FFFFFF #6E6E6E #6E6E6E #FFFFFF;
+  border-radius: 0;
+  color: #000;
+  font: 700 13px Helvetica, Arial, sans-serif;
+}
+body.skin-redhat .menu-btn::before {
+  content: "";
+  width: 22px; height: 22px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l1.9 3.3 3.7-1-1 3.7 3.3 1.9-3.3 1.9 1 3.7-3.7-1L12 18.4l-1.9-3.3-3.7 1 1-3.7L4.1 10.5l3.3-1.9-1-3.7 3.7 1z' fill='%23c21f1f'/%3E%3Ccircle cx='12' cy='10.5' r='4.1' fill='%23fff'/%3E%3Cpath d='M10.6 7.6h1.6v1.4l1.3.5.9-1.1 1.1 1.1-1 1.2.5 1.3h1.4v1.5h-1.4l-.5 1.3 1 1.1-1.1 1.1-.9-1-1.3.5v1.4h-1.6v-1.4l-1.3-.5-.9 1-1.1-1.1 1-1.1-.5-1.3H7.5v-1.5h1.4l.5-1.3-1-1.2 1.1-1.1.9 1.1 1.3-.5z' fill='%23c21f1f'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+body.skin-redhat .menu-btn:hover { background: #D4D0C8; }
+body.skin-redhat .deskbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 4px;
+  border-right: 1px solid #6E6E6E;
+}
+body.skin-redhat .deskbar-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px; height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+body.skin-redhat .deskbar-nav a:hover { background: #D4D0C8; border-color: #FFFFFF #6E6E6E #6E6E6E #FFFFFF; }
+body.skin-redhat .deskbar-nav a span { display: none; }
+body.skin-redhat .deskbar-nav .nav-ico { display: block; width: 20px; height: 20px; }
+body.skin-redhat .deskbar-nav .nav-ico-haiku { display: none; }
+body.skin-redhat .taskbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+  overflow: hidden;
+}
+body.skin-redhat .taskbar button {
+  background: #C0C0C0;
+  border: 1px solid;
+  border-color: #FFFFFF #6E6E6E #6E6E6E #FFFFFF;
+  border-radius: 0;
+  box-shadow: none;
+  color: #000;
+  padding: 3px 8px;
+  max-width: 170px;
+  font: 12px Helvetica, Arial, sans-serif;
+}
+body.skin-redhat .taskbar button:hover { background: #D4D0C8; }
+body.skin-redhat .clock {
+  display: flex;
+  align-items: center;
+  margin: 3px;
+  padding: 0 10px;
+  background: #C0C0C0;
+  border: 1px solid;
+  border-color: #6E6E6E #FFFFFF #FFFFFF #6E6E6E;
+  color: #000;
+  font: 12px Helvetica, Arial, sans-serif;
+}
+body.skin-redhat .tray { display: none; }
+body.skin-redhat .icons a span { color: #FFFFFF; text-shadow: 1px 1px 1px rgba(0, 0, 0, .8); font: 12px Helvetica, Arial, sans-serif; }
+body.skin-redhat .icons a:hover span { background: #C0C0C0; color: #000; text-shadow: none; outline: 1px solid #6E6E6E; }
+
+body.skin-redhat .window {
+  background: #D4D0C8;
+  border: 1px solid #3B3B3B;
+  border-radius: 0;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, .55);
+  overflow: hidden;
+}
+body.skin-redhat .window.active { box-shadow: 4px 4px 10px rgba(0, 0, 0, .6); }
+body.skin-redhat .tab {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 2px;
+  background: linear-gradient(#57A0E8, #16539B 55%, #0B3E7C);
+  border-bottom: 1px solid #08305F;
+  gap: 0;
+}
+body.skin-redhat .tab::before { display: none; }
+body.skin-redhat .tab-title {
+  order: 1;
+  flex: 1;
+  display: block;
+  height: auto;
+  padding: 0 6px;
+  max-width: none;
+  background: transparent;
+  border: 0;
+  color: #FFFFFF;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, .4);
+  font: 700 12px Helvetica, Arial, sans-serif;
+}
+body.skin-redhat .window:not(.active) .tab { background: linear-gradient(#B9B9B9, #8E8E8E); }
+body.skin-redhat .window:not(.active) .tab-title { color: #F2F2F2; text-shadow: none; }
+body.skin-redhat .win-btn,
+body.skin-redhat .win-btn.zoom {
+  order: 2;
+  width: 18px;
+  height: 17px;
+  margin: 0 0 0 2px;
+  background: #D4D0C8;
+  border: 1px solid;
+  border-color: #FFFFFF #4A4A4A #4A4A4A #FFFFFF;
+  border-radius: 0;
+}
+body.skin-redhat .win-btn.close { order: 4; }
+body.skin-redhat .win-btn.min { order: 2; }
+body.skin-redhat .win-btn.zoom { order: 3; }
+body.skin-redhat .win-btn::before,
+body.skin-redhat .win-btn.zoom::before,
+body.skin-redhat .win-btn.close::before,
+body.skin-redhat .win-btn.min::before { display: none; }
+body.skin-redhat .win-btn.close::after,
+body.skin-redhat .win-btn.min::after,
+body.skin-redhat .win-btn.zoom::after {
+  content: "";
+  display: block;
+  margin: 0 auto;
+  background: #1A1A1A;
+}
+body.skin-redhat .win-btn.close::after {
+  width: 8px; height: 8px;
+  background:
+    linear-gradient(45deg, transparent 44%, #1A1A1A 44%, #1A1A1A 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #1A1A1A 44%, #1A1A1A 56%, transparent 56%);
+}
+body.skin-redhat .win-btn.min::after { width: 7px; height: 2px; margin-top: 5px; }
+body.skin-redhat .win-btn.zoom::after { width: 7px; height: 7px; border: 1px solid #1A1A1A; background: transparent; margin-top: 2px; }
+body.skin-redhat .win-btn:hover { background: #EFEDE9; }
+body.skin-redhat .win-body { background: #EFEDE9; color: #000; }
+body.skin-redhat .win-body p, body.skin-redhat .win-body li { color: #000; }
+body.skin-redhat .statusbar { background: #C0C0C0; border-top: 1px solid #FFFFFF; color: #000; }
+body.skin-redhat .statusbar a { color: #000; }
+body.skin-redhat .card { background: #F7F7F7; border: 1px solid #7A7A7A; border-radius: 0; }
+body.skin-redhat .card:hover { background: #FFFFFF; }
+body.skin-redhat .box, body.skin-redhat .cta { background: #F2F2F2; border: 1px solid #7A7A7A; box-shadow: none; }
+body.skin-redhat .btn { background: #C0C0C0; border: 1px solid; border-color: #FFFFFF #4A4A4A #4A4A4A #FFFFFF; border-radius: 0; box-shadow: none; color: #000; }
+body.skin-redhat .btn:hover { background: #D4D0C8; }
+
+/* ============================================================
+   NeXTSTEP 3.3
+   ============================================================ */
+body.skin-nextstep {
+  --desk: #7A7A7A;
+  font-family: Helvetica, "Liberation Sans", Arial, sans-serif;
+  color: #000;
+  background-image:
+    linear-gradient(45deg, rgba(0, 0, 0, .08) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, .08) 75%),
+    linear-gradient(45deg, rgba(0, 0, 0, .08) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, .08) 75%);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+body.skin-nextstep .deskbar {
+  position: fixed;
+  top: 0; left: 0; right: 84px;
+  height: 24px;
+  display: flex;
+  align-items: stretch;
+  background: #AAAAAA;
+  border-bottom: 1px solid #000;
+  border-right: 1px solid #000;
+  box-shadow: none;
+  z-index: 40;
+}
+body.skin-nextstep .desktop { padding-top: 38px; padding-right: 108px; grid-template-columns: 96px minmax(0, 1fr); }
+body.skin-nextstep .menu-btn {
+  background: #AAAAAA;
+  color: #000;
+  border: 0;
+  border-right: 1px solid #5A5A5A;
+  padding: 0 12px;
+  font: 700 12px Helvetica, Arial, sans-serif;
+}
+body.skin-nextstep .menu-btn:hover { background: #555; color: #fff; }
+body.skin-nextstep .deskbar-nav { display: flex; align-items: stretch; gap: 0; padding: 0; flex: 0 0 auto; }
+body.skin-nextstep .deskbar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: #000;
+  border: 0;
+  border-right: 1px solid #5A5A5A;
+  font: 12px Helvetica, Arial, sans-serif;
+}
+body.skin-nextstep .deskbar-nav a:hover { background: #555; color: #fff; }
+body.skin-nextstep .deskbar-nav .nav-ico { display: none; }
+body.skin-nextstep .clock {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #AAAAAA;
+  color: #000;
+  border: 0;
+  border-left: 1px solid #5A5A5A;
+  font: 700 12px Helvetica, Arial, sans-serif;
+}
+body.skin-nextstep .tray { display: none; }
+
+/* Dock a la derecha */
+body.skin-nextstep .icons {
+  position: fixed;
+  top: 24px; right: 0; bottom: 0;
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  margin: 0;
+  background: #8C8C8C;
+  border-left: 1px solid #000;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, .25);
+  overflow-y: auto;
+  z-index: 30;
+}
+body.skin-nextstep .icons li { flex: none; }
+body.skin-nextstep .icons a { width: 72px; color: #fff; font: 11px Helvetica, Arial, sans-serif; text-shadow: none; }
+body.skin-nextstep .icons a span { padding: 0 2px; }
+body.skin-nextstep .icons a:hover span { background: #555; outline: 1px solid #fff; }
+body.skin-nextstep .icon { width: 44px; height: 44px; }
+body.skin-nextstep .win-main, body.skin-nextstep .win-small { grid-column: 2; }
+
+body.skin-nextstep .window {
+  background: #AAAAAA;
+  border: 1px solid #000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .45);
+  overflow: hidden;
+}
+body.skin-nextstep .window.active { box-shadow: 3px 3px 0 rgba(0, 0, 0, .45); }
+body.skin-nextstep .tab {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 2px;
+  background: linear-gradient(#C4C4C4, #9E9E9E);
+  border-bottom: 1px solid #000;
+  gap: 0;
+}
 body.skin-nextstep .tab::before { display: none; }
-body.skin-nextstep .window:not(.active) .tab { background: #AAAAAA; }
-body.skin-nextstep .tab-title { color: #000; font-weight: 700; background: transparent; border: 0; height: auto; display: block; padding: 0 4px; max-width: none; flex: 1; text-align: center; }
-body.skin-nextstep .window:not(.active) .tab-title { color: #444; }
-body.skin-nextstep .win-btn { background: #AAAAAA; border: 1px solid #000; border-radius: 0; width: 16px; height: 16px; margin: 0; }
-body.skin-nextstep .win-btn.zoom { margin-left: 0; background: #AAAAAA; border: 1px solid #000; }
-body.skin-nextstep .win-btn::before, body.skin-nextstep .win-btn.min::before, body.skin-nextstep .win-btn.zoom::before, body.skin-nextstep .win-btn.close::before { display: none; }
-body.skin-nextstep .window:not(.active) .tab-title { background: transparent; color: #444; border: 0; }
-body.skin-nextstep .window:not(.active) .win-btn { background: #AAAAAA; border-color: #000; }
+body.skin-nextstep .window:not(.active) .tab { background: #9A9A9A; }
+body.skin-nextstep .tab-title {
+  order: 2;
+  flex: 1;
+  display: block;
+  height: auto;
+  padding: 0 6px;
+  max-width: none;
+  background: transparent;
+  border: 0;
+  color: #000;
+  font: 700 12px Helvetica, Arial, sans-serif;
+}
+body.skin-nextstep .window:not(.active) .tab-title { color: #3A3A3A; }
+body.skin-nextstep .win-btn,
+body.skin-nextstep .win-btn.zoom {
+  order: 3;
+  width: 17px;
+  height: 16px;
+  margin: 0 0 0 2px;
+  background: #AAAAAA;
+  border: 1px solid #000;
+  border-radius: 0;
+}
+body.skin-nextstep .win-btn.close { order: 1; }
+body.skin-nextstep .win-btn.min { order: 3; }
+body.skin-nextstep .win-btn.zoom { order: 4; }
+body.skin-nextstep .win-btn::before,
+body.skin-nextstep .win-btn.zoom::before,
+body.skin-nextstep .win-btn.close::before,
+body.skin-nextstep .win-btn.min::before { display: none; }
+body.skin-nextstep .win-btn.close::after,
+body.skin-nextstep .win-btn.min::after,
+body.skin-nextstep .win-btn.zoom::after {
+  content: "";
+  display: block;
+  margin: 0 auto;
+  background: #000;
+}
+body.skin-nextstep .win-btn.close::after {
+  width: 8px; height: 8px;
+  background:
+    linear-gradient(45deg, transparent 44%, #000 44%, #000 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #000 44%, #000 56%, transparent 56%);
+}
+body.skin-nextstep .win-btn.min::after { width: 7px; height: 2px; margin-top: 5px; }
+body.skin-nextstep .win-btn.zoom::after { width: 7px; height: 7px; border: 1px solid #000; background: transparent; margin-top: 2px; }
 body.skin-nextstep .win-body { background: #E8E8E8; color: #000; }
 body.skin-nextstep .win-body p, body.skin-nextstep .win-body li { color: #000; }
-body.skin-nextstep .statusbar { background: #AAAAAA; border-top: 2px solid #3A3A3A; color: #000; }
+body.skin-nextstep .statusbar { background: #AAAAAA; border-top: 1px solid #000; color: #000; }
 body.skin-nextstep .statusbar a { color: #000; }
-body.skin-nextstep .card { background: #BBBBBB; border: 1px solid #000; border-radius: 0; }
+body.skin-nextstep .card { background: #C4C4C4; border: 1px solid #000; border-radius: 0; }
 body.skin-nextstep .card:hover { background: #E8E8E8; }
-body.skin-nextstep .ctxmenu { background: #AAAAAA; border: 1px solid #000; border-radius: 0; box-shadow: 3px 3px 0 rgba(0, 0, 0, .4); }
-body.skin-nextstep .ctxmenu button[role="menuitem"]:hover, body.skin-nextstep .ctxmenu button[role="menuitem"]:focus-visible { background: #555; color: #fff; }
-body.skin-nextstep .taskbar button { background: #AAAAAA; border: 1px solid #000; border-radius: 0; box-shadow: none; }
+body.skin-nextstep .box, body.skin-nextstep .cta { background: #C4C4C4; border: 1px solid #000; box-shadow: none; }
 body.skin-nextstep .btn { background: #AAAAAA; border: 1px solid #000; border-radius: 0; color: #000; box-shadow: none; }
 
-/* ===== Menú de arranque GRUB ===== */
+/* ============================================================
+   Commodore 64
+   ============================================================ */
+body.skin-commodore {
+  --desk: #352879;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 14px;
+  color: #A6A0FF;
+}
+body.skin-commodore .deskbar {
+  background: #6C5EB5;
+  color: #352879;
+  border-bottom: 2px solid #A6A0FF;
+  box-shadow: none;
+}
+body.skin-commodore .menu-btn {
+  background: #A6A0FF;
+  color: #352879;
+  border: 0;
+  border-right: 2px solid #352879;
+  border-radius: 0;
+  text-transform: uppercase;
+  font-family: "DejaVu Sans Mono", monospace;
+}
+body.skin-commodore .deskbar-nav a { color: #352879; text-transform: uppercase; border-radius: 0; }
+body.skin-commodore .deskbar-nav a:hover { background: #352879; color: #A6A0FF; border-color: #352879; }
+body.skin-commodore .deskbar-nav .nav-ico { display: none; }
+body.skin-commodore .clock { background: #6C5EB5; color: #352879; border-left: 2px solid #352879; font-family: inherit; }
+body.skin-commodore .tray { display: none; }
+body.skin-commodore .icons a span { color: #A6A0FF; text-shadow: none; text-transform: uppercase; }
+body.skin-commodore .icons a:hover span { background: #A6A0FF; color: #352879; }
+body.skin-commodore .icon { filter: grayscale(1) brightness(1.7) sepia(1) hue-rotate(200deg) saturate(2); }
+body.skin-commodore .window {
+  background: #352879;
+  border: 2px solid #A6A0FF;
+  border-radius: 0;
+  box-shadow: none;
+  color: #A6A0FF;
+  overflow: hidden;
+}
+body.skin-commodore .window.active { box-shadow: none; }
+body.skin-commodore .tab {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 4px;
+  background: #352879;
+  border-bottom: 2px solid #A6A0FF;
+  gap: 6px;
+}
+body.skin-commodore .tab::before { display: none; }
+body.skin-commodore .window.active .tab { background: #A6A0FF; }
+body.skin-commodore .tab-title {
+  order: 1;
+  flex: 1;
+  display: block;
+  height: auto;
+  padding: 0 4px;
+  max-width: none;
+  background: transparent;
+  border: 0;
+  color: #A6A0FF;
+  text-transform: uppercase;
+  font: 700 14px "DejaVu Sans Mono", monospace;
+}
+body.skin-commodore .window.active .tab-title { color: #352879; }
+body.skin-commodore .win-btn,
+body.skin-commodore .win-btn.zoom {
+  order: 2;
+  width: 18px;
+  height: 16px;
+  margin: 0;
+  background: #352879;
+  border: 2px solid #A6A0FF;
+  border-radius: 0;
+}
+body.skin-commodore .win-btn.close { order: 4; }
+body.skin-commodore .win-btn.min { order: 2; }
+body.skin-commodore .win-btn.zoom { order: 3; }
+body.skin-commodore .win-btn::before,
+body.skin-commodore .win-btn.zoom::before,
+body.skin-commodore .win-btn.close::before,
+body.skin-commodore .win-btn.min::before { display: none; }
+body.skin-commodore .win-btn.close::after { content: "X"; font: 700 11px/1 monospace; color: #A6A0FF; }
+body.skin-commodore .win-btn.min::after { content: "-"; font: 700 12px/1 monospace; color: #A6A0FF; }
+body.skin-commodore .win-btn.zoom::after { content: "+"; font: 700 12px/1 monospace; color: #A6A0FF; }
+body.skin-commodore .window.active .win-btn.close::after,
+body.skin-commodore .window.active .win-btn.min::after,
+body.skin-commodore .window.active .win-btn.zoom::after { color: #352879; }
+body.skin-commodore .win-btn:hover { background: #A6A0FF; box-shadow: none; }
+body.skin-commodore .win-body { background: #352879; color: #A6A0FF; }
+body.skin-commodore .win-body p, body.skin-commodore .win-body li,
+body.skin-commodore .win-body h2, body.skin-commodore .win-body h3 { color: #A6A0FF; }
+body.skin-commodore .win-body a { color: #FFFFFF; }
+body.skin-commodore .box, body.skin-commodore .card, body.skin-commodore .cta { background: #352879; border: 2px solid #A6A0FF; border-radius: 0; color: #A6A0FF; }
+body.skin-commodore .statusbar { background: #6C5EB5; color: #352879; border-top: 2px solid #A6A0FF; }
+body.skin-commodore .statusbar a { color: #352879; }
+body.skin-commodore .btn { background: #352879; color: #A6A0FF; border: 2px solid #A6A0FF; border-radius: 0; text-transform: uppercase; box-shadow: none; }
+body.skin-commodore .btn:hover { background: #A6A0FF; color: #352879; }
+
+/* ============================================================
+   Consola Debian (modo recuperación)
+   ============================================================ */
+body.skin-tui {
+  --desk: #000000;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  color: #CFCFCF;
+}
+body.skin-tui { color: #CFCFCF; }
+body.skin-tui .deskbar { background: #000; color: #CFCFCF; border-bottom: 1px solid #CFCFCF; box-shadow: none; }
+body.skin-tui .menu-btn { background: #CFCFCF; color: #000; border: 0; border-radius: 0; font-weight: 700; }
+body.skin-tui .deskbar-nav a { color: #CFCFCF; border: 1px solid transparent; border-radius: 0; }
+body.skin-tui .deskbar-nav a:hover { background: #CFCFCF; color: #000; border-color: #CFCFCF; }
+body.skin-tui .deskbar-nav .nav-ico { display: none; }
+body.skin-tui .clock { background: #000; color: #CFCFCF; border-left: 1px solid #CFCFCF; }
+body.skin-tui .tray { display: none; }
+body.skin-tui .icons a span { color: #CFCFCF; text-shadow: none; }
+body.skin-tui .icons a:hover span { background: #CFCFCF; color: #000; }
+body.skin-tui .icon { display: none; }
+body.skin-tui .icons a::before { content: "[ ]"; }
+body.skin-tui .window { background: #000; border: 1px solid #CFCFCF; border-radius: 0; box-shadow: none; color: #CFCFCF; }
+body.skin-tui .window.active { box-shadow: none; }
+body.skin-tui .tab { display: flex; align-items: center; height: 24px; padding: 0 4px; background: #000; border-bottom: 1px solid #CFCFCF; gap: 6px; }
+body.skin-tui .tab::before { display: none; }
+body.skin-tui .window.active .tab { background: #CFCFCF; }
+body.skin-tui .tab-title { order: 1; flex: 1; display: block; height: auto; padding: 0 4px; max-width: none; background: transparent; border: 0; color: #CFCFCF; font-weight: 700; }
+body.skin-tui .window.active .tab-title { color: #000; }
+body.skin-tui .win-btn { order: 2; background: transparent; border: 0; border-radius: 0; width: auto; height: auto; color: inherit; font: inherit; padding: 0 4px; margin: 0; }
+body.skin-tui .win-btn.close { order: 4; }
+body.skin-tui .window:not(.active) .tab-title { background: transparent; color: #CFCFCF; border: 0; }
+body.skin-tui .window:not(.active) .win-btn { background: transparent; border: 0; }
+body.skin-tui .win-btn:hover { background: transparent; box-shadow: none; }
+body.skin-tui .win-btn.close::before,
+body.skin-tui .win-btn.min::before,
+body.skin-tui .win-btn.zoom::before {
+  width: auto; height: auto; border: 0; background: none; box-shadow: none; margin: 0;
+}
+body.skin-tui .win-btn.close::before { content: "[x]"; }
+body.skin-tui .win-btn.min::before { content: "[_]"; }
+body.skin-tui .win-btn.zoom::before { content: "[+]"; }
+body.skin-tui .window.active .win-btn { color: #000; }
+body.skin-tui .win-body { background: #000; color: #CFCFCF; }
+body.skin-tui .win-body p, body.skin-tui .win-body li, body.skin-tui .win-body h2,
+body.skin-tui .win-body h3, body.skin-tui .win-body td, body.skin-tui .win-body th { color: #CFCFCF; }
+body.skin-tui .win-body a { color: #FFFFFF; }
+body.skin-tui .box, body.skin-tui .card, body.skin-tui .cta { background: #000; border: 1px dashed #CFCFCF; border-radius: 0; color: #CFCFCF; }
+body.skin-tui .statusbar { background: #000; color: #CFCFCF; border-top: 1px solid #CFCFCF; }
+body.skin-tui .statusbar a { color: #CFCFCF; }
+body.skin-tui .btn { background: #000; color: #CFCFCF; border: 1px solid #CFCFCF; border-radius: 0; box-shadow: none; }
+body.skin-tui .btn:hover { background: #CFCFCF; color: #000; }
+body.skin-tui .desktop { padding-top: 24px; }
+
+/* ReactOS: iconos open source del proyecto ReactOS (GPL) */
+body.skin-reactos .icon[data-icon] use { display: none; }
+body.skin-reactos .icon[data-icon] { background-size: contain; background-repeat: no-repeat; background-position: center; }
+body.skin-reactos .icon[data-icon="app"] { background-image: url('/assets/icons/reactos/hdisk-0.png'); }
+body.skin-reactos .icon[data-icon="term"] { background-image: url('/assets/icons/reactos/folder-0.png'); }
+body.skin-reactos .icon[data-icon="phone"] { background-image: url('/assets/icons/reactos/cdrom-0.png'); }
+body.skin-reactos .icon[data-icon="globe"] { background-image: url('/assets/icons/reactos/network-0.png'); }
+body.skin-reactos .icon[data-icon="doc"] { background-image: url('/assets/icons/reactos/floppy-0.png'); }
+body.skin-reactos .icon[data-icon="mail"] { background-image: url('/assets/icons/reactos/network-1.png'); }
+body.skin-reactos .icon[data-icon="gear"] { background-image: url('/assets/icons/reactos/hdisk-1.png'); }
+
+/* ============================================================
+   Maximizados: respetar el panel inferior de cada sistema
+   ============================================================ */
+body.skin-reactos .window.maximized { bottom: 30px; }
+body.skin-debian .window.maximized,
+body.skin-redhat .window.maximized { bottom: 44px; }
+body.skin-nextstep .window.maximized { right: 84px; }
+
+/* ============================================================
+   Menú de arranque GRUB
+   ============================================================ */
 .grub {
   position: fixed;
   inset: 0;
@@ -162,22 +1034,33 @@ body.skin-nextstep .btn { background: #AAAAAA; border: 1px solid #000; border-ra
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 28px 24px;
+  padding: 20px 24px;
   margin: 0;
+  overflow: auto;
 }
 .grub[hidden] { display: none; }
-.grub-inner { width: min(920px, 100%); }
+.grub-inner { width: min(960px, 100%); }
+.grub-logo {
+  margin: 0 0 6px;
+  color: #9fb6c9;
+  font: 12px/1.05 "DejaVu Sans Mono", monospace;
+  text-align: center;
+  white-space: pre;
+  overflow: hidden;
+  text-shadow: 0 0 6px rgba(120, 170, 210, .25);
+  user-select: none;
+}
 .grub-header {
   text-align: center;
   color: #ccc;
-  margin: 6px 0 18px;
+  margin: 0 0 12px;
   font-size: 16px;
 }
 .grub-box {
   border: 2px solid #ccc;
-  padding: 14px 2px;
-  min-height: 320px;
-  margin: 0 0 22px;
+  padding: 10px 2px;
+  min-height: 300px;
+  margin: 0 0 16px;
 }
 .grub-menu { list-style: none; margin: 0; padding: 0; }
 .grub-menu li { margin: 0; }
@@ -193,121 +1076,39 @@ body.skin-nextstep .btn { background: #AAAAAA; border: 1px solid #000; border-ra
   cursor: pointer;
   white-space: pre;
 }
-.grub-menu button[aria-selected="true"] {
-  background: #ccc;
-  color: #000;
-  outline: none;
-}
+.grub-menu button[aria-selected="true"] { background: #ccc; color: #000; outline: none; }
 .grub-menu button:hover { background: #ccc; color: #000; }
 .grub-menu button:focus-visible { outline: 1px dotted #ccc; outline-offset: -1px; }
-.grub-foot { margin-top: 8px; font-size: 15px; color: #ccc; padding: 0 4px; }
+.grub-foot { margin-top: 6px; font-size: 15px; color: #ccc; padding: 0 4px; }
 .grub-foot p { margin: 0 0 6px; }
 .grub-msg { color: #ccc; min-height: 1.4em; margin-top: 14px; white-space: pre-wrap; }
 
-/* ===== Commodore 64 (aproximación de estilo, sin charset ROM) ===== */
-body.skin-commodore {
-  --desk: #352879;
-  font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
-  font-size: 14px;
-  background-image: none;
-  color: #A6A0FF;
+.grub-edit { padding: 4px 16px; font-size: 15px; }
+.grub-edit-title { color: #fff; margin: 0 0 10px; }
+.grub-edit-cmds { margin: 0; color: #ccc; white-space: pre; font: inherit; }
+.grub-cli { padding: 4px 16px; font-size: 15px; }
+.grub-cli-hint { color: #aaa; margin: 0 0 14px; }
+.grub-cli-out p { margin: 0 0 2px; white-space: pre-wrap; }
+.grub-cli-line { display: flex; gap: 8px; align-items: center; }
+.grub-cli-line span { color: #ccc; }
+.grub-cli-input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  outline: none;
+  caret-color: #fff;
+  padding: 0;
 }
-body.skin-commodore .deskbar { background: #6C5EB5; color: #352879; border-bottom: 2px solid #A6A0FF; box-shadow: none; }
-body.skin-commodore .menu-btn { background: #A6A0FF; color: #352879; border: 0; border-right: 2px solid #352879; border-radius: 0; text-transform: uppercase; }
-body.skin-commodore .deskbar-nav a { color: #352879; text-transform: uppercase; border-radius: 0; }
-body.skin-commodore .deskbar-nav a:hover { background: #352879; color: #A6A0FF; border-color: #352879; }
-body.skin-commodore .clock { background: #6C5EB5; color: #352879; border-left: 2px solid #352879; }
-body.skin-commodore .icons a span { color: #A6A0FF; text-shadow: none; text-transform: uppercase; }
-body.skin-commodore .icons a:hover span { background: #A6A0FF; color: #352879; }
-body.skin-commodore .icon { filter: grayscale(1) brightness(1.6) sepia(1) hue-rotate(200deg) saturate(2); }
-body.skin-commodore .window { background: #352879; border: 2px solid #A6A0FF; border-radius: 0; box-shadow: none; color: #A6A0FF; }
-body.skin-commodore .window.active { box-shadow: none; }
-body.skin-commodore .tab { background: #352879; border-bottom: 2px solid #A6A0FF; height: 26px; padding: 0 4px; gap: 6px; }
-body.skin-commodore .tab::before { display: none; }
-body.skin-commodore .window.active .tab { background: #A6A0FF; }
-body.skin-commodore .tab-title { color: #A6A0FF; text-transform: uppercase; font-weight: 700; background: transparent; border: 0; height: auto; display: block; padding: 0 4px; max-width: none; flex: 1; }
-body.skin-commodore .window.active .tab-title { color: #352879; }
-body.skin-commodore .win-btn { background: #352879; border: 2px solid #A6A0FF; border-radius: 0; width: 16px; height: 14px; margin: 0; }
-body.skin-commodore .win-btn.zoom { margin-left: 0; background: #352879; border: 2px solid #A6A0FF; }
-body.skin-commodore .win-btn::before, body.skin-commodore .win-btn.min::before, body.skin-commodore .win-btn.zoom::before, body.skin-commodore .win-btn.close::before { display: none; }
-body.skin-commodore .window:not(.active) .tab-title { background: transparent; color: #A6A0FF; border: 0; }
-body.skin-commodore .window:not(.active) .win-btn { background: #352879; border-color: #A6A0FF; }
-body.skin-commodore .win-btn:hover { background: #A6A0FF; box-shadow: none; }
-body.skin-commodore .win-body { background: #352879; color: #A6A0FF; }
-body.skin-commodore .win-body p, body.skin-commodore .win-body li, body.skin-commodore .win-body h2, body.skin-commodore .win-body h3 { color: #A6A0FF; }
-body.skin-commodore .win-body a { color: #FFFFFF; }
-body.skin-commodore .box, body.skin-commodore .card, body.skin-commodore .cta { background: #352879; border: 2px solid #A6A0FF; border-radius: 0; color: #A6A0FF; }
-body.skin-commodore .statusbar { background: #6C5EB5; color: #352879; border-top: 2px solid #A6A0FF; }
-body.skin-commodore .statusbar a { color: #352879; }
-body.skin-commodore .ctxmenu { background: #352879; border: 2px solid #A6A0FF; border-radius: 0; box-shadow: none; color: #A6A0FF; }
-body.skin-commodore .ctxmenu button[role="menuitem"] { color: #A6A0FF; }
-body.skin-commodore .ctxmenu button[role="menuitem"]:hover, body.skin-commodore .ctxmenu button[role="menuitem"]:focus-visible { background: #A6A0FF; color: #352879; }
-body.skin-commodore .taskbar button, body.skin-commodore .reopen { background: #352879; color: #A6A0FF; border: 2px solid #A6A0FF; border-radius: 0; }
-body.skin-commodore .btn { background: #352879; color: #A6A0FF; border: 2px solid #A6A0FF; border-radius: 0; text-transform: uppercase; box-shadow: none; }
-body.skin-commodore .btn:hover { background: #A6A0FF; color: #352879; }
+.grub-memtest { padding: 8px 18px; font-size: 15px; }
+.grub-memtest p { margin: 0 0 6px; }
+.grub-memtest-title { color: #fff; }
+.grub-memtest-bar { color: #9f9; white-space: pre; }
 
-/* ===== TUI (terminal de texto) ===== */
-body.skin-tui {
-  --desk: #000000;
-  font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
-  font-size: 14px;
-  background-image: none;
-  color: #33FF66;
-}
-body.skin-tui .deskbar { background: #000; color: #33FF66; border-bottom: 1px solid #33FF66; box-shadow: none; }
-body.skin-tui .menu-btn { background: #33FF66; color: #000; border: 0; border-radius: 0; font-weight: 700; }
-body.skin-tui .deskbar-nav a { color: #33FF66; border: 1px solid transparent; border-radius: 0; }
-body.skin-tui .deskbar-nav a:hover { background: #33FF66; color: #000; border-color: #33FF66; }
-body.skin-tui .clock { background: #000; color: #33FF66; border-left: 1px solid #33FF66; }
-body.skin-tui .icons a { color: #33FF66; }
-body.skin-tui .icons a span { color: #33FF66; text-shadow: none; }
-body.skin-tui .icons a:hover span { background: #33FF66; color: #000; }
-body.skin-tui .icon { display: none; }
-body.skin-tui .icons a::before { content: "[ ]"; }
-body.skin-tui .window { background: #000; border: 1px solid #33FF66; border-radius: 0; box-shadow: none; color: #33FF66; }
-body.skin-tui .window.active { box-shadow: none; }
-body.skin-tui .tab { background: #000; height: 24px; border-bottom: 1px solid #33FF66; padding: 0 4px; gap: 6px; }
-body.skin-tui .tab::before { display: none; }
-body.skin-tui .window.active .tab { background: #33FF66; }
-body.skin-tui .tab-title { color: #33FF66; font-weight: 700; background: transparent; border: 0; height: auto; display: block; padding: 0 4px; max-width: none; flex: 1; }
-body.skin-tui .window.active .tab-title { color: #000; }
-body.skin-tui .win-btn { background: transparent; border: 0; border-radius: 0; width: auto; height: auto; color: inherit; font: inherit; padding: 0 4px; margin: 0; }
-body.skin-tui .win-btn.zoom { margin-left: 0; background: transparent; border: 0; }
-body.skin-tui .window:not(.active) .tab-title { background: transparent; color: #33FF66; border: 0; }
-body.skin-tui .window:not(.active) .win-btn { background: transparent; border: 0; }
-body.skin-tui .win-btn:hover { background: transparent; box-shadow: none; }
-body.skin-tui .win-btn.close::before { content: "[x]"; }
-body.skin-tui .win-btn.min::before { content: "[_]"; }
-body.skin-tui .win-btn.zoom::before { content: "[+]"; }
-body.skin-tui .win-btn.close, body.skin-tui .win-btn.min, body.skin-tui .win-btn.zoom { color: inherit; }
-body.skin-tui .window.active .win-btn { color: #000; }
-body.skin-tui .win-body { background: #000; color: #33FF66; }
-body.skin-tui .win-body p, body.skin-tui .win-body li, body.skin-tui .win-body h2, body.skin-tui .win-body h3, body.skin-tui .win-body td, body.skin-tui .win-body th { color: #33FF66; }
-body.skin-tui .win-body a { color: #9CFFB8; }
-body.skin-tui .box, body.skin-tui .card, body.skin-tui .cta { background: #000; border: 1px dashed #33FF66; border-radius: 0; color: #33FF66; }
-body.skin-tui .statusbar { background: #000; color: #33FF66; border-top: 1px solid #33FF66; }
-body.skin-tui .statusbar a { color: #33FF66; }
-body.skin-tui .ctxmenu { background: #000; border: 1px solid #33FF66; border-radius: 0; box-shadow: none; color: #33FF66; }
-body.skin-tui .ctxmenu button[role="menuitem"] { color: #33FF66; }
-body.skin-tui .ctxmenu button[role="menuitem"]:hover, body.skin-tui .ctxmenu button[role="menuitem"]:focus-visible { background: #33FF66; color: #000; }
-body.skin-tui .ctxmenu hr { border-top-color: #33FF66; }
-body.skin-tui .taskbar button, body.skin-tui .reopen { background: #000; color: #33FF66; border: 1px solid #33FF66; border-radius: 0; }
-body.skin-tui .btn { background: #000; color: #33FF66; border: 1px solid #33FF66; border-radius: 0; box-shadow: none; }
-body.skin-tui .btn:hover { background: #33FF66; color: #000; }
-body.skin-tui .desktop { padding-top: 24px; }
-
-/* ReactOS: iconos open source del proyecto ReactOS (GPL) */
-body.skin-reactos .icon[data-icon] use { display: none; }
-body.skin-reactos .icon[data-icon] { background-size: contain; background-repeat: no-repeat; background-position: center; }
-body.skin-reactos .icon[data-icon="app"] { background-image: url('/assets/icons/reactos/hdisk-0.png'); }
-body.skin-reactos .icon[data-icon="term"] { background-image: url('/assets/icons/reactos/folder-0.png'); }
-body.skin-reactos .icon[data-icon="phone"] { background-image: url('/assets/icons/reactos/cdrom-0.png'); }
-body.skin-reactos .icon[data-icon="globe"] { background-image: url('/assets/icons/reactos/network-0.png'); }
-body.skin-reactos .icon[data-icon="doc"] { background-image: url('/assets/icons/reactos/floppy-0.png'); }
-body.skin-reactos .icon[data-icon="mail"] { background-image: url('/assets/icons/reactos/network-1.png'); }
-body.skin-reactos .icon[data-icon="gear"] { background-image: url('/assets/icons/reactos/hdisk-1.png'); }
-
-/* ===== Boot / shutdown intro ===== */
+/* ============================================================
+   Intro de arranque / apagado
+   ============================================================ */
 .boot {
   position: fixed;
   inset: 0;
@@ -317,23 +1118,25 @@ body.skin-reactos .icon[data-icon="gear"] { background-image: url('/assets/icons
   justify-content: center;
   padding: 24px;
   font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  animation: boot-in .18s ease-out;
 }
+@keyframes boot-in { from { opacity: 0; } to { opacity: 1; } }
+.boot.leaving { opacity: 0; transition: opacity .28s linear; }
 .boot[hidden] { display: none; }
+body.booting { overflow: hidden; }
 .boot-inner { width: min(900px, 100%); }
 .boot-center { text-align: center; }
 
-/* Haiku boot */
 .boot-haiku { background: #2a2a2a; color: #ddd; flex-direction: column; }
 .boot-haiku .boot-logo { font: 700 42px "DejaVu Sans", sans-serif; color: #f2f2f2; margin-bottom: 8px; letter-spacing: 1px; }
 .boot-haiku .boot-logo span { color: #ff4a2a; }
 .boot-haiku .boot-sub { color: #aaa; margin-bottom: 28px; font-size: 14px; }
 .boot-haiku .boot-icons { display: flex; gap: 10px; justify-content: center; margin: 20px 0; }
 .boot-haiku .boot-icon { width: 28px; height: 28px; border: 2px solid #555; background: #3a3a3a; border-radius: 4px; }
-.boot-haiku .boot-icon.lit { background: #f0c000; border-color: #ffd84a; box-shadow: 0 0 8px rgba(255,200,0,.5); }
+.boot-haiku .boot-icon.lit { background: #f0c000; border-color: #ffd84a; box-shadow: 0 0 8px rgba(255, 200, 0, .5); }
 .boot-haiku .boot-bar { width: min(420px, 90%); height: 10px; border: 1px solid #777; background: #1a1a1a; margin: 18px auto 0; }
-.boot-haiku .boot-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#2b7bd8,#5ad0ff); transition: width .25s linear; }
+.boot-haiku .boot-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2b7bd8, #5ad0ff); transition: width .25s linear; }
 
-/* ReactOS boot */
 .boot-reactos { background: #000; color: #fff; flex-direction: column; font-family: "DejaVu Sans", Arial, sans-serif; }
 .boot-reactos .boot-logo { font: 700 44px "DejaVu Sans", Arial, sans-serif; margin-bottom: 6px; }
 .boot-reactos .boot-logo .ro { color: #5aa0e6; }
@@ -343,7 +1146,6 @@ body.skin-reactos .icon[data-icon="gear"] { background-image: url('/assets/icons
 .boot-reactos .boot-bar-fill { height: 100%; width: 30%; background: repeating-linear-gradient(90deg, #3a6ed8 0 10px, #7ab0ff 10px 14px, #001 14px 18px); animation: boot-slide 1s linear infinite; }
 @keyframes boot-slide { from { transform: translateX(-40%); } to { transform: translateX(120%); } }
 
-/* Amiga boot */
 .boot-amiga { background: #0055aa; color: #fff; flex-direction: column; font-family: "DejaVu Sans", sans-serif; }
 .boot-amiga .boot-kick { border: 2px solid #fff; padding: 28px 32px; max-width: 640px; margin: 0 auto; background: #004a99; }
 .boot-amiga .boot-logo { font: 700 36px "DejaVu Serif", Georgia, serif; color: #ff5533; margin-bottom: 10px; }
@@ -351,36 +1153,43 @@ body.skin-reactos .icon[data-icon="gear"] { background-image: url('/assets/icons
 .boot-amiga .boot-insert { margin-top: 22px; color: #ffd966; animation: boot-blink 1s steps(1) infinite; }
 @keyframes boot-blink { 50% { opacity: 0; } }
 
-/* KDE boot */
-.boot-kde { background: #1a3a5a; color: #fff; flex-direction: column; font-family: "DejaVu Sans", sans-serif; }
-.boot-kde .boot-logo { font: 700 52px "DejaVu Sans", sans-serif; margin-bottom: 8px; }
-.boot-kde .boot-logo span { color: #6cb8ff; }
-.boot-kde .boot-sub { color: #bcd; margin-bottom: 24px; }
-.boot-kde .boot-bar { width: min(360px, 80%); height: 14px; border: 1px solid #8ab; background: #0d2238; margin: 0 auto; }
-.boot-kde .boot-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#2a7ad8,#8fd0ff); transition: width .25s linear; }
+.boot-debian, .boot-redhat { background: #000; color: #ccc; align-items: flex-start; justify-content: flex-start; padding: 16px 20px; font-size: 14px; overflow: auto; }
+.boot-debian .boot-inner, .boot-redhat .boot-inner { width: 100%; max-width: 1100px; }
+.boot-debian .boot-line, .boot-redhat .boot-line { margin: 0; white-space: pre-wrap; line-height: 1.35; }
+.boot-debian .boot-line .hl, .boot-redhat .boot-line .hl { color: #fff; }
+.boot-redhat .boot-line .ok { color: #6f6; }
+.boot-redhat .boot-line .red { color: #f66; }
 
-/* NeXTSTEP boot */
 .boot-nextstep { background: #555; color: #000; flex-direction: column; font-family: "Helvetica", "DejaVu Sans", sans-serif; }
-.boot-nextstep .boot-box { background: #cfcfcf; border: 2px solid #000; padding: 30px 40px; max-width: 560px; margin: 0 auto; box-shadow: 4px 4px 0 rgba(0,0,0,.4); }
+.boot-nextstep .boot-box { background: #cfcfcf; border: 2px solid #000; padding: 30px 40px; max-width: 560px; margin: 0 auto; box-shadow: 4px 4px 0 rgba(0, 0, 0, .4); }
 .boot-nextstep .boot-logo { font: 700 48px "DejaVu Serif", Georgia, serif; color: #000; margin-bottom: 10px; letter-spacing: 2px; }
 .boot-nextstep .boot-sub { color: #333; margin: 6px 0; }
 .boot-nextstep .boot-bar { width: 100%; height: 10px; border: 1px solid #000; background: #999; margin-top: 18px; }
 .boot-nextstep .boot-bar-fill { height: 100%; width: 0%; background: #333; transition: width .2s linear; }
 
-/* Commodore boot */
 .boot-commodore { background: #6c5eb5; color: #a6a0ff; align-items: flex-start; justify-content: flex-start; padding: 40px; font-family: "DejaVu Sans Mono", monospace; font-size: 18px; }
 .boot-commodore .boot-inner { width: 100%; max-width: 900px; background: #352879; min-height: 70vh; padding: 24px; border: 24px solid #6c5eb5; box-sizing: border-box; }
 .boot-commodore .boot-line { margin: 0 0 4px; white-space: pre-wrap; }
 
-/* TUI / Linux boot */
 .boot-tui { background: #000; color: #ccc; align-items: flex-start; justify-content: flex-start; padding: 16px 20px; font-size: 14px; overflow: auto; }
 .boot-tui .boot-inner { width: 100%; max-width: 1100px; }
 .boot-tui .boot-line { margin: 0; white-space: pre-wrap; line-height: 1.35; }
-.boot-tui .boot-ok { color: #5f5; }
-.boot-tui .boot-fail { color: #f55; }
-.boot-tui .boot-warn { color: #ff5; }
 
-/* ===== Menú de sistema por skin ===== */
+.boot-power {
+  font: 700 15px var(--sans);
+  padding: 8px 22px;
+  cursor: pointer;
+  background: #2a2a2a;
+  color: #eee;
+  border: 1px solid #888;
+}
+.boot-power:hover { background: #444; }
+.boot-off { align-items: center; justify-content: center; }
+.boot-off .boot-line { font-size: 18px; }
+
+/* ============================================================
+   Menú de sistema (por skin)
+   ============================================================ */
 .sysmenu {
   position: fixed;
   z-index: 300;
@@ -393,12 +1202,7 @@ body.skin-reactos .icon[data-icon="gear"] { background-image: url('/assets/icons
   color: var(--ink);
 }
 .sysmenu[hidden] { display: none; }
-.sysmenu .sysmenu-title {
-  font-weight: 700;
-  padding: 4px 10px 5px;
-  border-bottom: 1px solid #aaa;
-  margin-bottom: 2px;
-}
+.sysmenu .sysmenu-title { font-weight: 700; padding: 4px 10px 5px; border-bottom: 1px solid #aaa; margin-bottom: 2px; }
 .sysmenu button {
   display: block;
   width: 100%;
@@ -411,85 +1215,251 @@ body.skin-reactos .icon[data-icon="gear"] { background-image: url('/assets/icons
   cursor: pointer;
   white-space: nowrap;
 }
-.sysmenu button:hover,
-.sysmenu button:focus-visible { background: #336699; color: #fff; outline: none; }
+.sysmenu button:hover, .sysmenu button:focus-visible { background: #336699; color: #fff; outline: none; }
 .sysmenu hr { border: 0; border-top: 1px solid #aaa; margin: 3px 2px; }
-.sysmenu .sysmenu-key { float: right; opacity: .7; margin-left: 18px; }
 
-/* Haiku */
 .sysmenu-haiku { background: #e2e2e2; border-color: #4a4a4a; }
 .sysmenu-haiku .sysmenu-title { color: #111; border-bottom-color: #9a9a9a; }
 
-/* Amiga */
-.sysmenu-amiga {
-  background: #aaaaaa; border: 2px solid #000; box-shadow: none;
-  font-family: "DejaVu Sans Mono", monospace; color: #000;
-}
+.sysmenu-amiga { background: #aaaaaa; border: 2px solid #000; box-shadow: none; font-family: "DejaVu Sans Mono", monospace; color: #000; }
 .sysmenu-amiga .sysmenu-title { border-bottom: 2px solid #000; }
 .sysmenu-amiga button:hover, .sysmenu-amiga button:focus-visible { background: #0055aa; }
 .sysmenu-amiga hr { border-top: 2px solid #000; }
 
-/* ReactOS */
-.sysmenu-reactos {
-  background: #c0c0c0; color: #000;
-  border: 2px solid; border-color: #ffffff #000 #000 #ffffff;
-  box-shadow: 2px 2px 0 #000;
-}
+.sysmenu-reactos { background: #c0c0c0; color: #000; border: 2px solid; border-color: #ffffff #000 #000 #ffffff; box-shadow: 2px 2px 0 #000; }
 .sysmenu-reactos .sysmenu-title { border-bottom: 1px solid #808080; }
 .sysmenu-reactos button:hover, .sysmenu-reactos button:focus-visible { background: #000080; }
 .sysmenu-reactos hr { border-top: 1px solid #808080; border-bottom: 1px solid #fff; }
 
-/* KDE 1.x */
-.sysmenu-kde {
-  background: #c0c0c0; color: #000;
-  border: 1px solid; border-color: #ffffff #404040 #404040 #ffffff;
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, .35);
-}
-.sysmenu-kde .sysmenu-title { border-bottom: 1px solid #808080; }
-.sysmenu-kde button:hover, .sysmenu-kde button:focus-visible { background: #000080; }
-.sysmenu-kde hr { border-top: 1px solid #808080; border-bottom: 1px solid #fff; }
+.sysmenu-debian { background: #d6d3ce; color: #000; border: 1px solid; border-color: #ffffff #8e8a83 #8e8a83 #ffffff; box-shadow: 2px 2px 5px rgba(0, 0, 0, .4); font-family: Helvetica, "Liberation Sans", Arial, sans-serif; }
+.sysmenu-debian .sysmenu-title { border-bottom: 1px solid #8e8a83; }
+.sysmenu-debian button:hover, .sysmenu-debian button:focus-visible { background: #35586c; }
+.sysmenu-debian hr { border-top: 1px solid #8e8a83; border-bottom: 1px solid #fff; }
 
-/* NeXTSTEP */
-.sysmenu-nextstep {
-  background: #aaaaaa; color: #000;
-  border: 1px solid #000; box-shadow: 3px 3px 0 rgba(0, 0, 0, .4);
-}
+.sysmenu-redhat { background: #c0c0c0; color: #000; border: 1px solid; border-color: #ffffff #6e6e6e #6e6e6e #ffffff; box-shadow: 3px 3px 6px rgba(0, 0, 0, .45); font-family: Helvetica, "Liberation Sans", Arial, sans-serif; }
+.sysmenu-redhat .sysmenu-title { border-bottom: 1px solid #6e6e6e; }
+.sysmenu-redhat button:hover, .sysmenu-redhat button:focus-visible { background: #16539b; }
+.sysmenu-redhat hr { border-top: 1px solid #6e6e6e; border-bottom: 1px solid #fff; }
+
+.sysmenu-nextstep { background: #aaaaaa; color: #000; border: 1px solid #000; box-shadow: 3px 3px 0 rgba(0, 0, 0, .4); font-family: Helvetica, "Liberation Sans", Arial, sans-serif; }
 .sysmenu-nextstep .sysmenu-title { border-bottom: 1px solid #000; }
 .sysmenu-nextstep button:hover, .sysmenu-nextstep button:focus-visible { background: #555; }
 .sysmenu-nextstep hr { border-top: 1px solid #000; }
 
-/* Commodore 64 */
-.sysmenu-commodore {
-  background: #352879; color: #a6a0ff;
-  border: 2px solid #a6a0ff; box-shadow: none;
-  font-family: "DejaVu Sans Mono", monospace; text-transform: uppercase;
-}
+.sysmenu-commodore { background: #352879; color: #a6a0ff; border: 2px solid #a6a0ff; box-shadow: none; font-family: "DejaVu Sans Mono", monospace; text-transform: uppercase; }
 .sysmenu-commodore .sysmenu-title { border-bottom: 2px solid #a6a0ff; }
-.sysmenu-commodore button:hover,
-.sysmenu-commodore button:focus-visible { background: #a6a0ff; color: #352879; }
+.sysmenu-commodore button:hover, .sysmenu-commodore button:focus-visible { background: #a6a0ff; color: #352879; }
 .sysmenu-commodore hr { border-top: 2px solid #a6a0ff; }
 
-/* TUI */
-.sysmenu-tui {
-  background: #000; color: #33ff66;
-  border: 1px solid #33ff66; box-shadow: none;
-  font-family: "DejaVu Sans Mono", monospace;
-}
-.sysmenu-tui .sysmenu-title { border-bottom: 1px solid #33ff66; }
-.sysmenu-tui button:hover,
-.sysmenu-tui button:focus-visible { background: #33ff66; color: #000; }
-.sysmenu-tui hr { border-top: 1px dashed #33ff66; }
+.sysmenu-tui { background: #000; color: #cfcfcf; border: 1px solid #cfcfcf; box-shadow: none; font-family: "DejaVu Sans Mono", monospace; }
+.sysmenu-tui .sysmenu-title { border-bottom: 1px solid #cfcfcf; }
+.sysmenu-tui button:hover, .sysmenu-tui button:focus-visible { background: #cfcfcf; color: #000; }
+.sysmenu-tui hr { border-top: 1px dashed #cfcfcf; }
 
-/* Botón de encendido en la pantalla de apagado */
-.boot-power {
-  font: 700 15px var(--sans);
-  padding: 8px 22px;
-  cursor: pointer;
-  background: #2a2a2a;
-  color: #eee;
-  border: 1px solid #888;
+/* ============================================================
+   Formulario por skin
+   ============================================================ */
+body.skin-amiga .contact-form input[type="text"],
+body.skin-amiga .contact-form input[type="email"],
+body.skin-amiga .contact-form textarea {
+  background: #DDD; border: 2px solid; border-color: #444 #FFF #FFF #444; font-family: "DejaVu Sans Mono", monospace;
 }
-.boot-power:hover { background: #444; }
+body.skin-reactos .contact-form input[type="text"],
+body.skin-reactos .contact-form input[type="email"],
+body.skin-reactos .contact-form textarea {
+  background: #FFF; border: 2px solid; border-color: #808080 #FFF #FFF #808080; font-family: "MS Sans Serif", Arial, sans-serif;
+}
+body.skin-debian .contact-form input[type="text"],
+body.skin-debian .contact-form input[type="email"],
+body.skin-debian .contact-form textarea,
+body.skin-redhat .contact-form input[type="text"],
+body.skin-redhat .contact-form input[type="email"],
+body.skin-redhat .contact-form textarea {
+  background: #FFF; border: 1px solid; border-color: #6E6A65 #FFF #FFF #6E6A65; font-family: Helvetica, Arial, sans-serif;
+}
+body.skin-nextstep .contact-form input[type="text"],
+body.skin-nextstep .contact-form input[type="email"],
+body.skin-nextstep .contact-form textarea {
+  background: #FFF; border: 1px solid #000; font-family: Helvetica, Arial, sans-serif;
+}
+body.skin-commodore .contact-form input[type="text"],
+body.skin-commodore .contact-form input[type="email"],
+body.skin-commodore .contact-form textarea {
+  background: #352879; color: #A6A0FF; border: 2px solid #A6A0FF; font-family: "DejaVu Sans Mono", monospace; text-transform: uppercase;
+}
+body.skin-commodore .contact-form label,
+body.skin-commodore .contact-form .form-hint,
+body.skin-commodore .contact-form .check { color: #A6A0FF; }
+body.skin-tui .contact-form input[type="text"],
+body.skin-tui .contact-form input[type="email"],
+body.skin-tui .contact-form textarea {
+  background: #000; color: #CFCFCF; border: 1px solid #CFCFCF; font-family: "DejaVu Sans Mono", monospace;
+}
+body.skin-tui .contact-form label,
+body.skin-tui .contact-form .form-hint,
+body.skin-tui .contact-form .check { color: #CFCFCF; }
 
-.boot-off { align-items: center; justify-content: center; }
-.boot-off .boot-line { font-size: 18px; }
+/* Orden del panel inferior en los sistemas con barra de tareas abajo */
+body.skin-reactos .deskbar .menu-btn,
+body.skin-debian .deskbar .menu-btn,
+body.skin-redhat .deskbar .menu-btn { order: 0; }
+body.skin-reactos .deskbar .deskbar-nav,
+body.skin-debian .deskbar .deskbar-nav,
+body.skin-redhat .deskbar .deskbar-nav { order: 1; }
+body.skin-reactos .deskbar .taskbar,
+body.skin-debian .deskbar .taskbar,
+body.skin-redhat .deskbar .taskbar { order: 2; }
+body.skin-reactos .deskbar .clock,
+body.skin-debian .deskbar .clock,
+body.skin-redhat .deskbar .clock { order: 3; }
+
+/* Animación de apagado tipo CRT */
+.boot.crt-off { animation: crt-off .55s ease-in forwards; }
+@keyframes crt-off {
+  0% { transform: scale(1, 1); filter: brightness(1); opacity: 1; }
+  55% { transform: scale(1, .008); filter: brightness(2.4); opacity: 1; }
+  100% { transform: scale(.02, .002); filter: brightness(3); opacity: 0; }
+}
+
+/* ============================================================
+   Formulario de contacto: aspecto por sistema (refuerzo)
+   ============================================================ */
+body.skin-haiku .contact-form .field label { font-family: var(--sans); }
+body.skin-commodore .contact-form input::placeholder,
+body.skin-tui .contact-form input::placeholder { color: #6b8f6b; }
+
+/* Barras superiores: menú, navegación y reloj en orden fijo */
+body.skin-amiga .deskbar .menu-btn,
+body.skin-nextstep .deskbar .menu-btn,
+body.skin-commodore .deskbar .menu-btn,
+body.skin-tui .deskbar .menu-btn { order: 0; }
+body.skin-amiga .deskbar .deskbar-nav,
+body.skin-nextstep .deskbar .deskbar-nav,
+body.skin-commodore .deskbar .deskbar-nav,
+body.skin-tui .deskbar .deskbar-nav { order: 1; }
+body.skin-amiga .deskbar .clock,
+body.skin-nextstep .deskbar .clock,
+body.skin-commodore .deskbar .clock,
+body.skin-tui .deskbar .clock { order: 2; margin-left: auto; }
+
+/* ============================================================
+   POST de la BIOS (antes de GRUB)
+   ============================================================ */
+.post {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: #000;
+  color: #d3d3d3;
+  font: 15px/1.55 "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+  padding: 30px 34px;
+  overflow: auto;
+}
+.post[hidden] { display: none; }
+.post-leaving { opacity: 0; transition: opacity .18s linear; }
+body.posting { overflow: hidden; }
+
+.post-text { max-width: calc(100% - 310px); }
+.post-head {
+  margin: 0 0 30px;
+  color: #f2f2f2;
+  white-space: pre-line;
+  line-height: 1.5;
+}
+.post-lines p { margin: 0 0 2px; white-space: pre-wrap; }
+.post-mem { color: #8ee08e; }
+.post-ok { color: #e6e6e6; }
+.post-foot { margin-top: 34px; }
+.post-foot p { margin: 0 0 2px; }
+.post-foot .post-id { margin-top: 22px; color: #8a8a8a; }
+
+.post-logo {
+  position: absolute;
+  top: 26px;
+  right: 30px;
+  width: 262px;
+  padding: 14px 8px 12px;
+  border: 1px solid #2e2e2e;
+  background: #040404;
+  text-align: center;
+}
+.post-dog {
+  margin: 0;
+  color: #c6c6c6;
+  font: 10px/1.02 "DejaVu Sans Mono", "Liberation Mono", monospace;
+  white-space: pre;
+  user-select: none;
+  text-shadow: 0 0 7px rgba(130, 220, 130, .16);
+}
+.post-brand {
+  margin-top: 10px;
+  font: 700 15px/1.1 "DejaVu Sans Mono", monospace;
+  letter-spacing: 2px;
+  color: #ededed;
+}
+.post-brand span {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #6f6f6f;
+}
+
+/* Menú de arranque (F12) */
+.post-bootmenu { display: block; }
+.bootmenu {
+  max-width: 560px;
+  margin: 6vh auto 0;
+  border: 2px solid #bdbdbd;
+  padding: 18px 24px 20px;
+}
+.bm-title { margin: 0 0 6px; color: #fff; font-size: 20px; }
+.bm-hint { margin: 0 0 20px; color: #8f8f8f; }
+#bm-list { list-style: none; margin: 0 0 20px; padding: 0; }
+#bm-list li { padding: 3px 10px; cursor: pointer; }
+#bm-list li.on { background: #cfcfcf; color: #000; }
+.bm-foot { margin: 0; color: #8f8f8f; }
+
+/* CMOS SETUP (DEL) */
+.post-bios {
+  background: #0000a8;
+  color: #e9e9e9;
+  font: 14px/1.35 "DejaVu Sans Mono", "Liberation Mono", monospace;
+  padding: 22px 24px;
+}
+.bios { max-width: 1040px; margin: 0 auto; border: 1px solid #b4b4ff; }
+.bios-title {
+  padding: 5px 10px;
+  background: #b4b4ff;
+  color: #000080;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.35;
+}
+.bios-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 5px 8px;
+  background: #000080;
+  color: #ffff55;
+}
+.bios-menu span { padding: 2px 9px; white-space: nowrap; }
+.bios-menu .on { background: #b4b4ff; color: #000080; }
+.bios-body { padding: 16px 24px; }
+.bios-body p { display: flex; gap: 10px; margin: 0 0 6px; }
+.bios-body b { min-width: 210px; font-weight: 400; color: #ffff55; }
+.bios-body span { color: #fff; white-space: pre; }
+.bios-foot { padding: 6px 12px; background: #000080; color: #ffff55; text-align: center; }
+
+@media (max-width: 900px) {
+  .post-text { max-width: calc(100% - 250px); }
+  .post-logo { width: 220px; }
+  .post-dog { font-size: 8px; }
+}
+@media (max-width: 720px) {
+  .post { padding: 20px; font-size: 13px; }
+  .post-logo { display: none; }
+  .post-text { max-width: none; }
+  .bios-body b { min-width: 150px; }
+}
