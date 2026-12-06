@@ -490,7 +490,7 @@ body.skin-haiku .icons { gap: 14px; }
 body.skin-haiku .icons a { width: 92px; }
 body.skin-haiku .icon { width: 40px; height: 40px; }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   body.skin-haiku .deskbar {
     position: sticky;
     top: 0;
@@ -557,7 +557,7 @@ body.skin-haiku .taskbar button:hover,
 body.skin-haiku .reopen:hover { background: #ffe04a; }
 
 /* Maximizar respeta el deskbar de Haiku */
-@media (min-width: 761px) {
+@media (min-width: 1001px) {
   body.skin-haiku .window.maximized { right: 234px; bottom: 0; }
 }
 
@@ -585,7 +585,7 @@ body.skin-haiku .deskbar-nav a .nav-ico-haiku {
   flex: none;
   object-fit: contain;
 }
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   body.skin-haiku .nav-ico-haiku { display: none !important; }
 }
 
@@ -668,7 +668,7 @@ body.skin-haiku .window .tab {
 }
 body.skin-haiku .window .tab-title { max-width: min(420px, calc(100vw - 320px)); }
 body.skin-haiku .window .tab::before { background: #d8d8d8; }
-@media (min-width: 761px) {
+@media (min-width: 1001px) {
   body.skin-haiku .window.maximized { margin-top: 0; padding-top: 24px; }
   body.skin-haiku .window.maximized .tab { top: 0; left: 0; }
 }
@@ -688,7 +688,7 @@ body.skin-haiku .icons li { flex: none; }
 body.skin-haiku .win-main,
 body.skin-haiku .win-small { grid-column: 2; }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   body.skin-haiku .icons {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -732,3 +732,56 @@ body.skin-haiku .win-small { grid-column: 2; }
 .contact-form .actions { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
 .contact-form .form-hint { font-size: 12px; color: var(--muted); }
 .contact-form .form-status { font-size: 12px; color: #1a5c1a; min-height: 1.2em; margin: 0; }
+
+/* ============================================================
+   Escritorio a altura de viewport (sin scroll de pagina)
+   Solo en escritorio; en movil se mantiene el scroll normal.
+   ============================================================ */
+@media (min-width: 761px) {
+  html { height: 100%; }
+
+  body.skin-haiku {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Fila de iconos arriba; debajo, las dos ventanas lado a lado */
+  body.skin-haiku .desktop {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    padding: 10px 258px 44px 12px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px 16px;
+    align-items: start;
+    overflow: hidden;
+  }
+
+  /* Hasta 1000px la barra de Haiku va arriba: no hay columna reservada */
+  body.skin-haiku .icons {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  body.skin-haiku .win-main { grid-column: 1; grid-row: 2; }
+  body.skin-haiku .win-small { grid-column: 2; grid-row: 2; }
+
+  /* Las ventanas caben en el alto disponible; su interior hace scroll */
+  body.skin-haiku .desktop > .window {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: 100%;
+  }
+  body.skin-haiku .desktop > .window > .win-body {
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+/* Ventanas medianas: la barra ya va arriba, así que el escritorio usa todo el ancho */
+@media (min-width: 761px) and (max-width: 1000px) {
+  body.skin-haiku .desktop { padding: 10px 12px 44px; }
+}

@@ -1041,14 +1041,25 @@ body.skin-nextstep .window.maximized { right: 84px; }
 .grub[hidden] { display: none; }
 .grub-inner { width: min(960px, 100%); }
 .grub-logo {
-  margin: 0 0 6px;
-  color: #9fb6c9;
-  font: 12px/1.05 "DejaVu Sans Mono", monospace;
+  margin: 0 0 10px;
+  color: #ff7a45;
+  font: 13px/1 "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
   text-align: center;
   white-space: pre;
   overflow: hidden;
-  text-shadow: 0 0 6px rgba(120, 170, 210, .25);
+  filter: drop-shadow(0 0 10px rgba(255, 104, 52, .38));
   user-select: none;
+}
+/* Gamba a color: degradado coral recortado a la forma de los bloques. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .grub-logo {
+    background: linear-gradient(180deg,
+      #ffd9b8 0%, #ff9a63 30%, #ff5f30 58%, #e8451f 78%, #b53014 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
 .grub-header {
   text-align: center;
