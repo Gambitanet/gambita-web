@@ -1474,3 +1474,229 @@ body.posting { overflow: hidden; }
   .post-text { max-width: none; }
   .bios-body b { min-width: 150px; }
 }
+
+/* ============================================================
+   Ajuste al viewport en TODAS las skins
+   - El navegador nunca hace scroll: el escritorio ocupa el alto
+     disponible y las ventanas hacen scroll por dentro.
+   - En escritorio, las dos ventanas van lado a lado.
+   - En móvil, todo se reduce y el escritorio tiene su propio
+     scroll interno, sin desbordar la pantalla.
+   ============================================================ */
+html { height: 100%; }
+body {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.deskbar, .statusbar { flex: 0 0 auto; }
+.desktop {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Las ventanas nunca desbordan su celda: el contenido scrollea dentro */
+.desktop > .window {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.desktop > .window > .win-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.win-body { overflow-wrap: anywhere; }
+.win-body img, .win-body iframe, .win-body table { max-width: 100%; }
+
+/* Maximizar: marco fijo y cuerpo con scroll, también en móvil */
+.window.maximized {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.window.maximized .win-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+/* Una ventana flotante maximizada también ocupa toda la pantalla
+   (las reglas de .window.floating son más específicas si no se fuerza). */
+.window.floating.maximized {
+  position: fixed;
+  left: 0;
+  top: 30px;
+  right: 0;
+  bottom: 34px;
+  width: auto;
+  max-width: none;
+  max-height: none;
+}
+
+/* ---- Escritorio ancho: dos columnas de ventanas ---- */
+@media (min-width: 761px) {
+  body:not(.skin-haiku) .desktop {
+    grid-template-columns: 104px minmax(0, 1.15fr) minmax(290px, .85fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  body:not(.skin-haiku) .icons { grid-column: 1; grid-row: 1; align-self: start; }
+  body:not(.skin-haiku) .win-main { grid-column: 2; grid-row: 1; }
+  body:not(.skin-haiku) .win-small { grid-column: 3; grid-row: 1; }
+  body:not(.skin-haiku) .desktop > .window { max-height: 100%; }
+
+  /* NeXTSTEP: el dock ya ocupa la derecha, no hace falta columna de iconos */
+  body.skin-nextstep .desktop {
+    grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr);
+  }
+  body.skin-nextstep .win-main { grid-column: 1; grid-row: 1; }
+  body.skin-nextstep .win-small { grid-column: 2; grid-row: 1; }
+
+  /* Haiku: la pestaña sobresale 24px por encima de la ventana */
+  body.skin-haiku .desktop > .window { max-height: calc(100% - 24px); }
+}
+
+/* ---- Móvil / tablet estrecha: todo reducido y apilado ---- */
+@media (max-width: 760px) {
+  body { font-size: 14px; }
+
+  .desktop {
+    display: block;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* Márgenes de cada skin, recolocados para móvil */
+  body.skin-amiga .desktop { padding-top: 34px; }
+  body.skin-nextstep .desktop { padding: 34px 12px 12px; }
+  body.skin-reactos .desktop { padding: 12px 12px 46px; }
+  body.skin-debian .desktop,
+  body.skin-redhat .desktop { padding: 12px 12px 58px; }
+  body.skin-tui .desktop { padding: 30px 12px 12px; }
+  body.skin-haiku .desktop { padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+
+  /* Iconos en fila, más pequeños, con scroll horizontal contenido */
+  .icons,
+  body.skin-haiku .icons,
+  body.skin-nextstep .icons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    margin: 0 0 10px;
+    padding: 0 0 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.skin-nextstep .icons {
+    position: static;
+    inset: auto;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    z-index: auto;
+  }
+  .icons li, body.skin-haiku .icons li { flex: none; }
+  .icons a, body.skin-haiku .icons a, body.skin-nextstep .icons a {
+    width: 70px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .icon { width: 34px; height: 34px; }
+  body.skin-haiku .icons .icon-haiku { width: 34px; height: 34px; }
+
+  /* Ventanas a todo el ancho, apiladas */
+  .desktop > .window,
+  body.skin-haiku .desktop > .window {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    margin: 0 0 12px;
+  }
+  body.skin-haiku .desktop > .window { margin-top: 22px; }
+
+  .win-body { padding: 16px; }
+  .win-body .lead { font-size: 15px; }
+  .win-body h2 { font-size: 16px; margin: 18px 0 6px; }
+  .cards { grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .contact-form textarea { min-height: 80px; }
+  .doc table { display: block; overflow-x: auto; }
+
+  /* Barras: permitir scroll horizontal interno sin ensanchar la página */
+  .deskbar {
+    max-width: 100vw;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .deskbar-nav {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .deskbar-nav a { flex: none; padding: 4px 7px; }
+  .clock { flex: none; }
+  .taskbar { flex-wrap: nowrap; overflow-x: auto; }
+  .taskbar button { flex: none; }
+
+  /* NeXTSTEP: el dock deja de ser fijo y la barra ocupa todo el ancho */
+  body.skin-nextstep .deskbar { right: 0; }
+  body.skin-nextstep .window.maximized { right: 0; }
+
+  /* Ventanas flotantes (apps) dentro de la pantalla.
+     left/top llevan !important porque desktop.js los fija en línea. */
+  .window.floating {
+    left: 10px !important;
+    top: 10px !important;
+    width: calc(100% - 20px) !important;
+    max-width: none !important;
+    max-height: calc(100% - 20px) !important;
+    overflow: hidden;
+  }
+  .window.floating .win-body { overflow-y: auto; }
+  .window.floating iframe { height: 60vh; }
+  /* Maximizar una app flotante en móvil: pantalla completa */
+  .window.floating.maximized {
+    left: 0 !important;
+    top: 30px !important;
+    width: 100% !important;
+    right: 0 !important;
+    max-height: none !important;
+  }
+}
+
+/* Haiku maximizado en pantalla ancha: usar también el borde superior */
+@media (min-width: 1001px) {
+  body.skin-haiku .window.maximized { top: 0; }
+}
+
+/* Páginas de una sola ventana (Servicios, Privacidad): ocupa el ancho
+   completo del escritorio en vez de una celda de la rejilla. */
+@media (min-width: 761px) {
+  body .desktop.single {
+    display: flex;
+    flex-direction: column;
+  }
+  body .desktop.single > .window {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+/* Haiku: al maximizar no debe quedar el margen de la pestaña */
+body.skin-haiku .window.maximized { margin-top: 0; }

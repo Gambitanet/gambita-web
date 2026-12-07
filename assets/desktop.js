@@ -120,10 +120,23 @@
     }
     unminimize(w);
     focusWin(w);
+    /* En móvil la ventana flotante se ancla arriba: vuelve al inicio. */
+    if (window.innerWidth <= 760 && w.classList.contains('floating')) desk.scrollTop = 0;
   }
 
   function toggleMax(w) {
     var on = !w.classList.contains('maximized');
+    if (on) {
+      /* Las ventanas flotantes llevan left/top en línea: al maximizar se
+         quitan para ocupar la pantalla, y al restaurar se recuperan. */
+      w._posLeft = w.style.left;
+      w._posTop = w.style.top;
+      w.style.left = '';
+      w.style.top = '';
+    } else {
+      if (w._posLeft) w.style.left = w._posLeft;
+      if (w._posTop) w.style.top = w._posTop;
+    }
     w.classList.toggle('maximized', on);
     var zoom = w.querySelector('.win-btn.zoom');
     if (zoom) zoom.setAttribute('aria-label', on ? 'Restaurar' : 'Maximizar');
@@ -475,6 +488,21 @@
     new MutationObserver(applySkinChrome).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
   applySkinChrome();
+
+  /* Al pasar a móvil, quita los desplazamientos de arrastre para que
+     ninguna ventana quede fuera de la pantalla. */
+  function fitViewport() {
+    if (window.innerWidth > 760) return;
+    wins.forEach(function (w) {
+      if (w.dataset.x || w.dataset.y || w.style.transform) {
+        w.dataset.x = 0;
+        w.dataset.y = 0;
+        w.style.transform = '';
+      }
+    });
+  }
+  window.addEventListener('resize', fitViewport);
+  fitViewport();
 
   /* Formulario de contacto: no sale de tu equipo, abre el cliente de correo. */
   var contactForm = document.getElementById('contact-form');
