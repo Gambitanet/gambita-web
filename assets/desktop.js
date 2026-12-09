@@ -27,6 +27,9 @@
     savedDesk = localStorage.getItem('gambita-desk');
     savedSkin = localStorage.getItem('gambita-skin');
   } catch (e) { savedDesk = null; savedSkin = null; }
+  /* La skin inicial la decide mobile-skins.js según el tamaño de pantalla
+     (móvil u escritorio) y el parámetro ?skin=. */
+  if (window.GAMBA) savedSkin = GAMBA.initialSkin();
   if (savedSkin) {
     Array.prototype.slice.call(document.body.classList).forEach(function (c) {
       if (c.indexOf('skin-') === 0) document.body.classList.remove(c);
@@ -56,7 +59,15 @@
     redhat: 'K',
     nextstep: 'Workspace',
     commodore: 'C64',
-    tui: 'gambita'
+    tui: 'gambita',
+    utouch: 'Ubuntu Touch',
+    flipper: 'FLIPPER',
+    gameboy: 'GAME BOY',
+    psp: 'PSP',
+    blackberry: 'BlackBerry',
+    webos: 'webOS',
+    wp7: 'Inicio',
+    nds: 'Nintendo DS'
   };
   var PANEL_SKINS = ['haiku', 'reactos', 'debian', 'redhat'];
 

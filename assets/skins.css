@@ -1700,3 +1700,2351 @@ body {
 
 /* Haiku: al maximizar no debe quedar el margen de la pestaña */
 body.skin-haiku .window.maximized { margin-top: 0; }
+
+/* ============================================================
+   SKINS MÓVILES
+   Ocho sistemas de bolsillo que solo se ofrecen en pantallas
+   pequeñas. En escritorio se pueden previsualizar con ?skin= y
+   se muestran centrados como una maqueta del dispositivo.
+   ============================================================ */
+body.skin-utouch,
+body.skin-flipper,
+body.skin-gameboy,
+body.skin-psp,
+body.skin-blackberry,
+body.skin-webos,
+body.skin-wp7,
+body.skin-nds {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Maqueta centrada cuando se abre una skin móvil en escritorio */
+@media (min-width: 761px) {
+  body.skin-utouch,
+  body.skin-flipper,
+  body.skin-gameboy,
+  body.skin-psp,
+  body.skin-blackberry,
+  body.skin-webos,
+  body.skin-wp7,
+  body.skin-nds { background-color: #0b0b0d; background-image: none; }
+
+  body.skin-utouch .deskbar, body.skin-utouch .desktop, body.skin-utouch .statusbar,
+  body.skin-flipper .deskbar, body.skin-flipper .desktop, body.skin-flipper .statusbar,
+  body.skin-gameboy .deskbar, body.skin-gameboy .desktop, body.skin-gameboy .statusbar,
+  body.skin-blackberry .deskbar, body.skin-blackberry .desktop, body.skin-blackberry .statusbar,
+  body.skin-webos .deskbar, body.skin-webos .desktop, body.skin-webos .statusbar,
+  body.skin-wp7 .deskbar, body.skin-wp7 .desktop, body.skin-wp7 .statusbar,
+  body.skin-nds .deskbar, body.skin-nds .desktop, body.skin-nds .statusbar {
+    width: min(430px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.skin-psp .deskbar, body.skin-psp .desktop, body.skin-psp .statusbar {
+    width: min(860px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.skin-utouch .desktop,
+  body.skin-flipper .desktop,
+  body.skin-gameboy .desktop,
+  body.skin-psp .desktop,
+  body.skin-blackberry .desktop,
+  body.skin-webos .desktop,
+  body.skin-wp7 .desktop,
+  body.skin-nds .desktop {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  body.skin-psp .desktop { max-height: 520px; }
+  body.skin-nds .desktop { height: min(760px, 100%); }
+}
+
+/* ---- Ajustes comunes en móvil ---- */
+@media (max-width: 760px) {
+  body.skin-utouch .deskbar-nav,
+  body.skin-flipper .deskbar-nav,
+  body.skin-gameboy .deskbar-nav,
+  body.skin-psp .deskbar-nav,
+  body.skin-blackberry .deskbar-nav,
+  body.skin-webos .deskbar-nav,
+  body.skin-wp7 .deskbar-nav,
+  body.skin-nds .deskbar-nav { display: none; }
+
+  body.skin-utouch .desktop,
+  body.skin-flipper .desktop,
+  body.skin-gameboy .desktop,
+  body.skin-psp .desktop,
+  body.skin-blackberry .desktop,
+  body.skin-webos .desktop,
+  body.skin-wp7 .desktop,
+  body.skin-nds .desktop {
+    display: block;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  body.skin-utouch .desktop > .window,
+  body.skin-flipper .desktop > .window,
+  body.skin-gameboy .desktop > .window,
+  body.skin-psp .desktop > .window,
+  body.skin-blackberry .desktop > .window,
+  body.skin-webos .desktop > .window,
+  body.skin-wp7 .desktop > .window,
+  body.skin-nds .desktop > .window {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    margin: 0 0 14px;
+  }
+  body.skin-utouch .win-btn,
+  body.skin-flipper .win-btn,
+  body.skin-gameboy .win-btn,
+  body.skin-psp .win-btn,
+  body.skin-blackberry .win-btn,
+  body.skin-webos .win-btn,
+  body.skin-wp7 .win-btn,
+  body.skin-nds .win-btn { touch-action: manipulation; }
+}
+
+/* ============================================================
+   Ubuntu Touch (Unity 8)
+   ============================================================ */
+body.skin-utouch {
+  --desk: #2c001e;
+  background: radial-gradient(120% 90% at 25% 8%, #7a2a68 0%, #4a1440 42%, #22001a 100%);
+  color: #fff;
+  font-family: "Ubuntu", "DejaVu Sans", system-ui, sans-serif;
+}
+body.skin-utouch .deskbar {
+  background: rgba(20, 0, 14, .78);
+  color: #fff;
+  border: 0;
+  height: 32px;
+  padding: 0 12px;
+  backdrop-filter: blur(8px);
+  justify-content: space-between;
+}
+body.skin-utouch .menu-btn {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 0 4px;
+  font: 600 13px "Ubuntu", "DejaVu Sans", sans-serif;
+}
+body.skin-utouch .menu-btn:hover,
+body.skin-utouch .menu-btn:focus-visible { color: #E95420; outline: 0; }
+body.skin-utouch .clock {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  padding: 0 2px;
+  font: 600 13px "Ubuntu", "DejaVu Sans", sans-serif;
+}
+body.skin-utouch .tray {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 0 10px;
+}
+body.skin-utouch .tray-btn { display: block; flex: none; }
+body.skin-utouch .tray-vol {
+  width: 13px;
+  height: 13px;
+  background: #fff;
+  clip-path: polygon(0 62%, 30% 62%, 62% 100%, 62% 0, 30% 38%, 0 38%);
+}
+body.skin-utouch .tray-net {
+  width: 18px;
+  height: 9px;
+  border: 1px solid #fff;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #fff 0 72%, transparent 72%);
+}
+body.skin-utouch .desktop {
+  padding: 10px 10px 10px 64px;
+}
+body.skin-utouch .icons {
+  position: fixed;
+  left: 0;
+  top: 32px;
+  bottom: 34px;
+  width: 56px;
+  height: auto;
+  margin: 0;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: rgba(20, 0, 14, .55);
+  backdrop-filter: blur(10px);
+  z-index: 20;
+}
+body.skin-utouch .icons li { flex: none; width: 100%; }
+body.skin-utouch .icons a {
+  width: 100%;
+  gap: 2px;
+  color: #fff;
+  font-size: 8px;
+  text-shadow: none;
+}
+body.skin-utouch .icons a span {
+  display: block;
+  padding: 0;
+  max-width: 50px;
+  font-size: 8px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.skin-utouch .icons a:hover span,
+body.skin-utouch .icons a:focus-visible span { background: transparent; color: #E95420; outline: 0; }
+body.skin-utouch .icon {
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+  background: #E95420;
+  border-radius: 12px;
+  filter: none;
+}
+body.skin-utouch .window {
+  background: #fff;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+  color: #333;
+  overflow: hidden;
+}
+body.skin-utouch .window.active { box-shadow: 0 14px 34px rgba(0, 0, 0, .6), inset 0 -2px 0 #E95420; }
+body.skin-utouch .tab {
+  background: #f5f5f5;
+  border-bottom: 1px solid #e2e2e2;
+  height: 44px;
+  padding: 0 4px;
+  gap: 0;
+}
+body.skin-utouch .tab::before { display: none; }
+body.skin-utouch .tab-title {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0 8px;
+  background: transparent;
+  border: 0;
+  color: #333;
+  font: 500 15px "Ubuntu", "DejaVu Sans", sans-serif;
+}
+body.skin-utouch .window:not(.active) .tab-title {
+  background: transparent;
+  border: 0;
+  color: #888;
+}
+body.skin-utouch .win-btn {
+  order: 2;
+  width: 38px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #666;
+  font: 400 20px/1 "Ubuntu", "DejaVu Sans", sans-serif;
+}
+body.skin-utouch .win-btn.close { order: 4; }
+body.skin-utouch .win-btn.min { order: 2; }
+body.skin-utouch .win-btn.zoom { order: 3; }
+body.skin-utouch .win-btn::before,
+body.skin-utouch .win-btn.close::before,
+body.skin-utouch .win-btn.min::before,
+body.skin-utouch .win-btn.zoom::before {
+  content: "";
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body.skin-utouch .win-btn.close::before { content: "\00d7"; }
+body.skin-utouch .win-btn.min::before { content: "\2013"; }
+body.skin-utouch .win-btn.zoom::before { content: "\25a2"; font-size: 15px; }
+body.skin-utouch .window:not(.active) .win-btn { background: transparent; border: 0; color: #aaa; }
+body.skin-utouch .win-btn:hover { background: #eee; box-shadow: none; }
+body.skin-utouch .win-body { background: #fff; color: #333; padding: 18px; }
+body.skin-utouch .win-body p,
+body.skin-utouch .win-body li,
+body.skin-utouch .win-body td,
+body.skin-utouch .win-body th,
+body.skin-utouch .win-body h2,
+body.skin-utouch .win-body h3 { color: #333; }
+body.skin-utouch .win-body a { color: #E95420; }
+body.skin-utouch .win-body .lead { color: #444; }
+body.skin-utouch .card {
+  background: #f7f7f7;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+}
+body.skin-utouch .card:hover { background: #fff1ec; }
+body.skin-utouch .card p { color: #666; }
+body.skin-utouch .box,
+body.skin-utouch .cta,
+body.skin-utouch .steps li { background: #f7f7f7; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: none; }
+body.skin-utouch .btn {
+  background: #E95420;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  font-weight: 600;
+}
+body.skin-utouch .btn:hover,
+body.skin-utouch .btn:focus-visible { background: #c7431a; color: #fff; outline: 2px solid #E95420; outline-offset: 2px; }
+body.skin-utouch .field input,
+body.skin-utouch .field textarea {
+  background: #f7f7f7;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  color: #333;
+}
+body.skin-utouch .field input:focus,
+body.skin-utouch .field textarea:focus { border-color: #E95420; outline: 0; }
+body.skin-utouch .statusbar {
+  background: rgba(20, 0, 14, .85);
+  color: #fff;
+  border: 0;
+  height: 34px;
+  padding: 4px 10px;
+  align-items: center;
+  font-size: 10px;
+}
+body.skin-utouch .statusbar a { color: #fff; }
+body.skin-utouch .taskbar button,
+body.skin-utouch .reopen {
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  font-size: 10px;
+  padding: 2px 8px;
+}
+
+/* ============================================================
+   Flipper Zero
+   ============================================================ */
+body.skin-flipper {
+  --desk: #000;
+  background: #000;
+  color: #FF8200;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+}
+body.skin-flipper .deskbar {
+  background: #000;
+  color: #FF8200;
+  border-bottom: 1px solid #FF8200;
+  height: 26px;
+  padding: 0 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+body.skin-flipper .menu-btn {
+  background: #000;
+  color: #FF8200;
+  border: 0;
+  padding: 0 2px;
+  font: 700 11px "DejaVu Sans Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+body.skin-flipper .menu-btn:hover,
+body.skin-flipper .menu-btn:focus-visible { color: #000; background: #FF8200; outline: 0; }
+body.skin-flipper .clock {
+  background: #000;
+  color: #FF8200;
+  border-left: 1px solid #FF8200;
+  font: 700 11px "DejaVu Sans Mono", monospace;
+  letter-spacing: .08em;
+}
+body.skin-flipper .desktop {
+  width: auto;
+  margin: 6px;
+  padding: 10px;
+  background: #FF8200;
+  color: #000;
+  border: 6px solid #191919;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px #000, 0 0 0 1px #333;
+}
+body.skin-flipper .icons {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 0 10px;
+  padding: 0;
+  background: transparent;
+}
+body.skin-flipper .icons li { flex: none; width: 100%; }
+body.skin-flipper .icons a {
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 4px;
+  color: #000;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  text-shadow: none;
+  border-bottom: 1px dashed rgba(0, 0, 0, .45);
+}
+body.skin-flipper .icons a::before { content: "\25b8"; font-size: 11px; }
+body.skin-flipper .icons a span { padding: 0; }
+body.skin-flipper .icons a:hover span,
+body.skin-flipper .icons a:focus-visible span { background: #000; color: #FF8200; outline: 0; }
+body.skin-flipper .icon { display: none; }
+body.skin-flipper .window {
+  background: #FF8200;
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .25);
+  color: #000;
+}
+body.skin-flipper .window.active { box-shadow: 0 0 0 2px #000; }
+body.skin-flipper .tab {
+  background: #FF8200;
+  border-bottom: 2px solid #000;
+  height: 27px;
+  padding: 0 4px;
+}
+body.skin-flipper .tab::before { display: none; }
+body.skin-flipper .tab-title {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  color: #000;
+  font: 700 12px "DejaVu Sans Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+body.skin-flipper .window:not(.active) .tab-title { background: transparent; border: 0; color: #000; opacity: .6; }
+body.skin-flipper .win-btn {
+  order: 2;
+  width: 26px;
+  height: 27px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #000;
+  font: 700 13px/1 "DejaVu Sans Mono", monospace;
+}
+body.skin-flipper .win-btn.close { order: 4; }
+body.skin-flipper .win-btn.min { order: 2; }
+body.skin-flipper .win-btn.zoom { order: 3; }
+body.skin-flipper .win-btn::before,
+body.skin-flipper .win-btn.close::before,
+body.skin-flipper .win-btn.min::before,
+body.skin-flipper .win-btn.zoom::before {
+  content: "";
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body.skin-flipper .win-btn.close::before { content: "X"; }
+body.skin-flipper .win-btn.min::before { content: "-"; }
+body.skin-flipper .win-btn.zoom::before { content: "[]"; font-size: 10px; }
+body.skin-flipper .window:not(.active) .win-btn { background: transparent; border: 0; color: #000; opacity: .6; }
+body.skin-flipper .win-btn:hover { background: #000; color: #FF8200; box-shadow: none; }
+body.skin-flipper .win-body {
+  background: #FF8200;
+  color: #000;
+  padding: 12px;
+  font-size: 13px;
+}
+body.skin-flipper .win-body p,
+body.skin-flipper .win-body li,
+body.skin-flipper .win-body td,
+body.skin-flipper .win-body th,
+body.skin-flipper .win-body h2,
+body.skin-flipper .win-body h3 { color: #000; }
+body.skin-flipper .win-body h2 {
+  font: 700 13px "DejaVu Sans Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  border-bottom: 1px dashed #000;
+  padding-bottom: 3px;
+}
+body.skin-flipper .win-body a { color: #000; text-decoration: underline; }
+body.skin-flipper .win-body .lead { color: #000; }
+body.skin-flipper .card,
+body.skin-flipper .box,
+body.skin-flipper .cta,
+body.skin-flipper .steps li {
+  background: transparent;
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: none;
+  color: #000;
+}
+body.skin-flipper .card:hover { background: rgba(0, 0, 0, .08); }
+body.skin-flipper .card p { color: #000; }
+body.skin-flipper .btn {
+  background: #000;
+  color: #FF8200;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font: 700 12px "DejaVu Sans Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+body.skin-flipper .btn:hover,
+body.skin-flipper .btn:focus-visible { background: #191919; color: #FF8200; outline: 1px solid #000; }
+body.skin-flipper .field label { color: #000; text-transform: uppercase; letter-spacing: .05em; }
+body.skin-flipper .field input,
+body.skin-flipper .field textarea {
+  background: transparent;
+  border: 1px solid #000;
+  border-radius: 0;
+  color: #000;
+}
+body.skin-flipper .field input::placeholder,
+body.skin-flipper .field textarea::placeholder { color: rgba(0, 0, 0, .55); }
+body.skin-flipper .statusbar {
+  position: relative;
+  background: #000;
+  color: #FF8200;
+  border-top: 1px solid #FF8200;
+  height: 58px;
+  padding: 4px 64px;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+}
+body.skin-flipper .statusbar::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  width: 34px;
+  height: 34px;
+  background:
+    linear-gradient(#FF8200, #FF8200) center / 34px 12px no-repeat,
+    linear-gradient(#FF8200, #FF8200) center / 12px 34px no-repeat;
+  opacity: .9;
+}
+body.skin-flipper .statusbar::after {
+  content: "OK";
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #FF8200;
+  border-radius: 50%;
+  font: 700 9px "DejaVu Sans Mono", monospace;
+}
+body.skin-flipper .statusbar > span,
+body.skin-flipper .statusbar > a { display: none; }
+body.skin-flipper .taskbar { justify-content: center; flex: 0 1 auto; }
+body.skin-flipper .taskbar button,
+body.skin-flipper .reopen {
+  background: #000;
+  color: #FF8200;
+  border: 1px solid #FF8200;
+  border-radius: 0;
+  font: 700 9px "DejaVu Sans Mono", monospace;
+  text-transform: uppercase;
+  padding: 2px 6px;
+}
+
+/* ============================================================
+   Nintendo Game Boy (DMG-01)
+   ============================================================ */
+body.skin-gameboy {
+  --desk: #C4C1A7;
+  background: #C4C1A7;
+  color: #0F380F;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+}
+body.skin-gameboy .deskbar {
+  position: relative;
+  background: #4A4A4A;
+  color: #C4C1A7;
+  border-bottom: 2px solid #2E2E2E;
+  height: 34px;
+  padding: 0 10px;
+}
+body.skin-gameboy .menu-btn {
+  background: transparent;
+  color: #C4C1A7;
+  border: 0;
+  padding: 0 2px;
+  font: italic 700 13px "DejaVu Sans", sans-serif;
+  letter-spacing: .05em;
+}
+body.skin-gameboy .menu-btn:hover,
+body.skin-gameboy .menu-btn:focus-visible { color: #fff; outline: 0; }
+body.skin-gameboy .clock {
+  background: transparent;
+  border: 0;
+  color: #C4C1A7;
+  font: 700 10px "DejaVu Sans Mono", monospace;
+}
+body.skin-gameboy .clock::before { content: "\25cf "; color: #D33; }
+body.skin-gameboy .deskbar::after {
+  content: "DOT MATRIX WITH STEREO SOUND";
+  position: absolute;
+  right: 10px;
+  bottom: 2px;
+  color: #8B8B7A;
+  font: 700 6px "DejaVu Sans Mono", monospace;
+  letter-spacing: .06em;
+}
+body.skin-gameboy .desktop {
+  width: auto;
+  margin: 8px;
+  padding: 12px;
+  background: #9BBC0F;
+  border: 10px solid #4A4A4A;
+  border-radius: 6px 6px 28px 6px;
+  box-shadow: inset 0 0 0 3px #6A6A5F, inset 0 0 26px rgba(15, 56, 15, .35);
+}
+body.skin-gameboy .icons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  background: transparent;
+}
+body.skin-gameboy .icons li { flex: none; }
+body.skin-gameboy .icons a {
+  flex-direction: row;
+  width: auto;
+  gap: 4px;
+  padding: 3px 7px;
+  background: #8BAC0F;
+  border: 1px solid #0F380F;
+  color: #0F380F;
+  font-size: 9px;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+body.skin-gameboy .icons a span { padding: 0; }
+body.skin-gameboy .icons a:hover span,
+body.skin-gameboy .icons a:focus-visible span { background: #0F380F; color: #9BBC0F; outline: 0; }
+body.skin-gameboy .icon { display: none; }
+body.skin-gameboy .window {
+  background: #9BBC0F;
+  border: 2px solid #0F380F;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(15, 56, 15, .35);
+  color: #0F380F;
+}
+body.skin-gameboy .window.active { box-shadow: 4px 4px 0 rgba(15, 56, 15, .55); }
+body.skin-gameboy .tab {
+  background: #306230;
+  border-bottom: 2px solid #0F380F;
+  height: 25px;
+  padding: 0 4px;
+}
+body.skin-gameboy .tab::before { display: none; }
+body.skin-gameboy .tab-title {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  color: #9BBC0F;
+  font: 700 12px "DejaVu Sans Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+body.skin-gameboy .window:not(.active) .tab-title { background: transparent; border: 0; color: #8BAC0F; }
+body.skin-gameboy .win-btn {
+  order: 2;
+  width: 26px;
+  height: 25px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #9BBC0F;
+  font: 700 11px/1 "DejaVu Sans Mono", monospace;
+}
+body.skin-gameboy .win-btn.close { order: 4; }
+body.skin-gameboy .win-btn.min { order: 2; }
+body.skin-gameboy .win-btn.zoom { order: 3; }
+body.skin-gameboy .win-btn::before,
+body.skin-gameboy .win-btn.close::before,
+body.skin-gameboy .win-btn.min::before,
+body.skin-gameboy .win-btn.zoom::before {
+  content: "";
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body.skin-gameboy .win-btn.close::before { content: "[x]"; }
+body.skin-gameboy .win-btn.min::before { content: "[-]"; }
+body.skin-gameboy .win-btn.zoom::before { content: "[+]"; }
+body.skin-gameboy .window:not(.active) .win-btn { background: transparent; border: 0; color: #8BAC0F; }
+body.skin-gameboy .win-btn:hover { background: #0F380F; color: #9BBC0F; box-shadow: none; }
+body.skin-gameboy .win-body {
+  background: #9BBC0F;
+  color: #0F380F;
+  padding: 12px;
+  font-size: 13px;
+}
+body.skin-gameboy .win-body p,
+body.skin-gameboy .win-body li,
+body.skin-gameboy .win-body td,
+body.skin-gameboy .win-body th,
+body.skin-gameboy .win-body h2,
+body.skin-gameboy .win-body h3 { color: #0F380F; }
+body.skin-gameboy .win-body h2 {
+  font: 700 14px "DejaVu Sans Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 2px solid #306230;
+  padding-bottom: 3px;
+}
+body.skin-gameboy .win-body a { color: #0F380F; }
+body.skin-gameboy .card,
+body.skin-gameboy .box,
+body.skin-gameboy .cta,
+body.skin-gameboy .steps li {
+  background: #8BAC0F;
+  border: 2px solid #306230;
+  border-radius: 0;
+  box-shadow: none;
+  color: #0F380F;
+}
+body.skin-gameboy .card:hover { background: #A6C520; }
+body.skin-gameboy .card p { color: #0F380F; }
+body.skin-gameboy .btn {
+  background: #306230;
+  color: #9BBC0F;
+  border: 2px solid #0F380F;
+  border-radius: 0;
+  box-shadow: none;
+  font: 700 12px "DejaVu Sans Mono", monospace;
+  text-transform: uppercase;
+}
+body.skin-gameboy .btn:hover,
+body.skin-gameboy .btn:focus-visible { background: #0F380F; color: #9BBC0F; outline: 2px solid #306230; }
+body.skin-gameboy .field label { color: #0F380F; text-transform: uppercase; letter-spacing: .04em; }
+body.skin-gameboy .field input,
+body.skin-gameboy .field textarea {
+  background: #A6C520;
+  border: 2px solid #306230;
+  border-radius: 0;
+  color: #0F380F;
+}
+body.skin-gameboy .statusbar {
+  position: relative;
+  background: linear-gradient(#CFCBB8, #B9B5A2);
+  color: #0F380F;
+  border-top: 2px solid #8B8B7A;
+  height: 78px;
+  padding: 4px 108px 16px;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+}
+body.skin-gameboy .statusbar::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background:
+    linear-gradient(#4A4A4A, #4A4A4A) center / 46px 16px no-repeat,
+    linear-gradient(#4A4A4A, #4A4A4A) center / 16px 46px no-repeat;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+}
+body.skin-gameboy .statusbar::after {
+  content: "";
+  position: absolute;
+  right: 30px;
+  top: 24px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #B02A4A;
+  box-shadow: 32px -11px 0 #B02A4A, inset 0 2px 0 rgba(255, 255, 255, .25);
+}
+body.skin-gameboy .statusbar > span,
+body.skin-gameboy .statusbar > a { display: none; }
+body.skin-gameboy .taskbar { justify-content: center; flex: 0 1 auto; }
+body.skin-gameboy .taskbar button,
+body.skin-gameboy .reopen {
+  background: #CFCBB8;
+  color: #0F380F;
+  border: 2px solid #4A4A4A;
+  border-radius: 0;
+  font: 700 9px "DejaVu Sans Mono", monospace;
+  text-transform: uppercase;
+  padding: 2px 6px;
+}
+
+/* ============================================================
+   Sony PSP (XrossMediaBar)
+   ============================================================ */
+body.skin-psp {
+  --desk: #000;
+  background: #000;
+  color: #fff;
+  font-family: "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+}
+body.skin-psp .deskbar {
+  background: linear-gradient(#161616, #000);
+  color: #fff;
+  border-bottom: 1px solid #2a6fb0;
+  height: 28px;
+  padding: 0 12px;
+}
+body.skin-psp .menu-btn {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 0 2px;
+  font: 700 12px "DejaVu Sans", sans-serif;
+  letter-spacing: .22em;
+}
+body.skin-psp .menu-btn:hover,
+body.skin-psp .menu-btn:focus-visible { color: #7ec8ff; outline: 0; }
+body.skin-psp .clock {
+  background: transparent;
+  border: 0;
+  color: #dfeaff;
+  font: 400 11px "DejaVu Sans", sans-serif;
+}
+body.skin-psp .desktop {
+  padding: 10px 12px 12px;
+  background:
+    radial-gradient(110% 70% at 8% 100%, rgba(0, 130, 255, .55) 0%, transparent 60%),
+    radial-gradient(110% 80% at 92% 0%, rgba(150, 0, 210, .42) 0%, transparent 62%),
+    repeating-radial-gradient(ellipse at 50% 125%, rgba(90, 190, 255, .10) 0 2px, transparent 2px 28px),
+    linear-gradient(180deg, #000 0%, #001225 55%, #000 100%);
+}
+body.skin-psp .icons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+  background: transparent;
+}
+body.skin-psp .icons li { flex: none; }
+body.skin-psp .icons a {
+  width: 52px;
+  gap: 3px;
+  color: #cfe6ff;
+  font-size: 8px;
+  text-shadow: 0 1px 2px #000;
+}
+body.skin-psp .icons a span { padding: 0; }
+body.skin-psp .icons a:hover span,
+body.skin-psp .icons a:focus-visible span { background: #fff; color: #003a6c; outline: 0; }
+body.skin-psp .icon { width: 30px; height: 30px; filter: brightness(2) saturate(.4); }
+body.skin-psp .window {
+  background: rgba(0, 10, 25, .74);
+  border: 1px solid rgba(120, 190, 255, .55);
+  border-radius: 3px;
+  box-shadow: 0 0 26px rgba(0, 130, 255, .28);
+  color: #eaf4ff;
+}
+body.skin-psp .window.active {
+  border-color: rgba(170, 220, 255, .9);
+  box-shadow: 0 0 32px rgba(0, 160, 255, .45);
+}
+body.skin-psp .tab {
+  background: linear-gradient(90deg, rgba(0, 85, 170, .85), rgba(0, 20, 40, .25));
+  border-bottom: 1px solid rgba(120, 190, 255, .45);
+  height: 30px;
+  padding: 0 6px;
+}
+body.skin-psp .tab::before { display: none; }
+body.skin-psp .tab-title {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0 6px;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font: 600 14px "DejaVu Sans", sans-serif;
+}
+body.skin-psp .window:not(.active) .tab-title { background: transparent; border: 0; color: #93b7d8; }
+body.skin-psp .win-btn {
+  order: 2;
+  width: 32px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #bfe0ff;
+  font: 400 17px/1 "DejaVu Sans", sans-serif;
+}
+body.skin-psp .win-btn.close { order: 4; }
+body.skin-psp .win-btn.min { order: 2; }
+body.skin-psp .win-btn.zoom { order: 3; }
+body.skin-psp .win-btn::before,
+body.skin-psp .win-btn.close::before,
+body.skin-psp .win-btn.min::before,
+body.skin-psp .win-btn.zoom::before {
+  content: "";
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body.skin-psp .win-btn.close::before { content: "\00d7"; }
+body.skin-psp .win-btn.min::before { content: "\2013"; }
+body.skin-psp .win-btn.zoom::before { content: "\25a1"; font-size: 14px; }
+body.skin-psp .window:not(.active) .win-btn { background: transparent; border: 0; color: #6f93b3; }
+body.skin-psp .win-btn:hover { background: rgba(255, 255, 255, .18); color: #fff; box-shadow: none; }
+body.skin-psp .win-body {
+  background: rgba(0, 8, 20, .58);
+  color: #eaf4ff;
+  padding: 14px;
+}
+body.skin-psp .win-body p,
+body.skin-psp .win-body li,
+body.skin-psp .win-body td,
+body.skin-psp .win-body th,
+body.skin-psp .win-body h2,
+body.skin-psp .win-body h3 { color: #eaf4ff; }
+body.skin-psp .win-body h2 {
+  font-weight: 600;
+  color: #fff;
+  border-bottom: 1px solid rgba(120, 190, 255, .35);
+  padding-bottom: 4px;
+}
+body.skin-psp .win-body a { color: #7ec8ff; }
+body.skin-psp .card,
+body.skin-psp .box,
+body.skin-psp .cta,
+body.skin-psp .steps li {
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(120, 190, 255, .3);
+  border-radius: 2px;
+  box-shadow: none;
+  color: #eaf4ff;
+}
+body.skin-psp .card:hover { background: rgba(120, 190, 255, .18); }
+body.skin-psp .card p { color: #cfe0f2; }
+body.skin-psp .btn {
+  background: rgba(120, 190, 255, .18);
+  color: #fff;
+  border: 1px solid rgba(150, 210, 255, .7);
+  border-radius: 2px;
+  box-shadow: none;
+}
+body.skin-psp .btn:hover,
+body.skin-psp .btn:focus-visible { background: #fff; color: #00243f; outline: 2px solid #7ec8ff; }
+body.skin-psp .field label { color: #cfe0f2; }
+body.skin-psp .field input,
+body.skin-psp .field textarea {
+  background: rgba(0, 0, 0, .45);
+  border: 1px solid rgba(120, 190, 255, .45);
+  border-radius: 2px;
+  color: #fff;
+}
+body.skin-psp .statusbar {
+  position: relative;
+  background: linear-gradient(#111, #000);
+  color: #dfeaff;
+  border-top: 1px solid #1d4d7a;
+  height: 64px;
+  padding: 4px 104px;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+}
+body.skin-psp .statusbar::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 15px;
+  width: 34px;
+  height: 34px;
+  background:
+    linear-gradient(#cfd8e3, #cfd8e3) center / 34px 12px no-repeat,
+    linear-gradient(#cfd8e3, #cfd8e3) center / 12px 34px no-repeat;
+  border-radius: 50%;
+  opacity: .85;
+}
+body.skin-psp .statusbar::after {
+  content: "\25b3  \25cb  \2715  \25a1";
+  position: absolute;
+  right: 16px;
+  top: 22px;
+  color: #e8f2ff;
+  font: 700 11px "DejaVu Sans", sans-serif;
+  letter-spacing: .18em;
+  text-shadow: 0 0 6px rgba(120, 200, 255, .8);
+}
+body.skin-psp .statusbar > span,
+body.skin-psp .statusbar > a { display: none; }
+body.skin-psp .taskbar { justify-content: center; flex: 0 1 auto; }
+body.skin-psp .taskbar button,
+body.skin-psp .reopen {
+  background: rgba(255, 255, 255, .1);
+  color: #eaf4ff;
+  border: 1px solid rgba(150, 210, 255, .5);
+  border-radius: 2px;
+  font: 600 9px "DejaVu Sans", sans-serif;
+  padding: 2px 7px;
+}
+
+/* ============================================================
+   BlackBerry OS 7 (Bold 9900)
+   ============================================================ */
+body.skin-blackberry {
+  --desk: #0a0a0c;
+  background: linear-gradient(180deg, #151518 0%, #050506 60%, #0a0a0c 100%);
+  color: #ececec;
+  font-family: "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+}
+body.skin-blackberry .deskbar {
+  background: linear-gradient(#2b2b30, #0b0b0d);
+  color: #fff;
+  border-bottom: 1px solid #000;
+  height: 30px;
+  padding: 0 10px;
+}
+body.skin-blackberry .menu-btn {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 0 2px;
+  font: italic 700 14px "DejaVu Sans", sans-serif;
+  letter-spacing: .02em;
+}
+body.skin-blackberry .menu-btn:hover,
+body.skin-blackberry .menu-btn:focus-visible { color: #7fb6e8; outline: 0; }
+body.skin-blackberry .clock {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font: 600 12px "DejaVu Sans", sans-serif;
+}
+body.skin-blackberry .desktop { padding: 10px; }
+body.skin-blackberry .icons {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  background: transparent;
+}
+body.skin-blackberry .icons li { width: auto; }
+body.skin-blackberry .icons a {
+  width: 100%;
+  gap: 4px;
+  color: #fff;
+  font-size: 10px;
+  text-shadow: 0 1px 1px #000;
+}
+body.skin-blackberry .icons a span { padding: 0; }
+body.skin-blackberry .icons a:hover span,
+body.skin-blackberry .icons a:focus-visible span { background: #2f6fb2; outline: 0; }
+body.skin-blackberry .icon {
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  background: linear-gradient(#3a3a40, #202024);
+  border: 1px solid #5a5a62;
+  border-radius: 7px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .12);
+  filter: none;
+}
+body.skin-blackberry .window {
+  background: #161618;
+  border: 1px solid #6f6f78;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .65);
+  color: #eee;
+}
+body.skin-blackberry .window.active { border-color: #9fb6cf; box-shadow: 0 0 0 1px #2f6fb2, 0 8px 22px rgba(0, 0, 0, .7); }
+body.skin-blackberry .tab {
+  background: linear-gradient(#3b3b42, #222227);
+  border-bottom: 1px solid #000;
+  height: 30px;
+  padding: 0 5px;
+}
+body.skin-blackberry .tab::before { display: none; }
+body.skin-blackberry .tab-title {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0 5px;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font: 600 13px "DejaVu Sans", sans-serif;
+}
+body.skin-blackberry .window:not(.active) .tab-title { background: transparent; border: 0; color: #9a9aa2; }
+body.skin-blackberry .win-btn {
+  order: 2;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #cfcfd6;
+  font: 400 16px/1 "DejaVu Sans", sans-serif;
+}
+body.skin-blackberry .win-btn.close { order: 4; }
+body.skin-blackberry .win-btn.min { order: 2; }
+body.skin-blackberry .win-btn.zoom { order: 3; }
+body.skin-blackberry .win-btn::before,
+body.skin-blackberry .win-btn.close::before,
+body.skin-blackberry .win-btn.min::before,
+body.skin-blackberry .win-btn.zoom::before {
+  content: "";
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body.skin-blackberry .win-btn.close::before { content: "\00d7"; }
+body.skin-blackberry .win-btn.min::before { content: "\2013"; }
+body.skin-blackberry .win-btn.zoom::before { content: "\25a2"; font-size: 13px; }
+body.skin-blackberry .window:not(.active) .win-btn { background: transparent; border: 0; color: #8a8a92; }
+body.skin-blackberry .win-btn:hover { background: #2f6fb2; color: #fff; box-shadow: none; }
+body.skin-blackberry .win-body {
+  background: #121214;
+  color: #ddd;
+  padding: 14px;
+}
+body.skin-blackberry .win-body p,
+body.skin-blackberry .win-body li,
+body.skin-blackberry .win-body td,
+body.skin-blackberry .win-body th,
+body.skin-blackberry .win-body h2,
+body.skin-blackberry .win-body h3 { color: #ddd; }
+body.skin-blackberry .win-body h2 {
+  color: #fff;
+  border-bottom: 1px solid #333;
+  padding-bottom: 4px;
+}
+body.skin-blackberry .win-body a { color: #7fb6e8; }
+body.skin-blackberry .card,
+body.skin-blackberry .box,
+body.skin-blackberry .cta,
+body.skin-blackberry .steps li {
+  background: #1d1d21;
+  border: 1px solid #3a3a42;
+  border-radius: 4px;
+  box-shadow: none;
+  color: #ddd;
+}
+body.skin-blackberry .card:hover { background: #26262c; border-color: #2f6fb2; }
+body.skin-blackberry .card p { color: #aaa; }
+body.skin-blackberry .btn {
+  background: linear-gradient(#3d3d44, #24242a);
+  color: #fff;
+  border: 1px solid #5a5a62;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+body.skin-blackberry .btn:hover,
+body.skin-blackberry .btn:focus-visible { background: #2f6fb2; outline: 2px solid #7fb6e8; }
+body.skin-blackberry .field label { color: #c9c9cf; }
+body.skin-blackberry .field input,
+body.skin-blackberry .field textarea {
+  background: #0c0c0e;
+  border: 1px solid #4a4a52;
+  border-radius: 3px;
+  color: #fff;
+}
+body.skin-blackberry .field input:focus,
+body.skin-blackberry .field textarea:focus { border-color: #2f6fb2; outline: 0; }
+body.skin-blackberry .statusbar {
+  position: relative;
+  background: linear-gradient(#1b1b1f, #000);
+  color: #c9c9cf;
+  border-top: 1px solid #333;
+  height: 56px;
+  padding: 4px 8px 4px 152px;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 9px;
+}
+body.skin-blackberry .statusbar::before {
+  content: "\2706   \2261   \21a9   \23fb";
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  color: #b9b9c0;
+  font: 700 13px "DejaVu Sans", sans-serif;
+  letter-spacing: .42em;
+}
+body.skin-blackberry .statusbar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 15px;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #707078, #101012 70%);
+  border: 1px solid #4a4a52;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .3), 0 0 8px rgba(120, 180, 255, .25);
+}
+body.skin-blackberry .statusbar > span,
+body.skin-blackberry .statusbar > a { display: none; }
+body.skin-blackberry .taskbar { justify-content: flex-end; flex: 0 1 auto; }
+body.skin-blackberry .taskbar button,
+body.skin-blackberry .reopen {
+  background: #24242a;
+  color: #e6e6ea;
+  border: 1px solid #4a4a52;
+  border-radius: 3px;
+  font: 600 9px "DejaVu Sans", sans-serif;
+  padding: 2px 6px;
+}
+
+/* ============================================================
+   Palm webOS 2.1 (Palm Pre)
+   ============================================================ */
+body.skin-webos {
+  --desk: #0b0b10;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #26364f 0%, #0c0d14 55%, #000 100%);
+  color: #fff;
+  font-family: "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+}
+body.skin-webos .deskbar {
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  border: 0;
+  height: 28px;
+  padding: 0 12px;
+  backdrop-filter: blur(6px);
+}
+body.skin-webos .menu-btn {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 0 2px;
+  font: 600 12px "Segoe UI", "DejaVu Sans", sans-serif;
+  letter-spacing: .04em;
+}
+body.skin-webos .menu-btn:hover,
+body.skin-webos .menu-btn:focus-visible { color: #9fd0ff; outline: 0; }
+body.skin-webos .clock {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font: 400 12px "Segoe UI", "DejaVu Sans", sans-serif;
+}
+body.skin-webos .desktop { padding: 12px 10px; }
+body.skin-webos .icons {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  background: transparent;
+}
+body.skin-webos .icons li { width: auto; }
+body.skin-webos .icons a {
+  width: 100%;
+  gap: 4px;
+  color: #fff;
+  font-size: 10px;
+  text-shadow: 0 1px 2px #000;
+}
+body.skin-webos .icons a span { padding: 0; }
+body.skin-webos .icons a:hover span,
+body.skin-webos .icons a:focus-visible span { background: rgba(255, 255, 255, .2); border-radius: 4px; outline: 0; }
+body.skin-webos .icon {
+  width: 42px;
+  height: 42px;
+  padding: 5px;
+  background: linear-gradient(#3a4a62, #16202e);
+  border: 1px solid rgba(160, 200, 255, .35);
+  border-radius: 10px;
+  filter: none;
+}
+body.skin-webos .window {
+  background: #fff;
+  color: #222;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .65);
+  overflow: hidden;
+}
+body.skin-webos .window.active { box-shadow: 0 16px 38px rgba(0, 0, 0, .75), 0 0 0 1px rgba(160, 200, 255, .35); }
+body.skin-webos .tab {
+  background: linear-gradient(#fbfbfb, #e9e9e9);
+  border-bottom: 1px solid #cfcfcf;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 14px 14px 0 0;
+}
+body.skin-webos .tab::before { display: none; }
+body.skin-webos .tab-title {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0 6px;
+  background: transparent;
+  border: 0;
+  color: #111;
+  font: 600 14px "Segoe UI", "DejaVu Sans", sans-serif;
+}
+body.skin-webos .window:not(.active) .tab-title { background: transparent; border: 0; color: #777; }
+body.skin-webos .win-btn {
+  order: 2;
+  width: 34px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #555;
+  font: 400 17px/1 "Segoe UI", "DejaVu Sans", sans-serif;
+}
+body.skin-webos .win-btn.close { order: 4; }
+body.skin-webos .win-btn.min { order: 2; }
+body.skin-webos .win-btn.zoom { order: 3; }
+body.skin-webos .win-btn::before,
+body.skin-webos .win-btn.close::before,
+body.skin-webos .win-btn.min::before,
+body.skin-webos .win-btn.zoom::before {
+  content: "";
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body.skin-webos .win-btn.close::before { content: "\00d7"; }
+body.skin-webos .win-btn.min::before { content: "\2013"; }
+body.skin-webos .win-btn.zoom::before { content: "\25a2"; font-size: 14px; }
+body.skin-webos .window:not(.active) .win-btn { background: transparent; border: 0; color: #aaa; }
+body.skin-webos .win-btn:hover { background: #e6e6e6; color: #000; box-shadow: none; }
+body.skin-webos .win-body {
+  background: #fff;
+  color: #222;
+  padding: 15px;
+}
+body.skin-webos .win-body p,
+body.skin-webos .win-body li,
+body.skin-webos .win-body td,
+body.skin-webos .win-body th,
+body.skin-webos .win-body h2,
+body.skin-webos .win-body h3 { color: #222; }
+body.skin-webos .win-body h2 {
+  color: #111;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+}
+body.skin-webos .win-body a { color: #0a6ebd; }
+body.skin-webos .card,
+body.skin-webos .box,
+body.skin-webos .cta,
+body.skin-webos .steps li {
+  background: #f6f6f6;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: none;
+  color: #222;
+}
+body.skin-webos .card:hover { background: #eef5fc; border-color: #9fc7e8; }
+body.skin-webos .card p { color: #666; }
+body.skin-webos .btn {
+  background: linear-gradient(#5aa9e6, #2b7fc4);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  font-weight: 600;
+}
+body.skin-webos .btn:hover,
+body.skin-webos .btn:focus-visible { background: linear-gradient(#6fbaf2, #2b7fc4); outline: 2px solid #2b7fc4; }
+body.skin-webos .field label { color: #444; }
+body.skin-webos .field input,
+body.skin-webos .field textarea {
+  background: #f7f7f7;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  color: #222;
+}
+body.skin-webos .field input:focus,
+body.skin-webos .field textarea:focus { border-color: #2b7fc4; outline: 0; }
+body.skin-webos .statusbar {
+  position: relative;
+  background: #000;
+  color: #cfcfcf;
+  border: 0;
+  height: 38px;
+  padding: 15px 10px 3px;
+  align-items: flex-end;
+  font-size: 9px;
+}
+body.skin-webos .statusbar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 86px;
+  height: 8px;
+  margin-left: -43px;
+  border-radius: 6px;
+  background: #262626;
+  box-shadow: 0 0 10px rgba(120, 180, 255, .4), inset 0 1px 0 rgba(255, 255, 255, .15);
+}
+body.skin-webos .statusbar a { color: #cfcfcf; }
+body.skin-webos .taskbar button,
+body.skin-webos .reopen {
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  font-size: 9px;
+  padding: 2px 7px;
+}
+
+/* ============================================================
+   Windows Phone 7 (Metro)
+   ============================================================ */
+body.skin-wp7 {
+  --desk: #000;
+  background: #000;
+  color: #fff;
+  font-family: "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+}
+body.skin-wp7 .deskbar {
+  background: #000;
+  color: #fff;
+  border: 0;
+  height: 28px;
+  padding: 0 10px;
+}
+body.skin-wp7 .menu-btn {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 0 2px;
+  font: 300 15px "Segoe UI", "DejaVu Sans", sans-serif;
+  text-transform: lowercase;
+  letter-spacing: .02em;
+}
+body.skin-wp7 .menu-btn:hover,
+body.skin-wp7 .menu-btn:focus-visible { color: #1BA1E2; outline: 0; }
+body.skin-wp7 .clock {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font: 400 11px "Segoe UI", "DejaVu Sans", sans-serif;
+}
+body.skin-wp7 .desktop { padding: 10px; }
+body.skin-wp7 .icons {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: stretch;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  background: transparent;
+}
+body.skin-wp7 .icons li { width: auto; }
+body.skin-wp7 .icons a {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px;
+  background: #1BA1E2;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  text-transform: lowercase;
+  text-shadow: none;
+}
+body.skin-wp7 .icons li:nth-child(2) a { background: #D80073; }
+body.skin-wp7 .icons li:nth-child(3) a { background: #A4C400; }
+body.skin-wp7 .icons li:nth-child(4) a { background: #F0A30A; }
+body.skin-wp7 .icons li:nth-child(5) a { background: #6A00FF; }
+body.skin-wp7 .icons li:nth-child(6) a { background: #00ABA9; }
+body.skin-wp7 .icons a span { padding: 0; }
+body.skin-wp7 .icons a:hover span,
+body.skin-wp7 .icons a:focus-visible span { background: transparent; outline: 0; }
+body.skin-wp7 .icons a:hover,
+body.skin-wp7 .icons a:focus-visible { filter: brightness(1.12); outline: 2px solid #fff; outline-offset: -4px; }
+body.skin-wp7 .icon { width: 34px; height: 34px; filter: brightness(0) invert(1); }
+body.skin-wp7 .window {
+  background: #000;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #fff;
+}
+body.skin-wp7 .window.active { box-shadow: none; }
+body.skin-wp7 .tab {
+  background: #000;
+  border: 0;
+  height: auto;
+  padding: 6px 0 2px;
+  gap: 0;
+}
+body.skin-wp7 .tab::before { display: none; }
+body.skin-wp7 .tab-title {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font: 300 26px/1.15 "Segoe UI", "DejaVu Sans", sans-serif;
+  text-transform: lowercase;
+  letter-spacing: -.5px;
+}
+body.skin-wp7 .window:not(.active) .tab-title { background: transparent; border: 0; color: #888; }
+body.skin-wp7 .win-btn {
+  order: 2;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  font: 300 19px/1 "Segoe UI", "DejaVu Sans", sans-serif;
+}
+body.skin-wp7 .win-btn.close { order: 4; }
+body.skin-wp7 .win-btn.min { order: 2; }
+body.skin-wp7 .win-btn.zoom { order: 3; }
+body.skin-wp7 .win-btn::before,
+body.skin-wp7 .win-btn.close::before,
+body.skin-wp7 .win-btn.min::before,
+body.skin-wp7 .win-btn.zoom::before {
+  content: "";
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body.skin-wp7 .win-btn.close::before { content: "\00d7"; }
+body.skin-wp7 .win-btn.min::before { content: "\2013"; }
+body.skin-wp7 .win-btn.zoom::before { content: "\25a2"; font-size: 15px; }
+body.skin-wp7 .window:not(.active) .win-btn { background: transparent; border: 0; color: #777; }
+body.skin-wp7 .win-btn:hover { background: #1f1f1f; color: #fff; box-shadow: none; }
+body.skin-wp7 .win-body {
+  background: #000;
+  color: #fff;
+  padding: 4px 2px 14px;
+}
+body.skin-wp7 .win-body p,
+body.skin-wp7 .win-body li,
+body.skin-wp7 .win-body td,
+body.skin-wp7 .win-body th { color: #d8d8d8; }
+body.skin-wp7 .win-body h2 {
+  color: #fff;
+  font-weight: 300;
+  text-transform: lowercase;
+  border-bottom: 1px solid #333;
+  padding-bottom: 4px;
+}
+body.skin-wp7 .win-body a { color: #1BA1E2; }
+body.skin-wp7 .win-body .lead { color: #cfcfcf; font-size: 15px; }
+body.skin-wp7 .card {
+  background: #1c1c1c;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #fff;
+}
+body.skin-wp7 .card:hover { background: #262626; }
+body.skin-wp7 .card p { color: #aaa; }
+body.skin-wp7 .box,
+body.skin-wp7 .cta,
+body.skin-wp7 .steps li {
+  background: #1c1c1c;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #ddd;
+}
+body.skin-wp7 .btn {
+  background: #1BA1E2;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-transform: lowercase;
+  font-weight: 400;
+}
+body.skin-wp7 .btn:hover,
+body.skin-wp7 .btn:focus-visible { background: #4db8ea; outline: 2px solid #fff; outline-offset: 2px; }
+body.skin-wp7 .field label { color: #cfcfcf; text-transform: lowercase; }
+body.skin-wp7 .field input,
+body.skin-wp7 .field textarea {
+  background: #1c1c1c;
+  border: 2px solid #444;
+  border-radius: 0;
+  color: #fff;
+}
+body.skin-wp7 .field input:focus,
+body.skin-wp7 .field textarea:focus { border-color: #1BA1E2; outline: 0; }
+body.skin-wp7 .statusbar {
+  position: relative;
+  background: #000;
+  color: #aaa;
+  border-top: 1px solid #222;
+  height: 34px;
+  padding: 4px 8px;
+  align-items: center;
+  font-size: 9px;
+}
+body.skin-wp7 .statusbar::after {
+  content: "\2190    \25a6    \2315";
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  transform: translateX(-50%);
+  color: #fff;
+  font: 400 13px "DejaVu Sans", sans-serif;
+  letter-spacing: .9em;
+}
+body.skin-wp7 .statusbar a { color: #aaa; }
+body.skin-wp7 .taskbar button,
+body.skin-wp7 .reopen {
+  background: #1c1c1c;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  font-size: 9px;
+  padding: 2px 7px;
+}
+
+/* ============================================================
+   Nintendo DS Lite (dos pantallas)
+   ============================================================ */
+body.skin-nds {
+  --desk: #e8e8e8;
+  background: #e8e8e8;
+  color: #333;
+  font-family: "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+}
+body.skin-nds .deskbar {
+  background: linear-gradient(#fafafa, #dcdcdc);
+  color: #333;
+  border-bottom: 1px solid #b9b9b9;
+  height: 30px;
+  padding: 0 10px;
+}
+body.skin-nds .menu-btn {
+  background: transparent;
+  color: #333;
+  border: 0;
+  padding: 0 2px;
+  font: 700 12px "DejaVu Sans", sans-serif;
+  letter-spacing: .05em;
+}
+body.skin-nds .menu-btn:hover,
+body.skin-nds .menu-btn:focus-visible { color: #0b6ea8; outline: 0; }
+body.skin-nds .clock {
+  background: transparent;
+  border: 0;
+  color: #333;
+  font: 700 11px "DejaVu Sans", sans-serif;
+}
+body.skin-nds .desktop {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px;
+  background: #d8d8d8;
+  overflow: hidden;
+}
+body.skin-nds .icons { display: none; }
+body.skin-nds .desktop > .window {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 8px solid #1b1b1b;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+  color: #333;
+}
+body.skin-nds .desktop > .window > .win-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+body.skin-nds .window.active { box-shadow: 0 0 0 1px #1b1b1b, 0 2px 0 rgba(0, 0, 0, .25); }
+body.skin-nds .tab {
+  background: linear-gradient(#f4f4f4, #e2e2e2);
+  border-bottom: 1px solid #b9b9b9;
+  height: 28px;
+  padding: 0 4px;
+  flex: none;
+}
+body.skin-nds .tab::before { display: none; }
+body.skin-nds .tab-title {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  color: #222;
+  font: 700 12px "DejaVu Sans", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+body.skin-nds .window:not(.active) .tab-title { background: transparent; border: 0; color: #666; }
+body.skin-nds .win-btn {
+  order: 2;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #444;
+  font: 700 12px/1 "DejaVu Sans", sans-serif;
+}
+body.skin-nds .win-btn.close { order: 4; }
+body.skin-nds .win-btn.min { order: 2; }
+body.skin-nds .win-btn.zoom { order: 3; }
+body.skin-nds .win-btn::before,
+body.skin-nds .win-btn.close::before,
+body.skin-nds .win-btn.min::before,
+body.skin-nds .win-btn.zoom::before {
+  content: "";
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body.skin-nds .win-btn.close::before { content: "X"; }
+body.skin-nds .win-btn.min::before { content: "-"; }
+body.skin-nds .win-btn.zoom::before { content: "+"; }
+body.skin-nds .window:not(.active) .win-btn { background: transparent; border: 0; color: #999; }
+body.skin-nds .win-btn:hover { background: #ddd; color: #000; box-shadow: none; }
+body.skin-nds .win-body {
+  background: #fff;
+  color: #333;
+  padding: 12px;
+  font-size: 13px;
+}
+body.skin-nds .win-body p,
+body.skin-nds .win-body li,
+body.skin-nds .win-body td,
+body.skin-nds .win-body th,
+body.skin-nds .win-body h2,
+body.skin-nds .win-body h3 { color: #333; }
+body.skin-nds .win-body h2 {
+  font-size: 14px;
+  color: #111;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 3px;
+}
+body.skin-nds .win-body a { color: #0b6ea8; }
+body.skin-nds .card,
+body.skin-nds .box,
+body.skin-nds .cta,
+body.skin-nds .steps li {
+  background: #f6f6f6;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: none;
+  color: #333;
+}
+body.skin-nds .card:hover { background: #eef6fc; border-color: #9cc8e5; }
+body.skin-nds .card p { color: #666; }
+body.skin-nds .btn {
+  background: #f0f0f0;
+  color: #222;
+  border: 1px solid #999;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 #fff;
+}
+body.skin-nds .btn:hover,
+body.skin-nds .btn:focus-visible { background: #0b6ea8; color: #fff; outline: 2px solid #0b6ea8; }
+body.skin-nds .field label { color: #444; }
+body.skin-nds .field input,
+body.skin-nds .field textarea {
+  background: #fff;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  color: #222;
+}
+body.skin-nds .field input:focus,
+body.skin-nds .field textarea:focus { border-color: #0b6ea8; outline: 0; }
+body.skin-nds .statusbar {
+  position: relative;
+  background: linear-gradient(#fafafa, #dcdcdc);
+  color: #333;
+  border-top: 1px solid #b9b9b9;
+  height: 66px;
+  padding: 4px 104px;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+}
+body.skin-nds .statusbar::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 14px;
+  width: 36px;
+  height: 36px;
+  background:
+    linear-gradient(#555, #555) center / 36px 12px no-repeat,
+    linear-gradient(#555, #555) center / 12px 36px no-repeat;
+  border-radius: 50%;
+  box-shadow: 0 1px 0 #fff;
+}
+body.skin-nds .statusbar::after {
+  content: "X  Y\A B  A";
+  white-space: pre;
+  position: absolute;
+  right: 18px;
+  top: 8px;
+  color: #555;
+  font: 700 10px/1.25 "DejaVu Sans", sans-serif;
+  text-align: center;
+}
+body.skin-nds .statusbar > span,
+body.skin-nds .statusbar > a { display: none; }
+body.skin-nds .taskbar { justify-content: center; flex: 0 1 auto; }
+body.skin-nds .taskbar button,
+body.skin-nds .reopen {
+  background: #f4f4f4;
+  color: #333;
+  border: 1px solid #999;
+  border-radius: 3px;
+  font: 600 9px "DejaVu Sans", sans-serif;
+  padding: 2px 6px;
+}
+
+/* ============================================================
+   Arranque de los sistemas móviles
+   ============================================================ */
+.boot-utouch {
+  background: radial-gradient(120% 90% at 30% 10%, #7a2a68 0%, #4a1440 45%, #1c0014 100%);
+  color: #fff;
+  flex-direction: column;
+  font-family: "Ubuntu", "DejaVu Sans", sans-serif;
+}
+.boot-utouch .boot-logo { font: 300 40px "Ubuntu", "DejaVu Sans", sans-serif; letter-spacing: .01em; }
+.boot-utouch .boot-sub { color: #e6c9dc; margin: 6px 0 22px; font-size: 13px; }
+.utouch-logo {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 18px;
+  position: relative;
+  border: 2px solid #E95420;
+  border-radius: 50%;
+}
+.utouch-logo i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #E95420;
+  border-radius: 50%;
+}
+.utouch-logo i:nth-child(1) { left: -7px; top: 31px; }
+.utouch-logo i:nth-child(2) { left: 31px; top: -7px; }
+.utouch-logo i:nth-child(3) { right: -7px; top: 31px; }
+.utouch-logo i:nth-child(4) { left: 31px; bottom: -7px; }
+.utouch-spinner { display: flex; gap: 7px; justify-content: center; margin: 0 0 20px; }
+.utouch-spinner i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E95420;
+  animation: utouch-pulse 1.1s ease-in-out infinite;
+}
+.utouch-spinner i:nth-child(2) { animation-delay: .12s; }
+.utouch-spinner i:nth-child(3) { animation-delay: .24s; }
+.utouch-spinner i:nth-child(4) { animation-delay: .36s; }
+.utouch-spinner i:nth-child(5) { animation-delay: .48s; }
+@keyframes utouch-pulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+.boot-utouch .boot-bar { width: min(300px, 80%); height: 4px; background: rgba(255, 255, 255, .18); margin: 0 auto; }
+.boot-utouch .boot-bar-fill { height: 100%; width: 0; background: #E95420; transition: width .25s linear; }
+
+.boot-flipper {
+  background: #000;
+  color: #FF8200;
+  flex-direction: column;
+  font-family: "DejaVu Sans Mono", monospace;
+}
+.boot-flipper .flipper-dolphin {
+  margin: 0 0 14px;
+  color: #FF8200;
+  font: 700 9px/1.05 "DejaVu Sans Mono", monospace;
+  letter-spacing: .04em;
+  text-shadow: 0 0 8px rgba(255, 130, 0, .55);
+}
+.boot-flipper .boot-logo { font: 700 26px "DejaVu Sans Mono", monospace; letter-spacing: .14em; }
+.boot-flipper .boot-sub { color: #b35c00; margin: 8px 0 20px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.flipper-bar { display: flex; gap: 4px; justify-content: center; }
+.flipper-bar i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #FF8200;
+  animation: flipper-block 1.2s steps(1) infinite;
+}
+.flipper-bar i:nth-child(2) { animation-delay: .1s; }
+.flipper-bar i:nth-child(3) { animation-delay: .2s; }
+.flipper-bar i:nth-child(4) { animation-delay: .3s; }
+.flipper-bar i:nth-child(5) { animation-delay: .4s; }
+.flipper-bar i:nth-child(6) { animation-delay: .5s; }
+.flipper-bar i:nth-child(7) { animation-delay: .6s; }
+.flipper-bar i:nth-child(8) { animation-delay: .7s; }
+@keyframes flipper-block { 0%, 49% { background: #FF8200; } 50%, 100% { background: transparent; } }
+
+.boot-gameboy {
+  background: #9BBC0F;
+  color: #0F380F;
+  flex-direction: column;
+  font-family: "DejaVu Sans Mono", monospace;
+}
+.boot-gameboy .gb-nintendo {
+  font: italic 700 30px "DejaVu Serif", Georgia, serif;
+  color: #0F380F;
+  margin-bottom: 6px;
+}
+.boot-gameboy .gb-logo {
+  font: 700 30px "DejaVu Sans", sans-serif;
+  font-style: italic;
+  letter-spacing: .08em;
+  margin-bottom: 12px;
+}
+.boot-gameboy .boot-sub { color: #306230; font-size: 8px; letter-spacing: .12em; margin-bottom: 22px; }
+.boot-gameboy .boot-bar { width: min(260px, 78%); height: 6px; border: 2px solid #0F380F; background: #8BAC0F; margin: 0 auto; }
+.boot-gameboy .boot-bar-fill { height: 100%; width: 0; background: #0F380F; transition: width .25s linear; }
+
+.boot-psp {
+  background:
+    radial-gradient(110% 70% at 8% 100%, rgba(0, 130, 255, .55) 0%, transparent 60%),
+    radial-gradient(110% 80% at 92% 0%, rgba(150, 0, 210, .42) 0%, transparent 62%),
+    repeating-radial-gradient(ellipse at 50% 125%, rgba(90, 190, 255, .12) 0 2px, transparent 2px 30px),
+    linear-gradient(180deg, #000 0%, #001225 55%, #000 100%);
+  color: #fff;
+  flex-direction: column;
+  font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+.psp-logo {
+  font: 300 56px "Segoe UI", "DejaVu Sans", sans-serif;
+  letter-spacing: .16em;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(120, 200, 255, .85);
+}
+.boot-psp .boot-sub { color: #cfe6ff; font-size: 11px; letter-spacing: .12em; margin: 8px 0 26px; }
+.boot-psp .boot-bar { width: min(320px, 82%); height: 4px; background: rgba(255, 255, 255, .16); margin: 0 auto; }
+.boot-psp .boot-bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #4fc3ff, #fff); transition: width .25s linear; }
+.psp-wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-radial-gradient(ellipse at 50% 120%, rgba(90, 190, 255, .14) 0 3px, transparent 3px 34px);
+  animation: psp-wave 6s linear infinite;
+}
+@keyframes psp-wave { from { transform: translateY(0); } to { transform: translateY(-34px); } }
+
+.boot-blackberry {
+  background: #000;
+  color: #fff;
+  flex-direction: column;
+  font-family: "DejaVu Sans", sans-serif;
+}
+.bb-logo {
+  position: relative;
+  width: 96px;
+  height: 54px;
+  margin: 0 auto 16px;
+}
+.bb-logo i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+}
+.bb-logo i:nth-child(1) { left: 8px; top: 30px; width: 13px; height: 13px; }
+.bb-logo i:nth-child(2) { left: 26px; top: 20px; }
+.bb-logo i:nth-child(3) { left: 44px; top: 14px; width: 18px; height: 18px; }
+.bb-logo i:nth-child(4) { left: 64px; top: 22px; }
+.bb-logo i:nth-child(5) { left: 80px; top: 32px; width: 12px; height: 12px; }
+.bb-logo i:nth-child(6) { left: 30px; top: 38px; width: 11px; height: 11px; }
+.bb-logo i:nth-child(7) { left: 58px; top: 40px; width: 12px; height: 12px; }
+.boot-blackberry .boot-logo { font: 700 30px "DejaVu Sans", sans-serif; letter-spacing: -.02em; }
+.boot-blackberry .boot-sub { color: #9a9aa2; margin: 6px 0 24px; font-size: 12px; }
+.boot-blackberry .boot-bar { width: min(280px, 80%); height: 6px; border: 1px solid #555; background: #111; margin: 0 auto; }
+.boot-blackberry .boot-bar-fill { height: 100%; width: 0; background: #fff; transition: width .25s linear; }
+
+.boot-webos {
+  background: radial-gradient(120% 80% at 50% 0%, #26364f 0%, #0c0d14 55%, #000 100%);
+  color: #fff;
+  flex-direction: column;
+  font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+.boot-webos .boot-logo { font: 300 52px "Segoe UI", "DejaVu Sans", sans-serif; letter-spacing: .02em; }
+.boot-webos .boot-sub { color: #9fc7e8; margin: 2px 0 26px; font-size: 14px; letter-spacing: .08em; }
+.wo-dots { display: flex; gap: 10px; justify-content: center; }
+.wo-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9fc7e8;
+  animation: utouch-pulse 1.2s ease-in-out infinite;
+}
+.wo-dots i:nth-child(2) { animation-delay: .15s; }
+.wo-dots i:nth-child(3) { animation-delay: .3s; }
+
+.boot-wp7 {
+  background: #000;
+  color: #fff;
+  flex-direction: column;
+  font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+.wp-tiles { display: flex; gap: 6px; justify-content: center; margin-bottom: 22px; }
+.wp-tiles i {
+  width: 26px;
+  height: 26px;
+  background: #1BA1E2;
+  animation: wp-tile 1.6s ease-in-out infinite;
+}
+.wp-tiles i:nth-child(2) { background: #D80073; animation-delay: .15s; }
+.wp-tiles i:nth-child(3) { background: #A4C400; animation-delay: .3s; }
+.wp-tiles i:nth-child(4) { background: #F0A30A; animation-delay: .45s; }
+@keyframes wp-tile { 0%, 100% { transform: scale(.82); opacity: .55; } 50% { transform: scale(1); opacity: 1; } }
+.boot-wp7 .boot-sub { color: #fff; font: 300 28px "Segoe UI", "DejaVu Sans", sans-serif; margin-bottom: 26px; }
+.boot-wp7 .boot-bar { width: min(260px, 78%); height: 3px; background: #333; margin: 0 auto; }
+.boot-wp7 .boot-bar-fill { height: 100%; width: 0; background: #1BA1E2; transition: width .25s linear; }
+
+.boot-nds {
+  background: #d8d8d8;
+  color: #333;
+  flex-direction: column;
+  font-family: "DejaVu Sans", sans-serif;
+}
+.boot-nds .boot-logo { font: 700 34px "DejaVu Sans", sans-serif; color: #222; }
+.boot-nds .boot-sub { color: #666; margin: 6px 0; font-size: 12px; }
+.boot-nds .boot-bar { width: min(280px, 80%); height: 8px; border: 1px solid #999; background: #fff; margin: 20px auto 0; }
+.boot-nds .boot-bar-fill { height: 100%; width: 0; background: #555; transition: width .25s linear; }
+
+/* Apagado con el color de cada dispositivo */
+.boot-shutdown-gameboy,
+.boot-shutdown-gameboy .boot-line { background: #9BBC0F; color: #0F380F; }
+.boot-shutdown-flipper,
+.boot-shutdown-flipper .boot-line { background: #FF8200; color: #000; }
+.boot-shutdown-utouch,
+.boot-shutdown-utouch .boot-line { background: #2c001e; color: #f2e6ee; }
+.boot-shutdown-psp,
+.boot-shutdown-psp .boot-line { background: #000; color: #cfe6ff; }
+.boot-shutdown-blackberry,
+.boot-shutdown-blackberry .boot-line { background: #000; color: #ddd; }
+.boot-shutdown-webos,
+.boot-shutdown-webos .boot-line { background: #0b0b10; color: #cfe0f2; }
+.boot-shutdown-wp7,
+.boot-shutdown-wp7 .boot-line { background: #000; color: #fff; }
+.boot-shutdown-nds,
+.boot-shutdown-nds .boot-line { background: #d8d8d8; color: #333; }
+
+/* Los botones de las ventanas inactivas son texto: sin las cajas
+   del tema Haiku (que tienen más especificidad). */
+body.skin-utouch .window:not(.active) .win-btn::before,
+body.skin-flipper .window:not(.active) .win-btn::before,
+body.skin-gameboy .window:not(.active) .win-btn::before,
+body.skin-psp .window:not(.active) .win-btn::before,
+body.skin-blackberry .window:not(.active) .win-btn::before,
+body.skin-webos .window:not(.active) .win-btn::before,
+body.skin-wp7 .window:not(.active) .win-btn::before,
+body.skin-nds .window:not(.active) .win-btn::before {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Previsualización de las skins móviles en escritorio: una sola
+   columna con el aspecto del dispositivo, no la rejilla de escritorio. */
+@media (min-width: 761px) {
+  body.skin-utouch .deskbar-nav,
+  body.skin-flipper .deskbar-nav,
+  body.skin-gameboy .deskbar-nav,
+  body.skin-psp .deskbar-nav,
+  body.skin-blackberry .deskbar-nav,
+  body.skin-webos .deskbar-nav,
+  body.skin-wp7 .deskbar-nav,
+  body.skin-nds .deskbar-nav { display: none; }
+
+  body.skin-utouch .desktop,
+  body.skin-flipper .desktop,
+  body.skin-gameboy .desktop,
+  body.skin-psp .desktop,
+  body.skin-blackberry .desktop,
+  body.skin-webos .desktop,
+  body.skin-wp7 .desktop {
+    display: block;
+    width: min(430px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.skin-psp .desktop { width: min(860px, 100%); }
+  body.skin-flipper .desktop,
+  body.skin-gameboy .desktop { margin-top: 6px; }
+  body.skin-nds .desktop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: row;
+    width: min(430px, 100%);
+    height: auto;
+    min-height: 0;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+  }
+  body.skin-nds .desktop > .window { width: 100%; max-width: 100%; height: 100%; }
+  body.skin-utouch .icons {
+    position: fixed;
+    left: calc(50% - 215px);
+    top: 32px;
+    bottom: 34px;
+  }
+
+  /* Las skins móviles no usan la rejilla de tres columnas del escritorio. */
+  body.skin-utouch .win-main, body.skin-utouch .win-small,
+  body.skin-flipper .win-main, body.skin-flipper .win-small,
+  body.skin-gameboy .win-main, body.skin-gameboy .win-small,
+  body.skin-psp .win-main, body.skin-psp .win-small,
+  body.skin-blackberry .win-main, body.skin-blackberry .win-small,
+  body.skin-webos .win-main, body.skin-webos .win-small,
+  body.skin-wp7 .win-main, body.skin-wp7 .win-small,
+  body.skin-nds .win-main, body.skin-nds .win-small {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* En la maqueta de escritorio las skins móviles se recortan sobre un
+   marco oscuro, no sobre el fondo de color del propio sistema. */
+@media (min-width: 761px) {
+  body.skin-nds,
+  body.skin-gameboy { background-color: #0b0b0d; background-image: none; }
+}
+
+/* ============================================================
+   Iconos propios de cada sistema móvil
+   Los glifos #m-* son monocromos y heredan el color del sistema;
+   aquí se define el color y el contenedor de cada uno.
+   ============================================================ */
+body.skin-utouch .icons .icon,
+body.skin-utouch .card .icon { color: #fff; filter: none; }
+
+body.skin-flipper .card .icon {
+  color: #FF8200;
+  background: #000;
+  padding: 5px;
+  box-sizing: border-box;
+  filter: none;
+}
+
+body.skin-gameboy .card .icon {
+  color: #9BBC0F;
+  background: #306230;
+  padding: 5px;
+  box-sizing: border-box;
+  filter: none;
+}
+
+body.skin-psp .icons .icon,
+body.skin-psp .card .icon {
+  color: #d8ecff;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(150, 210, 255, .35);
+  border-radius: 50%;
+  padding: 5px;
+  box-sizing: border-box;
+  filter: none;
+}
+
+body.skin-blackberry .icons .icon,
+body.skin-blackberry .card .icon { color: #fff; filter: none; }
+
+body.skin-webos .icons .icon,
+body.skin-webos .card .icon { color: #fff; filter: none; }
+
+body.skin-wp7 .icons .icon,
+body.skin-wp7 .card .icon { color: #fff; filter: none; }
+
+body.skin-nds .card .icon {
+  color: #0b6ea8;
+  background: #fff;
+  border: 2px solid #0b6ea8;
+  border-radius: 8px;
+  padding: 4px;
+  box-sizing: border-box;
+  filter: none;
+}
+
+/* ============================================================
+   Iconos propios de las skins de escritorio
+   Amiga, Debian/GNOME, Red Hat/KDE, NeXTSTEP y Commodore dejan de
+   usar el sprite de Haiku y usan su propio juego de iconos (#a-*,
+   #d-*, #r-*, #n-*, #c-*), dibujado para cada sistema.
+   ============================================================ */
+/* AmigaOS 3.9: el icono es la propia ilustración GlowIcon, sin placa
+   detrás; solo un halo suave para separarlo del azul del Workbench. */
+body.skin-amiga .icons .icon,
+body.skin-amiga .card .icon {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45));
+}
+
+body.skin-debian .icons .icon,
+body.skin-debian .card .icon {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
+}
+
+body.skin-redhat .icons .icon,
+body.skin-redhat .card .icon {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .55));
+}
+
+body.skin-nextstep .icons .icon,
+body.skin-nextstep .card .icon {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, .7));
+}
+
+body.skin-commodore .icons .icon,
+body.skin-commodore .card .icon {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  shape-rendering: crispEdges;
+  filter: none;
+}
+
+/* En pantallas pequeñas los iconos son de 34 px: menos relleno para
+   que el glifo siga siendo legible. */
+@media (max-width: 760px) {
+  body.skin-amiga .icons .icon,
+  body.skin-amiga .card .icon,
+  body.skin-debian .icons .icon,
+  body.skin-debian .card .icon,
+  body.skin-redhat .icons .icon,
+  body.skin-redhat .card .icon,
+  body.skin-nextstep .icons .icon,
+  body.skin-nextstep .card .icon,
+  body.skin-commodore .icons .icon,
+  body.skin-commodore .card .icon {
+    padding: 4px;
+    border-width: 1px;
+  }
+}

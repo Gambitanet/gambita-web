@@ -6,8 +6,8 @@
   var foot = document.getElementById('grub-foot');
   var msg = null;
 
-  /* Entradas reales, con su versión y su línea de comandos de GRUB. */
-  var SYS = [
+  /* Entradas de escritorio, con su versión y su línea de comandos de GRUB. */
+  var DESKTOP_SYS = [
     {
       skin: 'haiku',
       label: 'Haiku R1/beta5 (hrev58000, x86_64)',
@@ -98,7 +98,82 @@
     }
   ];
 
-  var TIMEOUT = 5;
+  /* Entradas para pantallas pequeñas: sistemas de bolsillo y dispositivos. */
+  var MOBILE_SYS = [
+    {
+      skin: 'utouch',
+      label: 'Ubuntu Touch 16.04 (OTA-11)',
+      cmds: [
+        "insmod ext4",
+        "set root='(hd0,msdos1)'",
+        "linux /boot/vmlinuz-4.4.0-112-generic root=/dev/hda1 ro quiet splash",
+        "initrd /boot/initrd.img-4.4.0-112-generic"
+      ]
+    },
+    {
+      skin: 'flipper',
+      label: 'Flipper Zero (firmware 0.99.1)',
+      cmds: [
+        "insmod part_msdos",
+        "set root='(hd0,msdos2)'",
+        "chainloader /flipper/f7-firmware.dfu"
+      ]
+    },
+    {
+      skin: 'gameboy',
+      label: 'Nintendo Game Boy (DMG-01)',
+      cmds: [
+        "set root='(hd0,msdos3)'",
+        "chainloader /gameboy/dmg_boot.bin"
+      ]
+    },
+    {
+      skin: 'psp',
+      label: 'Sony PSP-1000 (6.61)',
+      cmds: [
+        "set root='(hd0,msdos4)'",
+        "chainloader /psp/flash0.bin"
+      ]
+    },
+    {
+      skin: 'blackberry',
+      label: 'BlackBerry OS 7.1 (Bold 9900)',
+      cmds: [
+        "insmod ext2",
+        "set root='(hd0,msdos5)'",
+        "linux /boot/zImage root=/dev/hda5 ro"
+      ]
+    },
+    {
+      skin: 'webos',
+      label: 'Palm webOS 2.1 (Pre 2)',
+      cmds: [
+        "set root='(hd0,msdos6)'",
+        "linux /boot/uImage root=/dev/hda6 ro"
+      ]
+    },
+    {
+      skin: 'wp7',
+      label: 'Windows Phone 7.5 (Mango)',
+      cmds: [
+        "insmod part_msdos",
+        "set root='(hd0,msdos7)'",
+        "chainloader /wp7/ULDR.bin"
+      ]
+    },
+    {
+      skin: 'nds',
+      label: 'Nintendo DS Lite (NTR-001)',
+      cmds: [
+        "set root='(hd0,msdos8)'",
+        "chainloader /nds/firmware.bin"
+      ]
+    }
+  ];
+
+  var SYS = (window.GAMBA && GAMBA.isMobile()) ? MOBILE_SYS : DESKTOP_SYS;
+
+  var TIMEOUT = (window.GAMBA && GAMBA.isMobile()) ? 9 : 5;
   var timer = null;
   var left = 0;
   var mode = 'menu';
@@ -112,23 +187,27 @@
   }
 
   function defaultSkin() {
-    var s = saved();
+    var d = (window.GAMBA && GAMBA.defaultSkin()) || saved();
     for (var i = 0; i < SYS.length; i++) {
-      if (SYS[i].skin === s) return s;
+      if (SYS[i].skin === d) return d;
       if (SYS[i].adv) {
         for (var j = 0; j < SYS[i].adv.length; j++) {
-          if (SYS[i].adv[j].skin === s) return s;
+          if (SYS[i].adv[j].skin === d) return d;
         }
       }
     }
-    return 'haiku';
+    return SYS.length ? (SYS[0].skin || 'haiku') : 'haiku';
   }
 
   function footMenu() {
-    foot.innerHTML =
-      '<p>Use the &#8593; and &#8595; keys to select which entry is highlighted.</p>' +
-      '<p>Press enter to boot the selected OS, `e\' to edit the commands before booting or `c\' for a command-line.</p>' +
-      '<p class="grub-msg" id="grub-msg" aria-live="polite"></p>';
+    var touch = window.GAMBA && GAMBA.isMobile();
+    foot.innerHTML = touch
+      ? '<p>Toca una entrada para arrancar el sistema.</p>' +
+        '<p>También puedes usar las flechas y Enter si tienes teclado.</p>' +
+        '<p class="grub-msg" id="grub-msg" aria-live="polite"></p>'
+      : '<p>Use the &#8593; and &#8595; keys to select which entry is highlighted.</p>' +
+        '<p>Press enter to boot the selected OS, `e\' to edit the commands before booting or `c\' for a command-line.</p>' +
+        '<p class="grub-msg" id="grub-msg" aria-live="polite"></p>';
     msg = document.getElementById('grub-msg');
     tickMsg();
   }
@@ -390,9 +469,9 @@
 
   var params = new URLSearchParams(location.search);
   var q = params.get('skin');
-  var known = SYS.some(function (s) {
+  var known = !!(q && window.GAMBA ? GAMBA.ALL.indexOf(q) >= 0 : SYS.some(function (s) {
     return s.skin === q || (s.adv && s.adv.some(function (a) { return a.skin === q; }));
-  });
+  }));
   var noBoot = params.get('noboot') === '1';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

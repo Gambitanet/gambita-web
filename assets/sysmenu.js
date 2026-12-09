@@ -125,6 +125,102 @@
         { label: '[R] Reiniciar', action: 'reboot' },
         { label: '[P] Apagar', action: 'shutdown' }
       ]
+    },
+    utouch: {
+      title: 'Ubuntu Touch',
+      items: [
+        { label: 'Aplicaciones ▸ VIGÍA', open: 'vigia' },
+        { label: 'Aplicaciones ▸ Servicios', open: 'servicios' },
+        { label: 'Ajustes ▸ Privacidad', open: 'privacidad' },
+        { label: 'Acerca de este dispositivo', open: 'acerca' },
+        { sep: true },
+        { label: 'Reiniciar…', action: 'reboot' },
+        { label: 'Apagar…', action: 'shutdown' }
+      ]
+    },
+    flipper: {
+      title: 'Flipper Zero',
+      items: [
+        { label: 'Applications ▸ VIGÍA', open: 'vigia' },
+        { label: 'Tools ▸ Servicios', open: 'servicios' },
+        { label: 'Privacy ▸ Privacidad', open: 'privacidad' },
+        { label: 'About Flipper', open: 'acerca' },
+        { sep: true },
+        { label: 'Reboot', action: 'reboot' },
+        { label: 'Power off', action: 'shutdown' }
+      ]
+    },
+    gameboy: {
+      title: 'GAME BOY',
+      items: [
+        { label: 'GAME PAK ▸ VIGÍA', open: 'vigia' },
+        { label: 'SERVICIOS', open: 'servicios' },
+        { label: 'PRIVACIDAD', open: 'privacidad' },
+        { label: 'ABOUT', open: 'acerca' },
+        { sep: true },
+        { label: 'RESET', action: 'reboot' },
+        { label: 'POWER OFF', action: 'shutdown' }
+      ]
+    },
+    psp: {
+      title: 'PSP',
+      items: [
+        { label: 'Juego ▸ VIGÍA', open: 'vigia' },
+        { label: 'Red ▸ Servicios', open: 'servicios' },
+        { label: 'Ajustes ▸ Privacidad', open: 'privacidad' },
+        { label: 'Acerca de la PSP', open: 'acerca' },
+        { sep: true },
+        { label: 'Reiniciar', action: 'reboot' },
+        { label: 'Apagar', action: 'shutdown' }
+      ]
+    },
+    blackberry: {
+      title: 'BlackBerry',
+      items: [
+        { label: 'Mensajes ▸ VIGÍA', open: 'vigia' },
+        { label: 'Navegador ▸ Servicios', open: 'servicios' },
+        { label: 'Opciones ▸ Privacidad', open: 'privacidad' },
+        { label: 'Acerca de BlackBerry', open: 'acerca' },
+        { sep: true },
+        { label: 'Reiniciar', action: 'reboot' },
+        { label: 'Apagar', action: 'shutdown' }
+      ]
+    },
+    webos: {
+      title: 'webOS',
+      items: [
+        { label: 'VIGÍA', open: 'vigia' },
+        { label: 'Servicios', open: 'servicios' },
+        { label: 'Privacidad', open: 'privacidad' },
+        { label: 'Acerca de webOS', open: 'acerca' },
+        { sep: true },
+        { label: 'Reiniciar…', action: 'reboot' },
+        { label: 'Apagar…', action: 'shutdown' }
+      ]
+    },
+    wp7: {
+      title: 'inicio',
+      items: [
+        { label: 'vigía', open: 'vigia' },
+        { label: 'servicios', open: 'servicios' },
+        { label: 'privacidad', open: 'privacidad' },
+        { label: 'acerca de gambita.net', open: 'acerca' },
+        { sep: true },
+        { label: 'reiniciar', action: 'reboot' },
+        { label: 'apagar', action: 'shutdown' }
+      ]
+    },
+    nds: {
+      title: 'Nintendo DS',
+      items: [
+        { label: 'VIGÍA', open: 'vigia' },
+        { label: 'SERVICIOS', open: 'servicios' },
+        { label: 'PRIVACIDAD', open: 'privacidad' },
+        { label: 'ACERCA DE', open: 'acerca' },
+        { sep: true },
+        { label: 'REINICIAR', action: 'reboot' },
+        { label: 'APAGAR', action: 'shutdown' }
+      ]
     }
   };
 
@@ -234,7 +330,81 @@
     },
     debian: function () { return '<div class="boot-inner" id="boot-lines"></div>'; },
     redhat: function () { return '<div class="boot-inner" id="boot-lines"></div>'; },
-    tui: function () { return '<div class="boot-inner" id="boot-lines"></div>'; }
+    tui: function () { return '<div class="boot-inner" id="boot-lines"></div>'; },
+    utouch: function () {
+      return '<div class="boot-inner boot-center">' +
+        '<div class="utouch-logo"><i></i><i></i><i></i><i></i></div>' +
+        '<div class="boot-logo">Ubuntu Touch</div>' +
+        '<div class="boot-sub">OTA-11 · armhf</div>' +
+        '<div class="utouch-spinner"><i></i><i></i><i></i><i></i><i></i></div>' +
+        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+        '</div>';
+    },
+    flipper: function () {
+      return '<div class="boot-inner boot-center flboot">' +
+        '<pre class="flipper-dolphin" aria-hidden="true">' +
+        '       ▄▄▄▄▄▄\n' +
+        '     ▄████████▄\n' +
+        '   ▄████████████▄\n' +
+        '  ████████████████▄\n' +
+        ' ███████████████████\n' +
+        '  ▀█████████████████▄\n' +
+        '    ▀████████████████▄\n' +
+        '      ▀▀██████████████▄\n' +
+        '          ▀▀███████████\n' +
+        '              ▀▀▀████▀' +
+        '</pre>' +
+        '<div class="boot-logo">FLIPPER ZERO</div>' +
+        '<div class="boot-sub">Dolphin 0.99.1</div>' +
+        '<div class="flipper-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+        '</div>';
+    },
+    gameboy: function () {
+      return '<div class="boot-inner boot-center gbboot">' +
+        '<div class="gb-nintendo">Nintendo</div>' +
+        '<div class="gb-logo">GAME BOY</div>' +
+        '<div class="boot-sub">DOT MATRIX WITH STEREO SOUND</div>' +
+        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+        '</div>';
+    },
+    psp: function () {
+      return '<div class="boot-inner boot-center psboot">' +
+        '<div class="psp-wave" aria-hidden="true"></div>' +
+        '<div class="psp-logo">PSP</div>' +
+        '<div class="boot-sub">Sony Computer Entertainment</div>' +
+        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+        '</div>';
+    },
+    blackberry: function () {
+      return '<div class="boot-inner boot-center bbboot">' +
+        '<div class="bb-logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+        '<div class="boot-logo">BlackBerry</div>' +
+        '<div class="boot-sub">OS 7.1 · Bold 9900</div>' +
+        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+        '</div>';
+    },
+    webos: function () {
+      return '<div class="boot-inner boot-center woboot">' +
+        '<div class="boot-logo">Palm</div>' +
+        '<div class="boot-sub">webOS 2.1</div>' +
+        '<div class="wo-dots"><i></i><i></i><i></i></div>' +
+        '</div>';
+    },
+    wp7: function () {
+      return '<div class="boot-inner boot-center wpboot">' +
+        '<div class="wp-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+        '<div class="boot-sub">Windows Phone</div>' +
+        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+        '</div>';
+    },
+    nds: function () {
+      return '<div class="boot-inner boot-center ndboot">' +
+        '<div class="boot-logo">Nintendo DS</div>' +
+        '<div class="boot-sub">NTR-001</div>' +
+        '<div class="boot-sub">Health and Safety Information</div>' +
+        '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+        '</div>';
+    }
   };
 
   var DEBIAN_BOOT = [
@@ -428,13 +598,71 @@
       'Saving random seed…',
       'Unmounting local file systems…',
       'Power down.'
+    ],
+    utouch: [
+      'Stopping Ubuntu Touch session…',
+      'Stopping Unity 8…',
+      'Stopping Mir display server…',
+      'Unmounting /userdata…',
+      '',
+      'Powering off.'
+    ],
+    flipper: [
+      'Saving settings…',
+      'Stopping Sub-GHz…',
+      'Stopping NFC…',
+      'Stopping IR…',
+      '',
+      'Goodbye.'
+    ],
+    gameboy: [
+      'SAVING GAME PAK…',
+      '',
+      'POWER OFF',
+      '',
+      'THE SYSTEM IS NOW OFF.',
+      'PRESS ANY KEY TO POWER ON.'
+    ],
+    psp: [
+      'Saving saved data…',
+      'Closing Memory Stick…',
+      'Shutting down system software…',
+      '',
+      'The system will power off automatically.'
+    ],
+    blackberry: [
+      'Saving messages…',
+      'Closing BlackBerry services…',
+      'Flushing file system…',
+      '',
+      'Device is powering off.'
+    ],
+    webos: [
+      'Closing cards…',
+      'Stopping Luna service…',
+      'Unmounting media…',
+      '',
+      'Goodbye.'
+    ],
+    wp7: [
+      'Saving your settings…',
+      'Closing apps…',
+      'Goodbye.',
+      '',
+      'Power off.'
+    ],
+    nds: [
+      'Saving game data…',
+      'Closing DS Download Play…',
+      '',
+      'Power off the system.'
     ]
   };
 
   function shutdownSequence(skin, done) {
     document.body.classList.add('booting');
     bootEl.hidden = false;
-    bootEl.className = 'boot boot-tui';
+    bootEl.className = 'boot boot-tui boot-shutdown boot-shutdown-' + skin;
     bootEl.innerHTML = '<div class="boot-inner" id="boot-lines"></div>';
     var lines = SHUTDOWN_LINES[skin] || SHUTDOWN_LINES.haiku;
     var container = bootEl.querySelector('#boot-lines');
@@ -443,11 +671,23 @@
     });
   }
 
+  var POWER_OFF_TEXT = {
+    utouch: 'Ya puedes apagar el dispositivo.',
+    flipper: 'Ya puedes apagar el Flipper.',
+    gameboy: 'Ya puedes apagar la consola.',
+    psp: 'Ya puedes apagar el sistema.',
+    blackberry: 'Ya puedes apagar el dispositivo.',
+    webos: 'Ya puedes apagar el dispositivo.',
+    wp7: 'Ya puedes apagar el teléfono.',
+    nds: 'Ya puedes apagar la consola.'
+  };
+
   function powerOffScreen() {
     bootEl.hidden = false;
     bootEl.className = 'boot boot-tui boot-off';
+    var line = POWER_OFF_TEXT[currentSkin()] || 'It is now safe to turn off your computer.';
     bootEl.innerHTML = '<div class="boot-inner boot-center">' +
-      '<p class="boot-line" style="font-size:18px;margin-bottom:18px">It is now safe to turn off your computer.</p>' +
+      '<p class="boot-line" style="font-size:18px;margin-bottom:18px">' + line + '</p>' +
       '<button type="button" class="boot-power" id="boot-power">Encender</button>' +
       '</div>';
     var b = document.getElementById('boot-power');
