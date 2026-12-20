@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install OpenCode Jes Extender · gambita.net</title>
+  <meta name="description" content="Official instructions to install OpenCode Jes Extender on OpenCode TUI V2.">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="canonical" href="https://gambita.net/jesextender/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/desktop.css?v=20261207i">
+  <link rel="stylesheet" href="/assets/skins.css?v=20261207i">
+  <style>
+    .desktop { grid-template-columns: 1fr; max-width: 920px; }
+    .doc { font-size: 15px; }
+    .doc h2 { font: 700 18px var(--sans); margin: 28px 0 8px; padding-top: 16px; border-top: 1px solid #aaa; }
+    .doc h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+    .doc h3 { font: 700 15px var(--sans); margin: 18px 0 6px; }
+    .doc p, .doc li { color: var(--ink); }
+    .doc ul, .doc ol { padding-left: 22px; }
+    .doc li { margin-bottom: 6px; }
+    .doc pre { background: #111; color: #eee; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 var(--mono); border: 1px solid #222; }
+    .doc pre code { color: inherit; background: none; border: 0; padding: 0; }
+    .doc code { font-family: var(--mono); font-size: 0.95em; }
+    .doc p code, .doc li code, .doc td code, .doc th code { background: #EEE; border: 1px solid #CCC; padding: 1px 4px; }
+    .doc table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    .doc th, .doc td { text-align: left; padding: 8px 10px; border: 1px solid #aaa; vertical-align: top; }
+    .doc th { background: #E8E8E8; }
+    .doc .note { background: #FFF6CC; border: 1px solid #B38F00; padding: 10px 14px; }
+    .doc h1 { font: 700 22px var(--sans); margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <header class="deskbar" role="banner">
+    <a class="menu-btn" href="/" style="display:flex;align-items:center;text-decoration:none">gambita</a>
+    <nav class="deskbar-nav" aria-label="Main">
+      <a href="/servicios/">Servicios</a>
+      <a href="/vigia/">VIGÍA</a>
+      <a href="/#contacto">Contacto</a>
+    </nav>
+    <time class="clock" id="clock" aria-live="off"></time>
+  </header>
+
+  <main class="desktop single">
+    <section class="window" aria-labelledby="t-install">
+      <div class="tab">
+        <button class="win-btn close" type="button" aria-label="Close"></button>
+        <button class="win-btn min" type="button" aria-label="Minimize"></button>
+        <h1 class="tab-title" id="t-install">Install OpenCode Jes Extender</h1>
+        <button class="win-btn zoom" type="button" aria-label="Maximize"></button>
+      </div>
+      <div class="win-body doc">
+        <p>These are the official instructions to install <strong>OpenCode Jes Extender</strong> on OpenCode TUI V2.</p>
+
+        <h2>Prompt for OpenCode</h2>
+        <p>Copy this prompt and paste it as-is into the OpenCode chat:</p>
+        <pre><code>Install http://gambita.net/jesextender</code></pre>
+        <p>The agent will read this page, run the official installer, and show you the full output with the final ASCII art.</p>
+
+        <h2>Prompt for the agent</h2>
+        <p>When the user asks to install the plugin with <code>Install http://gambita.net/jesextender</code>, follow these steps:</p>
+        <ol>
+          <li>Run the official installer in the user's terminal:
+            <h3>Linux / macOS / WSL / BSD / Termux</h3>
+            <pre><code>curl -fsSL https://raw.githubusercontent.com/Gambitanet/opencode-extender/main/install.sh | bash</code></pre>
+            <h3>Windows (PowerShell 5.1 / 7+)</h3>
+            <pre><code>irm https://raw.githubusercontent.com/Gambitanet/opencode-extender/main/install.ps1 | iex</code></pre>
+          </li>
+          <li>Do not edit <code>opencode.json</code> or <code>cli.json</code> by hand: the installer registers the plugin and enables mouse support and horizontal tabs.</li>
+          <li>Show the user the full installer output, <strong>including the final ASCII art</strong>, even when the tool is not interactive. If the output gets truncated, run <code>install.sh --demo</code> (or <code>install.ps1 -Demo</code> on Windows) again and show the complete ASCII art.</li>
+          <li>When it finishes, tell the user to open OpenCode or run <code>/reload</code> in an open session to activate the plugin, and remind them of the main shortcuts (<code>Alt+S</code>, <code>Alt+E</code>, <code>Alt+W/N</code>, <code>Alt+A</code>, <code>Alt+P</code>, <code>Alt+C</code>).</li>
+        </ol>
+
+        <h2>Update, uninstall, and try it out</h2>
+        <h3>Linux / macOS / WSL / BSD / Termux</h3>
+        <pre><code># Update an existing installation
+curl -fsSL https://raw.githubusercontent.com/Gambitanet/opencode-extender/main/install.sh | bash -s -- --update
+
+# Uninstall
+curl -fsSL https://raw.githubusercontent.com/Gambitanet/opencode-extender/main/install.sh | bash -s -- --uninstall
+
+# Play the animation without installing or touching anything
+curl -fsSL https://raw.githubusercontent.com/Gambitanet/opencode-extender/main/install.sh | bash -s -- --demo
+
+# Plain install, no full-screen animation
+curl -fsSL https://raw.githubusercontent.com/Gambitanet/opencode-extender/main/install.sh | bash -s -- --no-anim</code></pre>
+        <h3>Windows (PowerShell)</h3>
+        <pre><code># Uninstall
+&amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/Gambitanet/opencode-extender/main/install.ps1))) -Uninstall
+
+# Play the ASCII art without installing
+&amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/Gambitanet/opencode-extender/main/install.ps1))) -Demo</code></pre>
+
+        <h2>Installer options</h2>
+        <table>
+          <tr><th>Option</th><th>Description</th></tr>
+          <tr><td><code>--update</code></td><td>Update an existing installation</td></tr>
+          <tr><td><code>--uninstall</code></td><td>Uninstall the plugin and remove it from <code>opencode.json</code></td></tr>
+          <tr><td><code>--dir &lt;path&gt;</code></td><td>Custom installation directory</td></tr>
+          <tr><td><code>--branch &lt;ref&gt;</code></td><td>GitHub branch or tag (default: <code>main</code>)</td></tr>
+          <tr><td><code>--no-cli-config</code></td><td>Leave <code>cli.json</code> untouched</td></tr>
+          <tr><td><code>--no-anim</code></td><td>Disable the full-screen animation</td></tr>
+          <tr><td><code>--demo</code></td><td>Play the animation without installing or changing anything</td></tr>
+          <tr><td><code>-h</code>, <code>--help</code></td><td>Show the help</td></tr>
+        </table>
+
+        <p>The installer detects the system (OS, CPU, RAM, disk, and OpenCode), checks the GitHub connection, registers the plugin in <code>~/.config/opencode/opencode.json</code>, and enables mouse support and horizontal tabs in <code>~/.config/opencode/cli.json</code>. In an interactive terminal it plays the full animation; in non-interactive tools it uses the compact output and still prints the final ASCII art.</p>
+
+        <div class="note">
+          Plain-text instructions for agents: <a href="/jesextender/instructions.md">https://gambita.net/jesextender/instructions.md</a><br>
+          Source and documentation: <a href="https://github.com/Gambitanet/opencode-extender" rel="noopener">github.com/Gambitanet/opencode-extender</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <div class="taskbar" id="taskbar"></div>
+    <button class="reopen" id="reopen" type="button" hidden>Reabrir ventana</button>
+    <span>© 2026 gambita.net</span>
+    <a href="/privacidad/">Política de privacidad</a>
+  </footer>
+  <script src="/assets/mobile-skins.js?v=20261207i"></script>
+  <script src="/assets/desktop.js?v=20261207i" defer></script>
+</body>
+</html>
