@@ -56,6 +56,7 @@
         <p>Copy this prompt and paste it as-is into the OpenCode chat:</p>
         <pre><code>Install http://gambita.net/jesextender</code></pre>
         <p>The agent will read this page, run the official installer, and show you the full output with the final ASCII art.</p>
+        <p class="note">Current version: <strong>1.2.4</strong> — includes the Firefox-style right-click menu on session tabs.</p>
 
         <h2>Prompt for the agent</h2>
         <p>When the user asks to install the plugin with <code>Install http://gambita.net/jesextender</code>, follow these steps:</p>
@@ -68,8 +69,17 @@
           </li>
           <li>Do not edit <code>opencode.json</code> or <code>cli.json</code> by hand: the installer registers the plugin and enables mouse support and horizontal tabs.</li>
           <li>Show the user the full installer output, <strong>including the final ASCII art</strong>, even when the tool is not interactive. If the output gets truncated, run <code>install.sh --demo</code> (or <code>install.ps1 -Demo</code> on Windows) again and show the complete ASCII art.</li>
-          <li>When it finishes, tell the user to open OpenCode or run <code>/reload</code> in an open session to activate the plugin, and remind them of the main shortcuts (<code>Alt+S</code>, <code>Alt+E</code>, <code>Alt+W/N</code>, <code>Alt+A</code>, <code>Alt+P</code>, <code>Alt+C</code>).</li>
+          <li>When it finishes, tell the user to open OpenCode or run <code>/reload</code> in an open session to activate the plugin, and remind them of the main shortcuts (<code>Alt+S</code>, <code>Alt+E</code>, <code>Alt+W/N</code>, <code>Alt+A</code>, <code>Alt+P</code>, <code>Alt+C</code>) and the Firefox-style right-click menu on session tabs.</li>
         </ol>
+
+        <h2>Tabs and right-click menu</h2>
+        <p>Right-click any OpenCode session tab (horizontal or vertical layout) to open a Firefox-style context menu:</p>
+        <ul>
+          <li><strong>Close tab</strong> / <strong>Close other tabs</strong> / <strong>Close tabs to the left</strong> / <strong>Close tabs to the right</strong> / <strong>Close all tabs</strong></li>
+          <li><strong>Reopen closed tab</strong> — the plugin tracks tabs closed with the menu or with the native <code>✕</code> button</li>
+          <li><strong>New tab</strong> / <strong>Rename tab…</strong> / <strong>Copy session ID</strong></li>
+        </ul>
+        <p>The same actions are available from the sidebar session menu, and the floating menu works with the mouse or the keyboard (<code>↑</code>/<code>↓</code> or <code>j</code>/<code>k</code>, <code>Enter</code>, <code>Esc</code>).</p>
 
         <h2>Update, uninstall, and try it out</h2>
         <h3>Linux / macOS / WSL / BSD / Termux</h3>

@@ -24,7 +24,17 @@ When the user asks to install the plugin with `Install http://gambita.net/jesext
 
 3. Show the user the full installer output, **including the final ASCII art**, even when the tool is not interactive. If the output gets truncated, run `install.sh --demo` (or `install.ps1 -Demo` on Windows) again and show the complete ASCII art.
 
-4. When it finishes, tell the user to open OpenCode or run `/reload` in an open session to activate the plugin, and remind them of the main shortcuts (`Alt+S`, `Alt+E`, `Alt+W/N`, `Alt+A`, `Alt+P`, `Alt+C`).
+4. When it finishes, tell the user to open OpenCode or run `/reload` in an open session to activate the plugin, and remind them of the main shortcuts (`Alt+S`, `Alt+E`, `Alt+W/N`, `Alt+A`, `Alt+P`, `Alt+C`) and the Firefox-style right-click menu on session tabs (close tab/others/left/right/all, reopen closed tab, new tab, rename, copy session ID).
+
+## Tabs and right-click menu
+
+Right-click any OpenCode session tab (horizontal or vertical layout) to open a Firefox-style context menu:
+
+- **Close tab** / **Close other tabs** / **Close tabs to the left** / **Close tabs to the right** / **Close all tabs**
+- **Reopen closed tab** — the plugin tracks tabs closed with the menu or with the native `✕` button
+- **New tab** / **Rename tab…** / **Copy session ID**
+
+The same actions are available from the sidebar session menu, and the floating menu works with the mouse or the keyboard (`↑`/`↓` or `j`/`k`, `Enter`, `Esc`).
 
 ## Update, uninstall, and try it out
 
